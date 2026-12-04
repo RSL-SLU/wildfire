@@ -172,6 +172,19 @@ details[open] summary::before { content: "\2212"; }
 .alpha { display: inline-flex; align-items: center; gap: 8px; background: var(--chip); border-radius: 999px; padding: 6px 14px; font-size: 13.5px; color: var(--ink-2); }
 .alpha input { width: 110px; accent-color: var(--accent); }
 .alpha output { font-family: var(--font-data); font-size: 12px; color: var(--ink); min-width: 56px; }
+.lcpick, .lcpick[open] { position: relative; background: none; border: 0; padding: 0; margin: 0; box-shadow: none; }
+.lcpick > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+.lcpick > summary::-webkit-details-marker { display: none; }
+.lcpick > summary::after { content: "▾"; font-size: 11px; color: var(--muted); }
+.lcpick > summary::before, .lcpick[open] > summary::before { content: none; }
+.lcpick > summary.pick { padding: 5px 12px; color: var(--ink); font-size: 13.5px; }
+.lcmenu { position: absolute; z-index: 25; top: calc(100% + 6px); left: 0; min-width: 230px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r); padding: 8px; display: grid; gap: 2px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+.lcmenu label { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 6px; cursor: pointer; font-size: 14px; color: var(--ink); }
+.lcmenu label:hover { background: var(--chip); }
+.lcmenu .sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.lcmenu .row { display: flex; gap: 6px; padding: 4px 6px 2px; border-top: 1px solid var(--line); margin-top: 4px; }
+.lcmenu .row button { white-space: nowrap; font: 600 12.5px var(--font-body); color: var(--ink-2); background: none; border: 0; cursor: pointer; padding: 2px 4px; }
 .pick { font: 600 13.5px var(--font-body); color: var(--ink); background: var(--chip); border: 0; border-radius: 999px; padding: 5px 10px; cursor: pointer; }
 .pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .search { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12px; }
@@ -286,7 +299,7 @@ td.empty { font-family: var(--font-body); color: var(--muted); text-align: left;
         <button type="button" id="ser-ov" data-v="ov" aria-pressed="false"><span class="dot" style="background:var(--s-ov)"></span>Forest overall</button>
         <button type="button" id="ser-al" data-v="al" aria-pressed="false"><span class="dot" style="background:var(--s-al)"></span>All land cover</button>
       </div>
-      <label class="vh" for="lcsel">Land cover</label><select class="pick" id="lcsel" hidden></select>
+      <details class="lcpick" id="lcsel" hidden><summary class="pick" id="lcsum">All classes</summary><div class="lcmenu" role="group" aria-label="Land cover classes"></div></details>
       <div class="seg" id="per">
         <button type="button" id="per-2025" data-v="2025" aria-pressed="true">2002–2025</button>
         <button type="button" id="per-2022" data-v="2022" aria-pressed="false">2002–2022</button>
@@ -316,7 +329,7 @@ const SER_NAME = { nd: "without deforestation", ov: "forest overall", al: "all l
 // the series drawn next to the chosen one for comparison
 const OTHER = { nd: "ov", ov: "nd", al: "ov" };
 // "forest fire" in headings, or plain "fire" when the all land cover series is on
-const FF = () => state.ser !== "al" ? "forest fire" : state.lcSel === "all" ? "fire" : LC.find(g => g.k === state.lcSel).label.toLowerCase() + " fire";
+const FF = () => SK() === "nd" || SK() === "ov" ? "forest fire" : SK() === "al" ? "fire" : SER_NAME[SK()].replace(/ fires$/, " fire");
 const ST = {
   unmanaged: { label: "Reports unmanaged forest", color: "var(--unmanaged)" },
   managed: { label: "All forest managed", color: "var(--managed)" },
@@ -327,7 +340,7 @@ const ST = {
 const MIN_MEAN = 1.0;
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let DUR = RM ? 0 : 650;
-const state = { ser: "nd", lcSel: "all", per: 2025, top1: 20, top2: 10, top3: 10, topLc: 20, layer: "tonnes", alpha: 0.05 };
+const state = { ser: "nd", lcSel: ["fo", "df", "sv", "gs", "cr", "pt", "ot"], per: 2025, top1: 20, top2: 10, top3: 10, topLc: 20, layer: "tonnes", alpha: 0.05 };
 const FX = [{ k: "bo", label: "Boreal forest", c: "var(--fx-bo)" }, { k: "tr", label: "Tropical forest", c: "var(--fx-tr)" },
   { k: "te", label: "Temperate forest", c: "var(--fx-te)" }, { k: "df", label: "Deforestation", c: "var(--fx-df)" }];
 // land cover groups of ALL fires (GFED5.1 classes): meeting feedback, savanna and grassland matter as much as forest
@@ -339,8 +352,60 @@ const LC = [{ k: "fo", label: "Forest", s: "Forest", c: "var(--lc-fo)", cls: "2,
   { k: "pt", label: "Peat", s: "Peat", c: "var(--lc-pt)", cls: "15" },
   { k: "ot", label: "Tundra & other", s: "Other", c: "var(--lc-ot)", cls: "1, 13" }];
 // the series key used for every number: nd, ov, al, or lc_xx for one land cover group under "All land cover"
-const SK = () => state.ser === "al" && state.lcSel !== "all" ? "lc_" + state.lcSel : state.ser;
+// one picked group = lc_xx (reruns precomputed); several = lcm_xx_yy, summed and rerun in the browser (bootCustom)
+const SK = () => {
+  if (state.ser !== "al" || state.lcSel.length === LC.length) return state.ser;
+  const ks = LC.map(g => g.k).filter(k => state.lcSel.includes(k));
+  return ks.length === 1 ? "lc_" + ks[0] : "lcm_" + ks.join("_");
+};
 LC.forEach(g => { SER_NAME["lc_" + g.k] = g.label.toLowerCase() + " fires"; OTHER["lc_" + g.k] = "al"; });
+// make the summed series of a multi-group key the first time it is used
+function ensureSeries(key) {
+  if (!key.startsWith("lcm_") || D.world[key]) return;
+  const ks = key.slice(4).split("_"), sum = src => D.years.map((_, i) => ks.reduce((a, k) => a + src[k][i], 0));
+  D.countries.forEach(c => { c[key] = sum(c.lc); });
+  D.world[key] = sum(D.world.lc);
+  SER_NAME[key] = ks.map(k => LC.find(g => g.k === k).label.toLowerCase()).join(" + ") + " fires"; OTHER[key] = "al";
+}
+// Goal 2b reruns for a custom mix: the same bootstrap as code/04 (years redrawn with replacement, Theil-Sen per country,
+// countries with a positive slope ranked), B = 1000 so it stays under a second; seeded, so the numbers do not change
+const BOOT_CUSTOM = 1000;
+function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function kth(a, n, k) { // k-th smallest of the first n values of a (quickselect, reorders a)
+  let lo = 0, hi = n - 1;
+  while (lo < hi) { const piv = a[(lo + hi) >> 1]; let i = lo, j = hi;
+    while (i <= j) { while (a[i] < piv) i++; while (a[j] > piv) j--; if (i <= j) { const t = a[i]; a[i] = a[j]; a[j] = t; i++; j--; } }
+    if (k <= j) hi = j; else if (k >= i) lo = i; else return a[k]; }
+  return a[k];
+}
+function bootCustom(key, per) {
+  const k = D.years.indexOf(per) + 1, x = D.years.slice(0, k), C = D.countries, rnd = mulberry32(20261204);
+  const act = C.map((c, i) => i).filter(i => C[i][key].slice(0, k).some(v => v > 0));
+  const buf = new Float64Array(k * k), in50 = new Float64Array(C.length), in90 = new Float64Array(C.length), ns = [];
+  const pi = [], pj = [];
+  for (let b = 0; b < BOOT_CUSTOM; b++) {
+    const idx = Array.from({ length: k }, () => Math.floor(rnd() * k)).sort((p, q) => p - q);
+    pi.length = pj.length = 0;
+    for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) if (idx[j] !== idx[i]) { pi.push(i); pj.push(j); }
+    const np = pi.length, sl = act.map(ci => {
+      const y = C[ci][key];
+      for (let q = 0; q < np; q++) buf[q] = (y[idx[pj[q]]] - y[idx[pi[q]]]) / (x[idx[pj[q]]] - x[idx[pi[q]]]);
+      if (np % 2) return kth(buf, np, (np - 1) / 2);
+      const hi = kth(buf, np, np / 2); let lo = -Infinity; for (let q = 0; q < np / 2; q++) if (buf[q] > lo) lo = buf[q];
+      return (lo + hi) / 2;
+    });
+    const ord = act.map((ci, q) => [ci, sl[q]]).filter(d => d[1] > 0).sort((p, q) => q[1] - p[1]);
+    const n = ord.length ? [.5, .75, .9].map(qq => nFor(ord.map(d => d[1]), qq)) : [0, 0, 0];
+    ns.push(n); ord.slice(0, n[0]).forEach(d => in50[d[0]]++); ord.slice(0, n[2]).forEach(d => in90[d[0]]++);
+  }
+  const pct = (a, p) => { const s = a.slice().sort((u, v) => u - v); return s[Math.min(s.length - 1, Math.max(0, Math.round(p * (s.length - 1))))]; };
+  const out = { B: BOOT_CUSTOM, n: {}, h90: [], c: {} };
+  ["50", "75", "90"].forEach((q, i) => { const v = ns.map(n => n[i]); out.n[q] = [pct(v, .05), pct(v, .5), pct(v, .95)]; });
+  ns.forEach(n => { out.h90[n[2]] = (out.h90[n[2]] || 0) + 1; }); for (let i = 0; i < out.h90.length; i++) out.h90[i] = out.h90[i] || 0;
+  C.forEach((c, i) => { if (in90[i] > 0) out.c[c.iso] = [in50[i] / BOOT_CUSTOM, in90[i] / BOOT_CUSTOM]; });
+  return out;
+}
 const LC_MIN = 0.1; // Tg C/yr: smaller land cover rows are left blank in the grid and the map
 const NRT0 = 2023; // first year from GFED5.1 NRT (VIIRS); earlier years are GFED5.1
 function pickHtml(id, val, n, noun = "") {
@@ -403,9 +468,10 @@ function nFor(vals, q) { const tot = d3.sum(vals); let c = 0;
 
 // ---------- compute everything for the current switches ----------
 function compute() {
+  ensureSeries(SK()); // before OTHER is read: a new mix gets its comparison series here
   const k = D.years.indexOf(state.per) + 1, yrs = D.years.slice(0, k), o = OTHER[SK()];
   const h = Math.floor(k / 2), y1s = yrs.slice(0, h), y2s = yrs.slice(h); // first and second half of the period
-  const boot = D.boot[SK() + state.per];
+  const boot = D.boot[SK() + state.per] || (D.boot[SK() + state.per] = bootCustom(SK(), state.per));
   const rows = D.countries.map(c => {
     const y = c[SK()].slice(0, k), t = trend(yrs, y), to = trend(yrs, c[o].slice(0, k));
     const ovSum = d3.sum(c.ov.slice(0, k)), ndSum = d3.sum(c.nd.slice(0, k));
@@ -457,7 +523,7 @@ function showTip(ev, html) { tip.innerHTML = html; tip.hidden = false;
   tip.style.left = x + "px"; tip.style.top = y + "px"; }
 const hideTip = () => { tip.hidden = true; };
 const el = (tag, attrs = {}, html = "") => { const e = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); e.innerHTML = html; return e; };
-const serColor = s => s.startsWith("lc_") ? `var(--lc-${s.slice(3)})` : `var(--s-${s})`;
+const serColor = s => s.startsWith("lc_") ? `var(--lc-${s.slice(3)})` : s.startsWith("lcm_") ? "var(--s-al)" : `var(--s-${s})`;
 const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 // every chart is named after its panel title for screen readers
 const svgIn = (node, W, H) => d3.select(node).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
@@ -516,7 +582,7 @@ function render() {
   R = compute();
   const app = document.getElementById("app"); app.innerHTML = "";
   const P = `2002–${state.per}`, H1 = `${R.y1s[0]}–${R.y1s[R.y1s.length - 1]}`, H2 = `${R.y2s[0]}–${state.per}`;
-  const other = SER_NAME[OTHER[SK()]], B = D.bootB, col = serColor(SK());
+  const other = SER_NAME[OTHER[SK()]], B = R.boot.B || D.bootB, col = serColor(SK());
   const sh = s => R.byStatus[s] / R.totRise, wch = 100 * (R.world.m2 / R.world.m1 - 1), wt = R.world.t;
   const half = R.rising.slice(0, R.n[50]), sure = R.rows.filter(r => r.f90 > 0).sort((a, b) => b.f90 - a.f90 || b.f50 - a.f50), core = sure.filter(r => r.f90 >= .8);
   const halfLabel = n => `${plural(n, "country", "countries")} = half the rise`;
@@ -659,7 +725,7 @@ function render() {
     <p><b>Fire carbon.</b> GFED5.1 (2002–2022) and GFED5.1 NRT reprocessed with combined VIIRS (2023–2025), shared out to countries on a 0.05° grid; the numbers of rsl-slu.github.io/wildfire and the shared data sheet. Tg C per year; × 3.664 for Tg CO₂.</p>
     <p><b>Definitions and forest type.</b> Forest overall = GFED classes boreal forest (sparse boreal 2 + boreal 3), temperate forest (7), tropical forest (12) and deforestation (16). Without deforestation = classes 2, 3, 7 and 12. The forest-type split is each class's share of forest-overall carbon over the period; the map colours the largest of the three forest classes.</p>
     <p><b>Trend.</b> Theil–Sen slope (Tg C/yr per year), also as % of the period mean per year; Mann–Kendall test, significant when p &lt; ${state.alpha} (slider; 0.05 is the paper's convention). 95% range of the slope from Sen (1968), as in scipy.stats.theilslopes. No correction for serial correlation or for testing many countries. Countries below ${MIN_MEAN} Tg C/yr are hatched on the map and left out of the trend chart.</p>
-    <p><b>All land cover series.</b> Every fire in every GFED5.1 class (1–16), so savanna, grassland, shrubland, cropland, peat and deforestation fires count along with forest. All goals, the map, the reruns and the drawer then use this series; the forest-type donut stays forest only. Trend reliability uses the series' own mean (≥ ${MIN_MEAN} Tg C/yr). The land cover picker beside the switch narrows every number to one group (default: all classes); its reruns are precomputed per group.</p>
+    <p><b>All land cover series.</b> Every fire in every GFED5.1 class (1–16), so savanna, grassland, shrubland, cropland, peat and deforestation fires count along with forest. All goals, the map, the reruns and the drawer then use this series; the forest-type donut stays forest only. Trend reliability uses the series' own mean (≥ ${MIN_MEAN} Tg C/yr). The land cover picker beside the switch narrows every number to the ticked groups, summed (default: all classes). Reruns for one group are precomputed (${fmt(D.bootB, 0)}); for a mix of groups they run in the browser with ${fmt(BOOT_CUSTOM, 0)} resamples, same method.</p>
     <p><b>Land cover.</b> All fire carbon, split by the GFED5.1 land-cover class of the burned cell: ${LC.map(g => `${g.label} (${g.cls})`).join(", ")}. Forest here equals the “without deforestation” series. First and second half compared with a two-sided Mann–Whitney U test on the yearly values (normal approximation with tie correction), significant at the slider's p. Rows below ${LC_MIN} Tg C/yr in both halves are left blank. Same numbers as 07_landcover_halves.py.</p>
     <p><b>Halves.</b> ${H1} against ${H2} (${R.y1s.length} and ${R.y2s.length} years): change in the mean, and a Theil–Sen trend with Mann–Kendall p inside each half. Countries holding 50, 75 or 90% of the increase are counted as in Goal 2b, from the countries whose mean went up.</p>
     <p><b>Goal 2b.</b> Countries with a positive slope, ranked by slope in Tg C/yr per year; the smallest number whose slopes add up to 50, 75 or 90% of the summed positive slopes. Falling countries are left out, and because Theil–Sen slopes are not additive the sum differs from the world trend. The map's first layer shows each country's share of this sum.</p>
@@ -1329,11 +1395,23 @@ function bindSeg(id, key, cast) {
 }
 bindSeg("ser", "ser", String);
 // land cover picker: only with "All land cover"; default = all classes together
-const lcSelEl = document.getElementById("lcsel");
-lcSelEl.innerHTML = `<option value="all">All classes</option>` + LC.map(g => `<option value="${g.k}">${g.label}</option>`).join("");
-const syncLcSel = () => { lcSelEl.hidden = state.ser !== "al"; };
+const lcSelEl = document.getElementById("lcsel"), lcMenu = lcSelEl.querySelector(".lcmenu"), lcSum = document.getElementById("lcsum");
+lcMenu.innerHTML = LC.map(g => `<label><input type="checkbox" value="${g.k}" checked><span class="sw" style="background:${g.c}"></span>${g.label}</label>`).join("")
+  + `<div class="row"><button type="button" data-a="all">Select all</button><button type="button" data-a="forest">Forest only</button><button type="button" data-a="noforest">Non-forest</button></div>`;
+const boxes = [...lcMenu.querySelectorAll("input")];
+function setLc(keys) {
+  if (!keys.length) { boxes.forEach(b => { b.checked = state.lcSel.includes(b.value); }); return; } // keep at least one class
+  state.lcSel = keys; boxes.forEach(b => { b.checked = keys.includes(b.value); });
+  lcSum.textContent = keys.length === LC.length ? "All classes" : keys.length === 1 ? LC.find(g => g.k === keys[0]).label
+    : keys.length <= 2 ? keys.map(k => LC.find(g => g.k === k).s).join(" + ") : `${keys.length} of ${LC.length} classes`;
+  rerender();
+}
+boxes.forEach(b => b.addEventListener("change", () => setLc(boxes.filter(x => x.checked).map(x => x.value))));
+lcMenu.querySelectorAll(".row button").forEach(b => b.addEventListener("click", () => setLc(
+  b.dataset.a === "all" ? LC.map(g => g.k) : b.dataset.a === "forest" ? ["fo"] : LC.map(g => g.k).filter(k => k !== "fo" && k !== "df"))));
+document.addEventListener("click", e => { if (!lcSelEl.contains(e.target)) lcSelEl.open = false; });
+const syncLcSel = () => { lcSelEl.hidden = state.ser !== "al"; if (lcSelEl.hidden) lcSelEl.open = false; };
 document.querySelectorAll("#ser button").forEach(b => b.addEventListener("click", syncLcSel));
-lcSelEl.addEventListener("change", e => { state.lcSel = e.target.value; rerender(); });
 syncLcSel(); bindSeg("per", "per", Number);
 { // charts are drawn at the container width, so redraw (without animation) when that width changes
   let lastW = 0, tmr;
