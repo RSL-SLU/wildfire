@@ -1305,8 +1305,13 @@ function rerender(animate = true) {
   const open = drawer.hidden ? null : drawer.dataset.iso;
   const expanded = [...document.querySelectorAll("#app details")].map(d => d.open);
   const keep = DUR; if (!animate) DUR = 0;
+  // stay on the chart being looked at: hold the page height while it is rebuilt, then put the scroll back
+  const app = document.getElementById("app"), y = window.scrollY;
+  app.style.minHeight = app.offsetHeight + "px";
   render();
   document.querySelectorAll("#app details").forEach((d, i) => { if (expanded[i]) d.open = true; });
+  app.style.minHeight = "";
+  window.scrollTo({ top: y, behavior: "instant" });
   if (open) openCountry(open, false);
   DUR = keep;
 }
