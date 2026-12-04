@@ -18,8 +18,9 @@
   --ocean: #edf2f5; --land: #e6e4de; --land-2: #d6d4cd; --border: #ffffff;
   --div-neg: #1c5cab; --div-neg-2: #86b6ef; --div-mid: #ecebe6; --div-pos-2: #ef9a8e; --div-pos: #b3261e;
   --seq-1: #f7b27a; --seq-2: #e3683a; --seq-3: #b5321e;
-  --s-ov: #7a5aa6; --s-nd: #2f7d4f;
+  --s-ov: #7a5aa6; --s-nd: #2f7d4f; --s-al: #8a5a2b;
   --fx-bo: #2a78d6; --fx-tr: #eb6834; --fx-te: #1baf7a; --fx-df: #eda100;
+  --lc-fo: #2f7d4f; --lc-df: #eda100; --lc-sv: #9c8a2e; --lc-gs: #d8cb86; --lc-cr: #6250d6; --lc-pt: #7b4a2c; --lc-ot: #a7a59f;
   --managed: #2f7d4f; --unmanaged: #d9822b; --partial: #9fb3a4; --absent: #c9c8c2;
   --chip: #e8e8e2; --shadow: 0 1px 2px rgba(20,20,20,.06); --fall: #d3dde8;
   --font-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
@@ -33,8 +34,9 @@
   --ocean: #131b22; --land: #27292c; --land-2: #34363a; --border: #121315;
   --div-neg: #5598e7; --div-neg-2: #2c4f7c; --div-mid: #34363a; --div-pos-2: #84403a; --div-pos: #e66767;
   --seq-1: #8a2d16; --seq-2: #d0562a; --seq-3: #f7a35f;
-  --s-ov: #9a82cf; --s-nd: #3f9d63;
+  --s-ov: #9a82cf; --s-nd: #3f9d63; --s-al: #c48a55;
   --fx-bo: #3987e5; --fx-tr: #d95926; --fx-te: #199e70; --fx-df: #c98500;
+  --lc-fo: #3f9d63; --lc-df: #c98500; --lc-sv: #b3a043; --lc-gs: #6f6838; --lc-cr: #9085e9; --lc-pt: #a47252; --lc-ot: #6e6c67;
   --managed: #3f9d63; --unmanaged: #e0913a; --partial: #4e6355; --absent: #45474b;
   --chip: #26282b; --shadow: none; color-scheme: dark; --fall: #2b3540; } }
 :root[data-theme="dark"] {
@@ -43,8 +45,9 @@
   --ocean: #131b22; --land: #27292c; --land-2: #34363a; --border: #121315;
   --div-neg: #5598e7; --div-neg-2: #2c4f7c; --div-mid: #34363a; --div-pos-2: #84403a; --div-pos: #e66767;
   --seq-1: #8a2d16; --seq-2: #d0562a; --seq-3: #f7a35f;
-  --s-ov: #9a82cf; --s-nd: #3f9d63;
+  --s-ov: #9a82cf; --s-nd: #3f9d63; --s-al: #c48a55;
   --fx-bo: #3987e5; --fx-tr: #d95926; --fx-te: #199e70; --fx-df: #c98500;
+  --lc-fo: #3f9d63; --lc-df: #c98500; --lc-sv: #b3a043; --lc-gs: #6f6838; --lc-cr: #9085e9; --lc-pt: #a47252; --lc-ot: #6e6c67;
   --managed: #3f9d63; --unmanaged: #e0913a; --partial: #4e6355; --absent: #45474b;
   --chip: #26282b; --shadow: none; color-scheme: dark; --fall: #2b3540; }
 
@@ -229,6 +232,28 @@ td.empty { font-family: var(--font-body); color: var(--muted); text-align: left;
 .find input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .chart.map { overflow-x: auto; }
 @media (max-width: 640px) { .chart.map svg { min-width: 760px; } .find input { width: 100%; } .find { flex: 1 1 100%; } }
+@media (max-width: 640px) {
+  h1 { font-size: 26px; }
+  .top { gap: 8px 16px; padding-block: 10px 8px; }
+  .title .site { margin-bottom: 6px; }
+  .ctls { gap: 6px; }
+  .seg button { padding: 7px 11px; font-size: 13px; }
+  .alpha { padding: 5px 12px; } .alpha input { width: 84px; }
+  .themebtn { min-height: 34px; padding: 0 12px; }
+  /* section links: one swipeable row instead of three wrapped rows */
+  .jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+  .jump::-webkit-scrollbar { display: none; }
+  .jump a { white-space: nowrap; padding: 8px 12px; font-size: 13px; }
+  .chart.map svg { min-width: 560px; }
+  .ghead .lede { font-size: 16px; }
+  .kpi .n { font-size: 32px; } .big { font-size: 38px; }
+  .goalsec { margin-top: 44px; }
+  .panel { padding: 12px 12px 10px; }
+}
+.lcgrid { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 5px 10px; align-items: center; font-size: 13.5px; margin: 0; }
+.lcgrid .sw { width: 12px; height: 12px; border-radius: 3px; }
+.lcgrid b { font-family: var(--font-data); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+.dsub { font: 650 14px var(--font-display); font-stretch: 90%; margin: 6px 0 -4px; }
 .fxbar { display: flex; gap: 2px; height: 12px; border-radius: 3px; overflow: hidden; }
 .fxbar span { display: block; min-width: 2px; }
 </style>
@@ -259,7 +284,9 @@ td.empty { font-family: var(--font-body); color: var(--muted); text-align: left;
       <div class="seg" id="ser">
         <button type="button" id="ser-nd" data-v="nd" aria-pressed="true"><span class="dot" style="background:var(--s-nd)"></span>Without deforestation</button>
         <button type="button" id="ser-ov" data-v="ov" aria-pressed="false"><span class="dot" style="background:var(--s-ov)"></span>Forest overall</button>
+        <button type="button" id="ser-al" data-v="al" aria-pressed="false"><span class="dot" style="background:var(--s-al)"></span>All land cover</button>
       </div>
+      <label class="vh" for="lcsel">Land cover</label><select class="pick" id="lcsel" hidden></select>
       <div class="seg" id="per">
         <button type="button" id="per-2025" data-v="2025" aria-pressed="true">2002–2025</button>
         <button type="button" id="per-2022" data-v="2022" aria-pressed="false">2002–2022</button>
@@ -272,7 +299,7 @@ td.empty { font-family: var(--font-body); color: var(--muted); text-align: left;
       <label class="find"><span class="vh">Find a country</span><input id="find" list="countrylist" placeholder="Find a country" autocomplete="off"></label>
       <datalist id="countrylist"></datalist>
     </div>
-    <nav class="jump" aria-label="Sections"><a href="#overview">Overview</a><a href="#map">Map</a><a href="#goal1">Goal 1 · Rising?</a><a href="#goal2">Goal 2 · Drivers</a><a href="#goal3">Goal 3 · Unmanaged land</a><a href="#goal2a">Goal 2a · Draft</a><a href="#methods">Methods</a></nav>
+    <nav class="jump" aria-label="Sections"><a href="#overview">Overview</a><a href="#map">Map</a><a href="#landcover">Land cover</a><a href="#goal1">Goal 1 · Rising?</a><a href="#goal2">Goal 2 · Drivers</a><a href="#goal3">Goal 3 · Unmanaged land</a><a href="#goal2a">Goal 2a · Draft</a><a href="#methods">Methods</a></nav>
   </header>
   <div id="app"><p class="loading">Loading country series…</p></div>
 </div>
@@ -285,7 +312,11 @@ const SHORT = { "Democratic Republic of the Congo": "DR Congo", "United States o
   "Central African Republic": "Central African Rep.", "Republic of the Congo": "Rep. Congo",
   "United Republic of Tanzania": "Tanzania", "Bosnia and Herzegovina": "Bosnia & Herz." };
 const short = n => SHORT[n] || n;
-const SER_NAME = { nd: "without deforestation", ov: "forest overall" };
+const SER_NAME = { nd: "without deforestation", ov: "forest overall", al: "all land cover" };
+// the series drawn next to the chosen one for comparison
+const OTHER = { nd: "ov", ov: "nd", al: "ov" };
+// "forest fire" in headings, or plain "fire" when the all land cover series is on
+const FF = () => state.ser !== "al" ? "forest fire" : state.lcSel === "all" ? "fire" : LC.find(g => g.k === state.lcSel).label.toLowerCase() + " fire";
 const ST = {
   unmanaged: { label: "Reports unmanaged forest", color: "var(--unmanaged)" },
   managed: { label: "All forest managed", color: "var(--managed)" },
@@ -296,9 +327,21 @@ const ST = {
 const MIN_MEAN = 1.0;
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let DUR = RM ? 0 : 650;
-const state = { ser: "nd", per: 2025, top1: 20, top2: 10, top3: 10, layer: "tonnes", alpha: 0.05 };
+const state = { ser: "nd", lcSel: "all", per: 2025, top1: 20, top2: 10, top3: 10, topLc: 20, layer: "tonnes", alpha: 0.05 };
 const FX = [{ k: "bo", label: "Boreal forest", c: "var(--fx-bo)" }, { k: "tr", label: "Tropical forest", c: "var(--fx-tr)" },
   { k: "te", label: "Temperate forest", c: "var(--fx-te)" }, { k: "df", label: "Deforestation", c: "var(--fx-df)" }];
+// land cover groups of ALL fires (GFED5.1 classes): meeting feedback, savanna and grassland matter as much as forest
+const LC = [{ k: "fo", label: "Forest", s: "Forest", c: "var(--lc-fo)", cls: "2, 3, 7, 12" },
+  { k: "df", label: "Deforestation", s: "Defor.", c: "var(--lc-df)", cls: "16" },
+  { k: "sv", label: "Savanna", s: "Savanna", c: "var(--lc-sv)", cls: "10, 11" },
+  { k: "gs", label: "Grassland & shrubland", s: "Grass", c: "var(--lc-gs)", cls: "4, 5, 6, 8, 9" },
+  { k: "cr", label: "Cropland", s: "Crop", c: "var(--lc-cr)", cls: "14" },
+  { k: "pt", label: "Peat", s: "Peat", c: "var(--lc-pt)", cls: "15" },
+  { k: "ot", label: "Tundra & other", s: "Other", c: "var(--lc-ot)", cls: "1, 13" }];
+// the series key used for every number: nd, ov, al, or lc_xx for one land cover group under "All land cover"
+const SK = () => state.ser === "al" && state.lcSel !== "all" ? "lc_" + state.lcSel : state.ser;
+LC.forEach(g => { SER_NAME["lc_" + g.k] = g.label.toLowerCase() + " fires"; OTHER["lc_" + g.k] = "al"; });
+const LC_MIN = 0.1; // Tg C/yr: smaller land cover rows are left blank in the grid and the map
 const NRT0 = 2023; // first year from GFED5.1 NRT (VIIRS); earlier years are GFED5.1
 function pickHtml(id, val, n, noun = "") {
   return `<select class="pick" id="${id}" aria-label="How many countries">${[[10, noun ? `10 ${noun}` : "Top 10"], [20, noun ? `20 ${noun}` : "Top 20"], [0, `All (${n})`]]
@@ -334,6 +377,20 @@ function mannKendallP(y) {
   return 2 * (1 - normCdf(Math.abs(z)));
 }
 const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+// Mann-Whitney U, two-sided, normal approximation with tie and continuity correction (as scipy's asymptotic method)
+function mannWhitneyP(a, b) {
+  const n1 = a.length, n2 = b.length, n = n1 + n2, all = [...a.map(v => [v, 0]), ...b.map(v => [v, 1])].sort((p, q) => p[0] - q[0]);
+  const rank = new Array(n); let tie = 0;
+  for (let i = 0; i < n;) { let j = i; while (j + 1 < n && Math.abs(all[j + 1][0] - all[i][0]) < 1e-9) j++;
+    const t = j - i + 1; for (let k = i; k <= j; k++) rank[k] = (i + j) / 2 + 1; tie += t ** 3 - t; i = j + 1; }
+  let r1 = 0; all.forEach((p, i) => { if (!p[1]) r1 += rank[i]; });
+  const u = r1 - n1 * (n1 + 1) / 2, mu = n1 * n2 / 2, sd = Math.sqrt(n1 * n2 / 12 * ((n + 1) - tie / (n * (n - 1))));
+  if (!(sd > 0)) return NaN;
+  return Math.min(1, 2 * (1 - normCdf(Math.max(0, Math.abs(u - mu) - 0.5) / sd)));
+}
+// first half against second half of one series
+function halvesOf(y, h) { const a = y.slice(0, h), b = y.slice(h), m1 = mean(a), m2 = mean(b);
+  return { y, m: mean(y), m1, m2, d: m2 - m1, rch: m1 > 0 ? 100 * (m2 / m1 - 1) : NaN, p: m1 > 0 || m2 > 0 ? mannWhitneyP(a, b) : NaN }; }
 function trend(x, y) {
   const m = mean(y);
   if (!(m > 0)) return { mean: 0, slope: NaN, pct: NaN, p: NaN, sig: false };
@@ -346,24 +403,29 @@ function nFor(vals, q) { const tot = d3.sum(vals); let c = 0;
 
 // ---------- compute everything for the current switches ----------
 function compute() {
-  const k = D.years.indexOf(state.per) + 1, yrs = D.years.slice(0, k), o = state.ser === "nd" ? "ov" : "nd";
+  const k = D.years.indexOf(state.per) + 1, yrs = D.years.slice(0, k), o = OTHER[SK()];
   const h = Math.floor(k / 2), y1s = yrs.slice(0, h), y2s = yrs.slice(h); // first and second half of the period
-  const boot = D.boot[state.ser + state.per];
+  const boot = D.boot[SK() + state.per];
   const rows = D.countries.map(c => {
-    const y = c[state.ser].slice(0, k), t = trend(yrs, y), to = trend(yrs, c[o].slice(0, k));
+    const y = c[SK()].slice(0, k), t = trend(yrs, y), to = trend(yrs, c[o].slice(0, k));
     const ovSum = d3.sum(c.ov.slice(0, k)), ndSum = d3.sum(c.nd.slice(0, k));
     const m1 = mean(y.slice(0, h)), m2 = mean(y.slice(h));
     const fx = {}, fx_abs = {}; FX.forEach(f => { fx_abs[f.k] = c.fx[f.k].slice(0, k); fx[f.k] = ovSum > 0 ? d3.sum(fx_abs[f.k]) / ovSum : 0; });
     // map colour: the largest of the three forest classes (three hues stay apart for colour-blind readers on a map)
     const dom = ovSum > 0 ? FX.slice(0, 3).reduce((a, f) => fx[f.k] > fx[a.k] ? f : a) : null;
     const bt = boot.c[c.iso] || [0, 0];
-    return { ...c, y, t, to, reliable: ovSum / k >= MIN_MEAN, deforShare: ovSum > 0 ? 1 - ndSum / ovSum : 0,
+    const lc = {}; LC.forEach(g => { lc[g.k] = halvesOf(c.lc[g.k].slice(0, k), h); });
+    const all = halvesOf(yrs.map((_, i) => d3.sum(LC, g => c.lc[g.k][i])), h);
+    const lcDom = all.m > 0 ? LC.reduce((a, g) => lc[g.k].m > lc[a.k].m ? g : a) : null;
+    return { ...c, y, t, to, lc, all, lcDom, reliable: (state.ser === "al" ? d3.sum(y) : ovSum) / k >= MIN_MEAN, deforShare: ovSum > 0 ? 1 - ndSum / ovSum : 0,
       unmanShare: c.man != null && c.unman != null && c.man + c.unman > 0 ? c.unman / (c.man + c.unman) : null,
       m1, m2, d: m2 - m1, rch: m1 > 0 ? 100 * (m2 / m1 - 1) : NaN, t1: trend(y1s, y.slice(0, h)), t2: trend(y2s, y.slice(h)),
       fx, fx_abs, dom, f50: bt[0], f90: bt[1] };
   });
   const byIso = new Map(rows.map(r => [r.iso, r]));
-  const wy = D.world[state.ser].slice(0, k), world = { y: wy, other: D.world[o].slice(0, k), t: trend(yrs, wy), m1: mean(wy.slice(0, h)), m2: mean(wy.slice(h)) };
+  const wy = D.world[SK()].slice(0, k), world = { y: wy, other: D.world[o].slice(0, k), t: trend(yrs, wy), m1: mean(wy.slice(0, h)), m2: mean(wy.slice(h)) };
+  const wlc = {}; LC.forEach(g => { wlc[g.k] = halvesOf(D.world.lc[g.k].slice(0, k), h); });
+  const wall = halvesOf(yrs.map((_, i) => d3.sum(LC, g => D.world.lc[g.k][i])), h);
   const rising = rows.filter(r => r.t.slope > 0).sort((a, b) => b.t.slope - a.t.slope);
   const rv = rising.map(r => r.t.slope), totRise = d3.sum(rv), fall = d3.sum(rows.filter(r => r.t.slope < 0), r => r.t.slope);
   let c = 0; rising.forEach(r => { c += r.t.slope; r.cum = c / totRise; });
@@ -380,7 +442,7 @@ function compute() {
   const byStatus = {}; Object.keys(ST).forEach(s => byStatus[s] = 0);
   rising.forEach(r => byStatus[r.st] += r.t.slope);
   const rel = rows.filter(r => r.reliable);
-  return { k, yrs, h, y1s, y2s, boot, rows, byIso, world, rising, totRise, fall, n, inc, totInc, nInc, annual, byStatus, rel,
+  return { k, yrs, h, y1s, y2s, boot, rows, byIso, world, wlc, wall, lcRows: rows.filter(r => r.all.m > 0).sort((a, b) => b.all.m - a.all.m), rising, totRise, fall, n, inc, totInc, nInc, annual, byStatus, rel,
     up: rel.filter(r => r.t.sig && r.t.pct > 0), down: rel.filter(r => r.t.sig && r.t.pct < 0) };
 }
 
@@ -395,11 +457,11 @@ function showTip(ev, html) { tip.innerHTML = html; tip.hidden = false;
   tip.style.left = x + "px"; tip.style.top = y + "px"; }
 const hideTip = () => { tip.hidden = true; };
 const el = (tag, attrs = {}, html = "") => { const e = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); e.innerHTML = html; return e; };
-const serColor = s => `var(--s-${s})`;
+const serColor = s => s.startsWith("lc_") ? `var(--lc-${s.slice(3)})` : `var(--s-${s})`;
 const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 // every chart is named after its panel title for screen readers
 const svgIn = (node, W, H) => d3.select(node).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
-  .attr("aria-label", (node.closest(".panel")?.querySelector("h3")?.textContent || "Chart") + `, ${SER_NAME[state.ser]}, 2002–${state.per}`);
+  .attr("aria-label", (node.closest(".panel")?.querySelector("h3")?.textContent || "Chart") + `, ${SER_NAME[SK()]}, 2002–${state.per}`);
 // draw at the container's real width so chart text stays at its set size on phones and wide screens
 const chartW = (node, def) => Math.max(300, Math.round(node.clientWidth) || def);
 // drop a label that would collide with one already placed; returns true when it was kept
@@ -420,12 +482,14 @@ function drawLine(path) { if (RM) return; const L = path.node().getTotalLength()
     .on("end", function () { d3.select(this).attr("stroke-dasharray", null); }); }
 function divColor() { const st = [cssVar("--div-neg"), cssVar("--div-neg-2"), cssVar("--div-mid"), cssVar("--div-pos-2"), cssVar("--div-pos")];
   return d3.scaleLinear().domain([-6, -2.5, 0, 2.5, 6]).range(st).interpolate(d3.interpolateRgb).clamp(true); }
-function nameLabel(g, r, x, y, anchor = "end") {
-  g.append("text").attr("class", "lbl link").attr("x", x).attr("y", y).attr("dy", "0.32em").attr("text-anchor", anchor).text(short(r.name)).on("click", () => openCountry(r.iso)); }
+const TIGHT = { "Central African Rep.": "C. African Rep.", "Bosnia & Herz.": "Bosnia & H.", "United Arab Emirates": "UAE" };
+function nameLabel(g, r, x, y, anchor = "end", tight = false) {
+  const n = short(r.name);
+  g.append("text").attr("class", "lbl link").attr("x", x).attr("y", y).attr("dy", "0.32em").attr("text-anchor", anchor).text(tight ? TIGHT[n] || n : n).on("click", () => openCountry(r.iso)); }
 const ttCountry = r => `<div class="t">${r.name}</div><div class="r">${sgn(r.t.pct, 2)}%/yr · p ${pfmt(r.t.p)}</div><div class="r">mean ${fmt(r.t.mean, 2)} Tg C/yr</div>`;
 
 // ---------- page structure helpers ----------
-const settingsLine = () => `${SER_NAME[state.ser][0].toUpperCase() + SER_NAME[state.ser].slice(1)} · 2002–${state.per} · significant at p &lt; ${state.alpha}`;
+const settingsLine = () => `${SER_NAME[SK()][0].toUpperCase() + SER_NAME[SK()].slice(1)} · 2002–${state.per} · significant at p &lt; ${state.alpha}`;
 function goalSection(id, no, q, lede, kpis, draft = false) {
   const s = el("section", { class: "goalsec", id });
   s.innerHTML = `<div class="ghead"><div class="qrow" style="justify-content:space-between"><span class="gno">${no}${draft ? ' <span class="draft">Draft definition</span>' : ""}</span><span class="setline">${settingsLine()}</span></div>
@@ -452,7 +516,7 @@ function render() {
   R = compute();
   const app = document.getElementById("app"); app.innerHTML = "";
   const P = `2002–${state.per}`, H1 = `${R.y1s[0]}–${R.y1s[R.y1s.length - 1]}`, H2 = `${R.y2s[0]}–${state.per}`;
-  const other = SER_NAME[state.ser === "nd" ? "ov" : "nd"], B = D.bootB, col = serColor(state.ser);
+  const other = SER_NAME[OTHER[SK()]], B = D.bootB, col = serColor(SK());
   const sh = s => R.byStatus[s] / R.totRise, wch = 100 * (R.world.m2 / R.world.m1 - 1), wt = R.world.t;
   const half = R.rising.slice(0, R.n[50]), sure = R.rows.filter(r => r.f90 > 0).sort((a, b) => b.f90 - a.f90 || b.f50 - a.f50), core = sure.filter(r => r.f90 >= .8);
   const halfLabel = n => `${plural(n, "country", "countries")} = half the rise`;
@@ -461,7 +525,7 @@ function render() {
   // ---- overview: world series, forest-type donut, three headline cards
   const ov = el("section", { id: "overview" });
   ov.innerHTML = `<h2 class="vh">Overview</h2><div class="hero">
-      ${panel("World forest fire carbon, Tg C per year", "cw", `<span class="key"><span><span class="sw" style="background:${col}"></span>${SER_NAME[state.ser]}</span><span><span class="sw" style="background:var(--muted);height:2px"></span>${other}</span><span><span class="sw" style="background:var(--accent);height:2px"></span>trend</span></span>`)}
+      ${panel(`World ${FF()} carbon, Tg C per year`, "cw", `<span class="key"><span><span class="sw" style="background:${col}"></span>${SER_NAME[SK()]}</span><span><span class="sw" style="background:var(--muted);height:2px"></span>${other}</span><span><span class="sw" style="background:var(--accent);height:2px"></span>trend</span></span>`)}
       ${panel(`Which forests burn, ${P}`, "cfx")}
     </div>
     <div class="kpirow">
@@ -483,6 +547,7 @@ function render() {
   redrawMap();
   map.querySelectorAll("#layer button").forEach(b => b.addEventListener("click", () => {
     state.layer = b.dataset.v; map.querySelectorAll("#layer button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); redrawMap(); }));
+  const lcs = landcoverSection(H1, H2, P); app.append(lcs); lcs.drawCharts();
 
   // ---- Goal 1: the answer follows the test, so it cannot contradict the controls
   const halvesTxt = `${H2} averaged ${sgn(wch, 0)}% ${wch >= 0 ? "more" : "less"} than ${H1}`;
@@ -490,7 +555,7 @@ function render() {
     : wt.pct > 0 ? `Rising by ${sgn(wt.pct, 1)}% a year, but not significant at p &lt; ${state.alpha} (p ${pfmt(wt.p)}); ${halvesTxt}.`
     : wt.sig ? `No: falling by ${sgn(wt.pct, 1)}% a year worldwide (p ${pfmt(wt.p)}); ${halvesTxt}.`
     : `No clear trend: ${sgn(wt.pct, 1)}% a year, not significant at p &lt; ${state.alpha}; ${halvesTxt}.`;
-  const g1 = goalSection("goal1", "Goal 1", "Is forest fire carbon rising?", lede1,
+  const g1 = goalSection("goal1", "Goal 1", `Is ${FF()} carbon rising?`, lede1,
     [[sgn(wt.pct, 1) + "%", `per year worldwide, ${P}`], [sgn(wch, 0) + "%", `${H2} against ${H1}`],
      [`${R.up.length} · ${R.down.length}`, "countries rising · falling significantly"]]);
   const cap1 = "Biggest emitters on top. The bar shows how fast each one grows (% per year); filled dot = significant trend.";
@@ -558,6 +623,7 @@ function render() {
     ${panel("Trend against unmanaged share", "c4b", `<span class="key"><span><span class="dot" style="background:var(--unmanaged)"></span>reports unmanaged</span><span><span class="dot" style="background:var(--managed)"></span>all managed</span></span>`)}</div>`);
   g3.append(p3);
   g3.append(howTo([
+    state.ser === "al" ? "<b>All land cover:</b> the UNFCCC status is about forest land only. Here it simply sorts each country's rise in all fire carbon (savanna, grassland, cropland included) by what the country reports for its forest." : "",
     unm.length ? `${names(unm.slice(0, 3))} count whole under “reports unmanaged forest”, although only part of their forest is unmanaged. A fire-level split would need a map of unmanaged land.` : "",
     none.length ? `${names(none.slice(0, 4))} ${none.length === 1 ? "has" : "have"} no usable UNFCCC forest-land number, so ${none.length === 1 ? "it falls" : "they fall"} under “no UNFCCC number”.` : "",
     allUnm.length ? `${names(allUnm)} ${allUnm.length === 1 ? "reports" : "report"} more than 90% of ${allUnm.length === 1 ? "its" : "their"} forest land as unmanaged. That is the country's own CRT submission, not a processing error.` : ""]));
@@ -593,14 +659,16 @@ function render() {
     <p><b>Fire carbon.</b> GFED5.1 (2002–2022) and GFED5.1 NRT reprocessed with combined VIIRS (2023–2025), shared out to countries on a 0.05° grid; the numbers of rsl-slu.github.io/wildfire and the shared data sheet. Tg C per year; × 3.664 for Tg CO₂.</p>
     <p><b>Definitions and forest type.</b> Forest overall = GFED classes boreal forest (sparse boreal 2 + boreal 3), temperate forest (7), tropical forest (12) and deforestation (16). Without deforestation = classes 2, 3, 7 and 12. The forest-type split is each class's share of forest-overall carbon over the period; the map colours the largest of the three forest classes.</p>
     <p><b>Trend.</b> Theil–Sen slope (Tg C/yr per year), also as % of the period mean per year; Mann–Kendall test, significant when p &lt; ${state.alpha} (slider; 0.05 is the paper's convention). 95% range of the slope from Sen (1968), as in scipy.stats.theilslopes. No correction for serial correlation or for testing many countries. Countries below ${MIN_MEAN} Tg C/yr are hatched on the map and left out of the trend chart.</p>
+    <p><b>All land cover series.</b> Every fire in every GFED5.1 class (1–16), so savanna, grassland, shrubland, cropland, peat and deforestation fires count along with forest. All goals, the map, the reruns and the drawer then use this series; the forest-type donut stays forest only. Trend reliability uses the series' own mean (≥ ${MIN_MEAN} Tg C/yr). The land cover picker beside the switch narrows every number to one group (default: all classes); its reruns are precomputed per group.</p>
+    <p><b>Land cover.</b> All fire carbon, split by the GFED5.1 land-cover class of the burned cell: ${LC.map(g => `${g.label} (${g.cls})`).join(", ")}. Forest here equals the “without deforestation” series. First and second half compared with a two-sided Mann–Whitney U test on the yearly values (normal approximation with tie correction), significant at the slider's p. Rows below ${LC_MIN} Tg C/yr in both halves are left blank. Same numbers as 07_landcover_halves.py.</p>
     <p><b>Halves.</b> ${H1} against ${H2} (${R.y1s.length} and ${R.y2s.length} years): change in the mean, and a Theil–Sen trend with Mann–Kendall p inside each half. Countries holding 50, 75 or 90% of the increase are counted as in Goal 2b, from the countries whose mean went up.</p>
     <p><b>Goal 2b.</b> Countries with a positive slope, ranked by slope in Tg C/yr per year; the smallest number whose slopes add up to 50, 75 or 90% of the summed positive slopes. Falling countries are left out, and because Theil–Sen slopes are not additive the sum differs from the world trend. The map's first layer shows each country's share of this sum.</p>
     <p><b>Reruns.</b> Nonparametric bootstrap over years: ${fmt(B, 0)} resamples of the ${R.k} years with replacement (fixed seed), Theil–Sen slope per country in each (pairs of identical years skipped), Goal 2b ranking repeated; share of resamples in which a country is among those making up 50% and 90% of the summed rise, and the 5–95% range of the counts. Assumes little year-to-year carry-over. Computed in code/04_analyzer_data.py.</p>
     <p><b>Goal 2a (draft).</b> Each year, each country's emissions above its own period mean; the number of countries making up 50, 75 or 90% of that year's excess. To be confirmed with the paper team.</p>
-    <p><b>Managed / unmanaged.</b> UNFCCC CRT Table 4.1 final area compiled by Victoria Dombrowik. Ecuador and Honduras divided by 1000 (reported in ha); EU total, France and UK "Annex" rows and the Pakistan duplicate dropped; newest submission for Denmark and Lithuania. Unmanaged coded NO or NA counted as 0. Values are as reported (Argentina, for example, reports 97% unmanaged).</p>
+    <p><b>Managed / unmanaged.</b> UNFCCC CRT Table 4.1 final area compiled by Victoria Dombrowik. Ecuador and Honduras divided by 1000 (reported in ha); EU total, France and UK "Annex" rows and the Pakistan duplicate dropped; newest submission for Denmark and Lithuania. Unmanaged coded NO or NA counted as 0. Updated 4 Dec 2026 with Victoria's notes: Papua New Guinea added (new CRT), Belize and Nepal count as all managed; DR Congo's first CRT leaves the cells blank. Values are as reported (Argentina, for example, reports 97% unmanaged).</p>
     <p><b>Product change in 2023.</b> 2023–2025 come from GFED5.1 NRT with VIIRS, shaded in the charts; trends ending in 2025 lean on these years, including Canada's record 2023 season.</p>
     <p><b>Known artefact.</b> Zimbabwe drops to 0 from 2020 because GFED's land-cover map stops classing any Zimbabwe cell as tropical forest.</p>
-    <p class="muted">${D.countries.length} countries with forest fire in at least one year. Data built ${D.built}.</p></div>`;
+    <p class="muted">${D.countries.filter(c => d3.sum(c.ov) > 0).length} countries with forest fire in at least one year; ${D.countries.length} with any fire (land cover section). Data built ${D.built}.</p></div>`;
   const mb = el("section", { class: "goalsec", id: "methods" });
   const pf = part("How the numbers are made", "From satellite fire data to each goal's answer.");
   pf.insertAdjacentHTML("beforeend", `<div class="panel">${flowFigure(H1, H2)}</div>`);
@@ -608,6 +676,118 @@ function render() {
   watchSections();
 }
 
+
+// ---------- land cover (all fires) ----------
+function landcoverSection(H1, H2, P) {
+  const w = R.wlc, tot = R.wall.m, sh = k => 100 * w[k].m / tot;
+  const top20 = R.lcRows.slice(0, 20), open = top20.filter(r => r.lc.sv.m + r.lc.gs.m > r.lc.fo.m + r.lc.df.m);
+  const sig = k => w[k].p < state.alpha ? "" : " (not significant)";
+  const g = goalSection("landcover", "Land cover", "Forest, savanna or grassland: what burns?",
+    `Forest is ${fmt(sh("fo"), 0)}% of all fire carbon worldwide; savanna is ${fmt(sh("sv"), 0)}% and grassland & shrubland ${fmt(sh("gs"), 0)}%. From ${H1} to ${H2}, forest fire carbon changed ${sgn(w.fo.rch, 0)}%${sig("fo")}, savanna ${sgn(w.sv.rch, 0)}%${sig("sv")}.`,
+    [[fmt(sh("fo"), 0) + "%", `of all fire carbon is forest (deforestation another ${fmt(sh("df"), 0)}%)`],
+     [sgn(w.fo.rch, 0) + "%", `forest fire carbon, ${H2} against ${H1}`], [sgn(w.sv.rch, 0) + "%", `savanna, ${H2} against ${H1}`],
+     [`${open.length} of 20`, "largest fire countries burn more savanna, grass and shrub than forest"]]);
+  g.querySelector(".setline").textContent = `All fires · ${P} · significant at p < ${state.alpha}`;
+  const key = `<span class="key">${LC.map(x => swKey(x.c, x.label)).join("")}</span>`;
+  const pA = part("World, first half against second half", `Average fire carbon per year in ${H1} (open dot) and ${H2} (filled dot), per land cover.`);
+  pA.insertAdjacentHTML("beforeend", panel("World, Tg C per year", "lcw"));
+  const pB = part("What burns in each country", "Each country's fire carbon split by land cover, biggest emitters on top.");
+  pB.insertAdjacentHTML("beforeend", `<div class="panel"><div class="qrow" style="justify-content:space-between">${pickHtml("toplc", state.topLc, R.lcRows.length, "biggest emitters")}${key}</div><div class="chart" id="lcm"></div></div>`);
+  const pC = part("Change per country and land cover", `${H2} against ${H1}. Red = more fire carbon, blue = less; outlined = significant (Mann–Whitney p &lt; ${state.alpha}). Blank = under ${LC_MIN} Tg C/yr.`);
+  pC.insertAdjacentHTML("beforeend", `<div class="panel"><div class="qrow" style="justify-content:space-between"><h3>Change in the mean, %</h3><span class="key" id="lchk"></span></div><div class="chart" id="lch"></div></div>`);
+  g.append(pA, pB, pC);
+  const au = R.byIso.get("AUS"), br = R.byIso.get("BRA"), shr = (r, k) => fmt(100 * r.lc[k].m / r.all.m, 0) + "%";
+  g.append(howTo([
+    `<b>Why this matters:</b> the goals above count forest only. ${au ? `In Australia forest is ${shr(au, "fo")} of fire carbon and grassland & shrubland ${shr(au, "gs")}. ` : ""}${br ? `In Brazil savanna (${shr(br, "sv")}) and grassland & shrubland (${shr(br, "gs")}) together match forest (${shr(br, "fo")}) and deforestation (${shr(br, "df")}).` : ""}`,
+    `<b>Land cover</b> is GFED5.1's class of the burned cell: ${LC.map(x => `${x.label} = classes ${x.cls}`).join("; ")}. Forest here is the same as the “without deforestation” series of the goals.`,
+    `<b>Significant</b> here compares the ${R.y1s.length} yearly values of ${H1} with the ${R.y2s.length} of ${H2} (Mann–Whitney test): unlikely to differ this much by chance. It does not need a straight-line trend.`]));
+  const long = R.lcRows.flatMap(r => LC.filter(x => r.lc[x.k].m > 0).map(x => ({ iso: r.iso, name: r.name, lab: x.label, ...r.lc[x.k], share: r.lc[x.k].m / r.all.m })));
+  g.append(tableDetails("Table: land cover per country, first and second half", long,
+    [["Country", r => r.name, "s"], ["Land cover", r => r.lab, "s"], [`Mean ${P}, Tg C/yr`, r => r.m, 3], ["Share of country, %", r => 100 * r.share, 1],
+     [`Mean ${H1}`, r => r.m1, 3], [`Mean ${H2}`, r => r.m2, 3], ["Change, Tg C/yr", r => r.d, 3], ["Change, %", r => r.rch, 0], ["p (Mann–Whitney)", r => r.p, "p"]], 2));
+  g.drawCharts = () => {
+    drawLcWorld(g.querySelector("#lcw"));
+    const lcm = g.querySelector("#lcm"), lch = g.querySelector("#lch"), redraw = () => { lcm.innerHTML = ""; lch.innerHTML = ""; drawLcMix(lcm); drawLcHeat(lch, g.querySelector("#lchk")); };
+    redraw(); bindPick(g, "toplc", "topLc", redraw);
+  };
+  return g;
+}
+const lcTop = () => state.topLc ? R.lcRows.slice(0, state.topLc) : R.lcRows;
+function drawLcWorld(node) {
+  const w = R.wlc, rowH = 30, W = chartW(node, 700), narrow = W < 560, m = { t: 6, r: narrow ? 58 : 70, b: 24, l: narrow ? 128 : 170 }, H = m.t + m.b + LC.length * rowH;
+  const x = d3.scaleLinear().domain([0, d3.max(LC, g => Math.max(w[g.k].m1, w[g.k].m2))]).nice().range([m.l, W - m.r]);
+  const s = svgIn(node, W, H);
+  s.attr("aria-label", "World fire carbon by land cover, first and second half: " + LC.map(g => `${g.label} ${fmt(w[g.k].m1, 0)} to ${fmt(w[g.k].m2, 0)} Tg C/yr`).join("; "));
+  const xt = narrow ? x.ticks(2) : x.ticks(5);
+  s.append("g").attr("class", "grid").selectAll("line").data(xt).join("line").attr("x1", d => x(d)).attr("x2", d => x(d)).attr("y1", m.t).attr("y2", H - m.b);
+  s.append("g").attr("class", "ax").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(xt).tickSizeOuter(0));
+  LC.forEach((g, i) => {
+    const v = w[g.k], cy = m.t + i * rowH + rowH / 2, gg = s.append("g"), sig = v.p < state.alpha;
+    gg.append("text").attr("x", m.l - 8).attr("y", cy).attr("dy", "0.32em").attr("text-anchor", "end").attr("class", "lbl").text(narrow && g.k === "gs" ? "Grass & shrub" : g.label);
+    gg.append("line").attr("x1", x(v.m1)).attr("x2", x(v.m1)).attr("y1", cy).attr("y2", cy).attr("stroke", g.c).attr("stroke-width", 4).attr("stroke-opacity", .55)
+      .transition().duration(DUR).delay(RM ? 0 : i * 40).attr("x2", x(v.m2));
+    gg.append("circle").attr("cx", x(v.m1)).attr("cy", cy).attr("r", 5).attr("fill", "var(--surface)").attr("stroke", g.c).attr("stroke-width", 2);
+    gg.append("circle").attr("cx", x(v.m1)).attr("cy", cy).attr("r", 6).attr("fill", g.c).transition().duration(DUR).delay(RM ? 0 : i * 40).attr("cx", x(v.m2));
+    gg.append("text").attr("x", W - 4).attr("y", cy).attr("dy", "0.32em").attr("text-anchor", "end").style("font-family", "var(--font-data)").style("font-size", "12.5px")
+      .style("fill", sig ? "var(--ink)" : "var(--muted)").attr("font-weight", sig ? 600 : 400).text(sgn(v.rch, 0) + "%" + (sig ? "" : " ns"));
+    gg.append("rect").attr("class", "hit").attr("x", 0).attr("y", cy - rowH / 2).attr("width", W).attr("height", rowH).attr("fill", "transparent")
+      .on("mousemove", ev => showTip(ev, `<div class="t">${g.label}</div><div class="r">${fmt(v.m1, 0)} → ${fmt(v.m2, 0)} Tg C/yr (${sgn(v.rch, 0)}%)</div><div class="r">p ${pfmt(v.p)}${sig ? "" : " · not significant"}</div><div class="r">${fmt(100 * v.m / R.wall.m, 1)}% of all fire carbon</div>`))
+      .on("mouseleave", hideTip);
+  });
+}
+function drawLcMix(node) {
+  const data = lcTop(), rowH = 22, W = chartW(node, 700), narrow = W < 560, m = { t: 4, r: narrow ? 46 : 60, b: 4, l: narrow ? 112 : 160 }, H = m.t + m.b + data.length * rowH;
+  const x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]), s = svgIn(node, W, H);
+  s.attr("aria-label", `Fire carbon by land cover for the ${data.length} largest fire countries`);
+  data.forEach((r, i) => {
+    const y = m.t + i * rowH, gg = s.append("g"); let acc = 0;
+    nameLabel(gg, r, m.l - 8, y + rowH / 2, "end", narrow);
+    LC.forEach(g => { const f = r.lc[g.k].m / r.all.m; if (!(f > 0)) return; const x0 = acc; acc += f;
+      gg.append("rect").attr("y", y + 3).attr("height", rowH - 6).attr("fill", g.c).attr("x", x(0)).attr("width", 0)
+        .on("mousemove", ev => showTip(ev, `<div class="t">${r.name} · ${g.label}</div><div class="r">${fmt(100 * f, 1)}% · ${fmt(r.lc[g.k].m, 2)} Tg C/yr</div><div class="r">${fmt(r.lc[g.k].m1, 2)} → ${fmt(r.lc[g.k].m2, 2)} (${sgn(r.lc[g.k].rch, 0)}%)</div>`))
+        .on("mouseleave", hideTip).on("click", () => openCountry(r.iso)).attr("class", "hit")
+        .transition().duration(DUR).delay(RM ? 0 : i * 18).attr("x", x(x0)).attr("width", Math.max(0, x(x0 + f) - x(x0) - (f > .01 ? .8 : 0))); });
+    gg.append("text").attr("x", W - 4).attr("y", y + rowH / 2).attr("dy", "0.32em").attr("text-anchor", "end").style("font-family", "var(--font-data)").style("font-size", "12px")
+      .style("fill", "var(--ink)").text(fmt(r.all.m, r.all.m < 10 ? 1 : 0));
+  });
+}
+function drawLcHeat(node, keyNode) {
+  const data = lcTop(), rowH = 24, W = chartW(node, 700), narrow = W < 560, m = { t: narrow ? 62 : 30, r: 2, b: 4, l: narrow ? 108 : 160 }, H = m.t + m.b + data.length * rowH;
+  const cw = (W - m.l - m.r) / LC.length, s = svgIn(node, W, H);
+  s.attr("aria-label", `Change in fire carbon between the halves, per country and land cover, ${data.length} largest fire countries`);
+  const st = [cssVar("--div-neg"), cssVar("--div-neg-2"), cssVar("--div-mid"), cssVar("--div-pos-2"), cssVar("--div-pos")];
+  const chg = d3.scaleLinear().domain([-1, -.4, 0, .4, 1]).range(st).interpolate(d3.interpolateRgb).clamp(true);
+  LC.forEach((g, j) => {
+    const cx = m.l + j * cw + cw / 2;
+    if (narrow) { // too narrow for side-by-side labels: tilt them
+      s.append("rect").attr("x", cx - 5).attr("y", m.t - 8).attr("width", 10).attr("height", 4).attr("rx", 1).attr("fill", g.c);
+      s.append("text").attr("transform", `translate(${cx + 2},${m.t - 12}) rotate(-55)`).style("font-size", "11px").style("fill", "var(--ink-2)").text(g.label.replace("Grassland & shrubland", "Grass & shrub").replace("Tundra & other", "Other").replace("Deforestation", "Defor."));
+    } else {
+      s.append("rect").attr("x", cx - 5).attr("y", 2).attr("width", 10).attr("height", 4).attr("rx", 1).attr("fill", g.c);
+      s.append("text").attr("x", cx).attr("y", 20).attr("text-anchor", "middle").style("font-size", "12px").style("fill", "var(--ink-2)").text(cw < 92 ? g.s : g.label.replace(" & shrubland", " & shrub"));
+    }
+  });
+  data.forEach((r, i) => {
+    const y = m.t + i * rowH, gg = s.append("g");
+    nameLabel(gg, r, m.l - 8, y + rowH / 2, "end", narrow);
+    LC.forEach((g, j) => {
+      const v = r.lc[g.k], x0 = m.l + j * cw, small = Math.max(v.m1, v.m2) < LC_MIN, sig = !small && v.p < state.alpha;
+      const lr = v.m1 > 0 && v.m2 > 0 ? Math.log2(v.m2 / v.m1) : v.m2 > 0 ? 1 : -1;
+      const cell = gg.append("rect").attr("x", x0 + 1).attr("y", y + 1).attr("width", cw - 2).attr("height", rowH - 2).attr("rx", 3)
+        .attr("fill", small ? "transparent" : chg(lr)).attr("stroke", sig ? "var(--ink)" : small ? "var(--line)" : "none").attr("stroke-width", sig ? 1.6 : 1)
+        .attr("stroke-dasharray", small ? "2 2" : null).attr("class", "hit").attr("opacity", 0)
+        .on("mousemove", ev => showTip(ev, `<div class="t">${r.name} · ${g.label}</div><div class="r">${fmt(v.m1, 2)} → ${fmt(v.m2, 2)} Tg C/yr (${sgn(v.rch, 0)}%)</div><div class="r">p ${pfmt(v.p)}${small ? ` · under ${LC_MIN} Tg C/yr` : sig ? " · significant" : ""}</div><div class="r">${fmt(100 * v.m / r.all.m, 1)}% of the country's fire carbon</div>`))
+        .on("mouseleave", hideTip).on("click", () => openCountry(r.iso));
+      cell.transition().duration(DUR).delay(RM ? 0 : i * 14 + j * 10).attr("opacity", 1);
+      if (!small && cw >= 44) {
+        const t = !isFinite(v.rch) ? "new" : Math.abs(v.rch) >= 1000 ? (v.rch > 0 ? ">+999" : "−") : sgn(v.rch, 0);
+        gg.append("text").attr("x", x0 + cw / 2).attr("y", y + rowH / 2).attr("dy", "0.32em").attr("text-anchor", "middle").style("pointer-events", "none")
+          .style("font-family", "var(--font-data)").style("font-size", "11px").style("fill", Math.abs(lr) > .7 ? "#fff" : "var(--ink)").attr("font-weight", sig ? 600 : 400).text(t);
+      }
+    });
+  });
+  keyNode.innerHTML = `${gradKey("½×", "2×", [-1, -.5, 0, .5, 1].map(v => chg(v)))}<span><span class="sw" style="border:1.6px solid var(--ink);background:transparent"></span>significant</span>`;
+}
 
 // calculation procedure, drawn as one figure: inputs at the top, one trend step, each goal at the bottom
 function flowFigure(H1, H2) {
@@ -707,9 +887,9 @@ function drawWorld(node) {
   nrtBand(s, x, y.range()[1], H - m.b);
   s.append("g").attr("class", "ax").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(yrs.filter(v => v % 4 === 2)).tickSizeOuter(0));
   s.append("g").attr("class", "ax").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSizeOuter(0));
-  s.append("g").selectAll("rect").data(w.y).join("rect").attr("x", (v, i) => x(yrs[i])).attr("width", x.bandwidth()).attr("rx", 2).attr("fill", serColor(state.ser))
+  s.append("g").selectAll("rect").data(w.y).join("rect").attr("x", (v, i) => x(yrs[i])).attr("width", x.bandwidth()).attr("rx", 2).attr("fill", serColor(SK()))
     .attr("y", y(0)).attr("height", 0)
-    .on("mousemove", (ev, v) => { const i = w.y.indexOf(v); showTip(ev, `<div class="t">${yrs[i]}</div><div class="r">${fmt(v, 0)} Tg C ${SER_NAME[state.ser]}</div><div class="r">${fmt(w.other[i], 0)} Tg C ${SER_NAME[state.ser === "nd" ? "ov" : "nd"]}</div>`); })
+    .on("mousemove", (ev, v) => { const i = w.y.indexOf(v); showTip(ev, `<div class="t">${yrs[i]}</div><div class="r">${fmt(v, 0)} Tg C ${SER_NAME[SK()]}</div><div class="r">${fmt(w.other[i], 0)} Tg C ${SER_NAME[OTHER[SK()]]}</div>`); })
     .on("mouseleave", hideTip)
     .transition().duration(DUR).delay((v, i) => RM ? 0 : i * 18).attr("y", v => y(v)).attr("height", v => y(0) - y(v));
   const cx = i => x(yrs[i]) + x.bandwidth() / 2;
@@ -758,6 +938,7 @@ const LAYERS = [
   { k: "tonnes", label: "Tonnes added", title: () => `Share of the summed rise: tonnes each country adds per year, 2002–${state.per}` },
   { k: "trend", label: "Trend", title: () => `Trend per country, %/yr, 2002–${state.per}` },
   { k: "change", label: "Half vs half", title: () => `Change in the mean, ${R.y1s[0]}–${R.y1s[R.y1s.length - 1]} to ${R.y2s[0]}–${state.per}` },
+  { k: "lc", label: "Land cover", title: () => `Land cover with the most fire carbon, all fires, 2002–${state.per}` },
   { k: "type", label: "Forest type", title: () => "Forest class with the most fire carbon (hover for the full split)" },
   { k: "unfccc", label: "UNFCCC", title: () => "What the country reports to the UNFCCC" },
   { k: "sure", label: "How sure", title: () => `Share of ${fmt(D.bootB, 0)} resamples in which the country is among those making up 90% of the rise` },
@@ -773,6 +954,7 @@ function ttFull(r) {
     <div class="r">trend ${sgn(r.t.pct, 1)}%/yr · p ${pfmt(r.t.p)}</div>
     <div class="r">halves ${fmt(r.m1, 1)} → ${fmt(r.m2, 1)} (${sgn(r.rch, 0)}%)</div>
     ${fx ? `<div class="r">${fx}</div>` : ""}
+    ${r.lcDom ? `<div class="r">all fires ${fmt(r.all.m, 1)} Tg C/yr · mostly ${r.lcDom.label.toLowerCase()} (${fmt(100 * r.lc[r.lcDom.k].m / r.all.m, 0)}%)</div>` : ""}
     <div class="r">${ST[r.st].label}${r.unmanShare != null ? ` · ${fmt(100 * r.unmanShare, 0)}% unmanaged` : ""}</div>
     ${r.t.slope > 0 ? `<div class="r">adds ${sgn(r.t.slope, 2)} Tg C/yr per year (${fmt(100 * r.t.slope / R.totRise, 1)}% of the rise)</div>` : ""}
     <div class="r">driver in ${fmt(100 * r.f90, 0)}% of reruns</div>`;
@@ -789,6 +971,7 @@ function drawMap(node, keyNode, titleNode) {
   const fill = r => {
     if (L === "tonnes") return r.t.slope > 0 ? seq(Math.sqrt(r.t.slope / R.totRise / maxSh)) : r.t.slope < 0 ? "var(--fall)" : "url(#hatch)";
     if (L === "unfccc") return ST[r.st].color;
+    if (L === "lc") return r.lcDom && r.all.m >= LC_MIN ? r.lcDom.c : "url(#hatch)";
     if (L === "type") return r.dom && r.t.mean >= 0.1 ? r.dom.c : "url(#hatch)";
     if (L === "sure") return r.f90 > 0 ? seq(r.f90) : "url(#hatch)";
     if (!r.reliable) return "url(#hatch)";
@@ -812,6 +995,7 @@ function drawMap(node, keyNode, titleNode) {
   keyNode.innerHTML = L === "tonnes" ? `${gradKey("0%", fmt(100 * maxSh, 0) + "%", [0, .5, 1].map(v => seq(v)))}${swKey("var(--fall)", "falling")}`
     : L === "trend" ? `${gradKey("−6%", "+6%", [-6, -3, 0, 3, 6].map(v => div(v)))}<span>faded: not significant</span>${below}`
     : L === "change" ? `${gradKey("½×", "2×", [-1, -.5, 0, .5, 1].map(v => chg(v)))}${below}`
+    : L === "lc" ? LC.map(g => swKey(g.c, g.label)).join("") + swKey(hatch, `under ${LC_MIN} Tg C/yr`)
     : L === "type" ? FX.slice(0, 3).map(f => swKey(f.c, f.label)).join("") + swKey(hatch, "little forest fire")
     : L === "unfccc" ? ["unmanaged", "managed", "partial", "absent"].map(k => swKey(ST[k].color, ST[k].label)).join("")
     : `${gradKey("0%", "100%", [0, .5, 1].map(v => seq(v)))}${swKey(hatch, "never")}`;
@@ -822,7 +1006,7 @@ function drawHalvesWorld(node) {
   const W = chartW(node, 520), H = 270, m = { t: 14, r: 12, b: 24, l: 50 }, yrs = R.yrs, w = R.world, h = R.h;
   const x = d3.scaleBand().domain(yrs).range([m.l, W - m.r]).padding(.22);
   const y = d3.scaleLinear().domain([0, d3.max(w.y) * 1.08]).nice().range([H - m.b, m.t]);
-  const s = svgIn(node, W, H), col = serColor(state.ser);
+  const s = svgIn(node, W, H), col = serColor(SK());
   s.append("g").attr("class", "grid").selectAll("line").data(y.ticks(4)).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", d => y(d)).attr("y2", d => y(d));
   nrtBand(s, x, m.t, H - m.b);
   s.append("g").attr("class", "ax").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(yrs.filter(v => v % 4 === 2)).tickSizeOuter(0));
@@ -841,7 +1025,7 @@ function drawDumbbell(node) {
   const pool = R.rel.slice().sort((a, b) => Math.abs(b.d) - Math.abs(a.d)), data = (state.top3 ? pool.slice(0, state.top3) : pool).sort((a, b) => b.d - a.d);
   const rowH = 25, W = chartW(node, 520), m = { t: 20, r: 64, b: 24, l: 150 }, H = m.t + m.b + data.length * rowH;
   const x = d3.scaleLinear().domain([0, d3.max(data, r => Math.max(r.m1, r.m2))]).nice().range([m.l, W - m.r]);
-  const s = svgIn(node, W, H), col = serColor(state.ser);
+  const s = svgIn(node, W, H), col = serColor(SK());
   s.append("g").attr("class", "grid").selectAll("line").data(x.ticks(W < 560 ? 3 : 4)).join("line").attr("x1", d => x(d)).attr("x2", d => x(d)).attr("y1", m.t).attr("y2", H - m.b);
   s.append("g").attr("class", "ax").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 560 ? 3 : 4).tickSizeOuter(0));
   s.append("text").attr("x", W - 4).attr("y", 11).attr("text-anchor", "end").style("fill", "var(--muted)").style("font-size", "11.5px").text("change");
@@ -910,7 +1094,7 @@ function drawDots(node) {
   const data = state.top1 ? byMean.slice(0, state.top1) : byMean; // biggest on top: a longer list only adds rows below
   const rowH = 20, W = chartW(node, 960), nw = W < 560, m = { t: 22, r: nw ? 54 : 84, b: 26, l: nw ? 160 : 190 }, H = m.t + m.b + data.length * rowH;
   const ext = d3.max(data, r => Math.max(Math.abs(r.t.pct), Math.abs(r.to.pct || 0))) || 1;
-  const x = d3.scaleLinear().domain([-ext, ext]).nice().range([m.l, W - m.r]), col = serColor(state.ser), dc = divColor();
+  const x = d3.scaleLinear().domain([-ext, ext]).nice().range([m.l, W - m.r]), col = serColor(SK()), dc = divColor();
   const s = svgIn(node, W, H);
   s.append("g").attr("class", "grid").selectAll("line").data(x.ticks(nw ? 3 : 10)).join("line").attr("x1", d => x(d)).attr("x2", d => x(d)).attr("y1", m.t).attr("y2", H - m.b);
   s.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", m.t).attr("y2", H - m.b).attr("stroke-width", 1.2);
@@ -929,7 +1113,7 @@ function drawDots(node) {
     g.append("circle").attr("cx", x(0)).attr("cy", y).attr("r", 4.5).attr("fill", r.t.sig ? col : "var(--surface)").attr("stroke", col).attr("stroke-width", 1.6)
       .transition().duration(DUR).delay(RM ? 0 : i * 12).attr("cx", x(r.t.pct));
     g.append("rect").attr("class", "hit").attr("x", m.l).attr("y", y - rowH / 2).attr("width", W - m.l - m.r).attr("height", rowH).attr("fill", "transparent")
-      .on("mousemove", ev => showTip(ev, ttCountry(r) + `<div class="r">${SER_NAME[state.ser === "nd" ? "ov" : "nd"]}: ${sgn(r.to.pct, 2)}%/yr</div>`))
+      .on("mousemove", ev => showTip(ev, ttCountry(r) + `<div class="r">${SER_NAME[OTHER[SK()]]}: ${sgn(r.to.pct, 2)}%/yr</div>`))
       .on("mouseleave", hideTip).on("click", () => openCountry(r.iso));
   });
 }
@@ -940,7 +1124,7 @@ function drawRankBars(node) {
   // the axis follows the bars; confidence intervals that run past it end in an arrow
   const top = d3.max(data, r => r.t.slope), lo = Math.min(0, Math.max(d3.min(data, r => r.t.lo), -0.5 * top)), hi = Math.max(top, Math.min(d3.max(data, r => r.t.hi), 1.6 * top));
   const x = d3.scaleLinear().domain([lo, hi]).nice().range([m.l, W - m.r]), [d0, d1] = x.domain();
-  const s = svgIn(node, W, H), col = serColor(state.ser);
+  const s = svgIn(node, W, H), col = serColor(SK());
   s.append("g").attr("class", "grid").selectAll("line").data(x.ticks(W < 560 ? 3 : 4)).join("line").attr("x1", d => x(d)).attr("x2", d => x(d)).attr("y1", m.t).attr("y2", H - m.b);
   s.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", m.t).attr("y2", H - m.b);
   s.append("g").attr("class", "ax").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 560 ? 3 : 4).tickSizeOuter(0));
@@ -1062,16 +1246,21 @@ function rerender(animate = true) {
 }
 function openCountry(iso, focus = true) {
   const r = R.rows.find(c => c.iso === iso); if (!r) return; hideTip();
-  const o = state.ser === "nd" ? "ov" : "nd", k = R.k, other = r[o].slice(0, k), yrs = R.yrs;
+  const o = OTHER[SK()], k = R.k, other = r[o].slice(0, k), yrs = R.yrs;
   if (drawer.hidden) lastFocus = document.activeElement;
   drawer.dataset.iso = r.iso;
-  drawer.innerHTML = `<div class="dhead"><div class="title"><h2 id="dtitle">${r.name}</h2><div class="sub">${r.iso} · ${SER_NAME[state.ser]}, ${R.yrs[0]}–${state.per}</div></div><button class="close" type="button" id="dclose">Close</button></div>
+  drawer.innerHTML = `<div class="dhead"><div class="title"><h2 id="dtitle">${r.name}</h2><div class="sub">${r.iso} · ${SER_NAME[SK()]}, ${R.yrs[0]}–${state.per}</div></div><button class="close" type="button" id="dclose">Close</button></div>
     <span class="chipx">${ST[r.st].label}${r.reliable ? "" : ` · below ${MIN_MEAN} Tg C/yr`}</span>
     <div class="dstats"><div><span class="k">Trend</span><span class="v" style="color:${r.t.sig ? "var(--accent)" : "var(--ink)"}">${sgn(r.t.pct, 1)}%</span></div>
       <div><span class="k">Mean, Tg C/yr</span><span class="v">${fmt(r.t.mean, r.t.mean < 1 ? 2 : 1)}</span></div><div><span class="k">p</span><span class="v">${pfmt(r.t.p)}</span></div></div>
     <div id="dchart"></div>
     <div class="fxbar" aria-label="Fire carbon by forest type">${FX.map(f => r.fx[f.k] > 0 ? `<span style="flex:${r.fx[f.k]};background:${f.c}"></span>` : "").join("")}</div>
     <div class="key">${FX.filter(f => r.fx[f.k] >= .005).map(f => `<span><span class="sw" style="background:${f.c}"></span>${f.label} ${fmt(100 * r.fx[f.k], 0)}%</span>`).join("")}</div>
+    ${r.all.m > 0 ? `<h3 class="dsub">All fires by land cover · ${fmt(r.all.m, r.all.m < 1 ? 2 : 1)} Tg C/yr</h3>
+    <div class="fxbar" aria-label="All fire carbon by land cover">${LC.map(g => r.lc[g.k].m > 0 ? `<span style="flex:${r.lc[g.k].m};background:${g.c}"></span>` : "").join("")}</div>
+    <div class="lcgrid">${LC.filter(g => r.lc[g.k].m >= .005 * r.all.m).map(g => { const v = r.lc[g.k];
+      return `<span class="sw" style="background:${g.c}"></span><span>${g.label} <span class="muted">${fmt(100 * v.m / r.all.m, 0)}%</span></span><b class="${v.p < state.alpha && Math.max(v.m1, v.m2) >= LC_MIN ? "sig" : ""}">${fmt(v.m1, v.m1 < 1 ? 2 : 1)} → ${fmt(v.m2, v.m2 < 1 ? 2 : 1)} (${sgn(v.rch, 0)}%)</b>`; }).join("")}</div>
+    <div class="setline">${R.y1s[0]}–${R.y1s[R.y1s.length - 1]} → ${R.y2s[0]}–${state.per}, Tg C/yr; orange = halves differ (Mann–Whitney p &lt; ${state.alpha})</div>` : ""}
     <dl class="facts">
       <dt>Trend, Tg C/yr per year</dt><dd>${sgn(r.t.slope, 3)} (95% CI ${fmt(r.t.lo, 2)} to ${fmt(r.t.hi, 2)})</dd>
       <dt>Trend, ${SER_NAME[o]}</dt><dd>${sgn(r.to.pct, 2)}%/yr (p ${pfmt(r.to.p)})</dd>
@@ -1093,7 +1282,7 @@ function openCountry(iso, focus = true) {
   nrtBand(s, x, m.t, H - m.b);
   s.append("g").attr("class", "ax").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(yrs.filter(v => v % 5 === 0)).tickSizeOuter(0));
   s.append("g").attr("class", "ax").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSizeOuter(0));
-  s.append("g").selectAll("rect").data(r.y).join("rect").attr("x", (v, i) => x(yrs[i])).attr("width", x.bandwidth()).attr("rx", 1.5).attr("fill", serColor(state.ser))
+  s.append("g").selectAll("rect").data(r.y).join("rect").attr("x", (v, i) => x(yrs[i])).attr("width", x.bandwidth()).attr("rx", 1.5).attr("fill", serColor(SK()))
     .attr("y", y(0)).attr("height", 0).on("mousemove", (ev, v) => showTip(ev, `<div class="t">${yrs[r.y.indexOf(v)]}</div><div class="r">${fmt(v, 3)} Tg C</div>`)).on("mouseleave", hideTip)
     .transition().duration(DUR).delay((v, i) => RM ? 0 : i * 15).attr("y", v => y(v)).attr("height", v => y(0) - y(v));
   s.append("path").datum(other).attr("fill", "none").attr("stroke", "var(--muted)").attr("stroke-width", 1.5).attr("d", d3.line().x((v, i) => x(yrs[i]) + x.bandwidth() / 2).y(v => y(v)));
@@ -1138,7 +1327,14 @@ function bindSeg(id, key, cast) {
     rerender();
   }));
 }
-bindSeg("ser", "ser", String); bindSeg("per", "per", Number);
+bindSeg("ser", "ser", String);
+// land cover picker: only with "All land cover"; default = all classes together
+const lcSelEl = document.getElementById("lcsel");
+lcSelEl.innerHTML = `<option value="all">All classes</option>` + LC.map(g => `<option value="${g.k}">${g.label}</option>`).join("");
+const syncLcSel = () => { lcSelEl.hidden = state.ser !== "al"; };
+document.querySelectorAll("#ser button").forEach(b => b.addEventListener("click", syncLcSel));
+lcSelEl.addEventListener("change", e => { state.lcSel = e.target.value; rerender(); });
+syncLcSel(); bindSeg("per", "per", Number);
 { // charts are drawn at the container width, so redraw (without animation) when that width changes
   let lastW = 0, tmr;
   new ResizeObserver(([e]) => {
@@ -1168,7 +1364,10 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => D 
 }
 
 Promise.all([fetch("analyzer.json"), fetch("countries.json")].map(p => p.then(r => { if (!r.ok) throw new Error(r.url.split("/").pop() + " " + r.status); return r.json(); })))
-  .then(([d, g]) => { D = d; GEO = g; render();
+  .then(([d, g]) => { D = d; GEO = g;
+    D.countries.forEach(c => LC.forEach(x => { c["lc_" + x.k] = c.lc[x.k]; }));
+    LC.forEach(x => { D.world["lc_" + x.k] = D.world.lc[x.k]; });
+    render();
     document.getElementById("countrylist").innerHTML = D.countries.map(c => `<option value="${c.name}"></option>`).join(""); })
   .catch(err => { document.getElementById("app").innerHTML = `<p class="loading">The data for this page could not be loaded. Please reload the page; if it keeps failing, tell the page owner (${err.message}).</p>`; });
 </script>
