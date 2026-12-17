@@ -133,6 +133,30 @@ button:focus-visible, summary:focus-visible, th:focus-visible { outline: 2px sol
 .kpirow a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 900px) { .kpirow { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .kpirow { grid-template-columns: minmax(0, 1fr); } .ghead { padding: 18px 16px; } h2 { font-size: 25px; } .goalsec { scroll-margin-top: 16px; } }
+/* compact pass (17 Dec 2026): tighter sections, smaller headline numbers, less air between parts */
+.goalsec { margin-top: 34px; gap: 12px; }
+.ghead { gap: 9px; padding: 16px 20px; }
+.ghead .gno { font-size: 14px; }
+.ghead h2 { font-size: 25px; }
+.ghead .lede { font-size: 16px; }
+.kpis { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.kpi { padding: 8px 12px; gap: 2px; }
+.kpi .n { font-size: 30px; }
+.kpi .t { font-size: 13.5px; }
+.part { gap: 8px; margin-top: 4px; }
+.phead { gap: 2px; }
+.phead h3 { font-size: 18px; }
+.phead p { font-size: 14.5px; }
+.panel { padding: 12px 14px 10px; }
+.grid2, .kpirow { gap: 10px; }
+.kpirow { margin-top: 10px; }
+.big { font-size: 36px; }
+.big small { font-size: 16px; }
+.chart .donut svg { width: 170px; height: 170px; }
+.donut { gap: 14px 22px; }
+.donut ul { gap: 7px; }
+.donut li { font-size: 14px; }
+.howto .dbody { font-size: 14.5px; }
 .bhead { display: grid; gap: 6px; }
 .qrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
 .goal { font-family: var(--font-data); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--accent-wash); border-radius: 4px; padding: 2px 7px; }
@@ -269,11 +293,72 @@ td.empty { font-family: var(--font-body); color: var(--muted); text-align: left;
 .dsub { font: 650 14px var(--font-display); font-stretch: 90%; margin: 6px 0 -4px; }
 .fxbar { display: flex; gap: 2px; height: 12px; border-radius: 3px; overflow: hidden; }
 .fxbar span { display: block; min-width: 2px; }
+/* header (17 Dec 2026): full width like the dashboard; title, then the site switch, settings on the right */
+body { overflow-x: clip; }
+.top { margin-inline: calc(50% - 50vw); padding: 10px 16px 8px; gap: 8px 18px; justify-content: flex-start; }
+.top .title { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.top .title .site { margin: 0; }
+.top .brand { display: grid; line-height: 1.1; }
+.top h1 { font-size: 23px; white-space: nowrap; }
+.top .sub { font-size: 12.5px; }
+.top .ctls { margin-left: auto; align-items: center; }
+.top .jump { gap: 4px; }
+.top .jump a { padding: 6px 11px; font-size: 13px; }
+.themebtn.icon { width: 38px; padding: 0; display: grid; place-items: center; }
+.themebtn.icon svg { width: 17px; height: 17px; }
+@media (max-width: 1500px) and (min-width: 901px) { .top .ctls .seg button { padding: 7px 11px; font-size: 13.5px; } .find input { width: 150px; } .alpha input { width: 90px; } }
+/* map as a right-side panel (17 Dec 2026): it stays in view while the charts scroll; a picked country opens under it */
+@media (min-width: 1100px) {
+  .wrap { max-width: none; }
+  #app { display: grid; grid-template-columns: minmax(260px, 1.5fr) minmax(0, 2.5fr) minmax(340px, 2fr); column-gap: 0; align-items: start; }
+  #app > * { grid-column: 2; }
+  #app > #meth { grid-column: 1; grid-row: 1 / span 60; position: sticky; top: calc(var(--hh, 170px) + 12px); margin: 18px 22px 0 0;
+    max-height: calc(100vh - var(--hh, 170px) - 24px); overflow-y: auto; scrollbar-width: thin; display: grid; align-content: start; }
+  #app > #map.goalsec { grid-column: 3; margin-left: 22px; grid-row: 1 / span 60; position: sticky; top: calc(var(--hh, 170px) + 12px); margin-top: 18px;
+    max-height: calc(100vh - var(--hh, 170px) - 24px); display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+  #map > * { flex: none; }
+  #map .phead p { display: none; }
+  #map #layer { justify-self: start; flex-wrap: wrap; border-radius: 16px; }
+  #map #layer button { padding: 6px 10px; font-size: 13px; }
+  #map .panel { padding: 10px 12px 8px; }
+  #map .panel h3 { font-size: 14px; }
+  #map .chart.map { overflow: hidden; }
+  #map .drawer { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; position: static; width: auto; box-shadow: var(--shadow); border: 0; border-radius: var(--r); padding: 14px 16px 16px; z-index: auto; }
+  #map .drawer h2 { font-size: 24px; }
+}
+.goalsec { scroll-margin-top: calc(var(--hh, 170px) + 12px); }
+svg .country.sel { stroke: var(--ink); stroke-width: 2.2; }
+/* laptops: a small left margin so the charts keep their room */
+/* left: the method of the statistical chart being read (17 Dec 2026); hidden below 1100 px, where the Methods section covers it */
+#meth { display: none; }
+@media (min-width: 1100px) { #meth { display: grid; } .goalsec { container-type: inline-size; } }
+@container (max-width: 720px) { .grid2, .kpirow { grid-template-columns: minmax(0, 1fr); } }
+.mcard { background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow); padding: 14px 16px 16px; display: grid; gap: 10px;
+  transition: opacity .25s ease, transform .25s ease; }
+.mcard.off { opacity: 0; transform: translateY(6px); visibility: hidden; transition: opacity .2s ease, transform .2s ease, visibility 0s .2s; }
+.mcard.swap { animation: mfade .35s ease; }
+@keyframes mfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mcard, .mcard.off { transition: none; } .mcard.swap { animation: none; } }
+.mk { font-family: var(--font-data); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.mcard h3 { font-size: 17px; font-weight: 720; font-stretch: 85%; line-height: 1.2; }
+.mfig { margin: 0; background: var(--bg); border-radius: 8px; padding: 8px; }
+.mfig svg { display: block; width: 100%; height: auto; }
+.mfig svg text { font-size: 12.5px; fill: var(--ink-2); }
+.mfig svg text.b { fill: var(--ink); font-weight: 650; }
+.msteps { margin: 0; padding: 0; list-style: none; counter-reset: st; display: grid; gap: 7px; }
+.msteps li { counter-increment: st; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
+.msteps li::before { content: counter(st); width: 20px; height: 20px; border-radius: 50%; background: var(--chip); color: var(--ink); font: 600 11px/20px var(--font-data); text-align: center; }
+.msteps b { color: var(--ink); font-weight: 650; }
+.mqa { display: grid; gap: 6px; }
+.mqa div { background: var(--bg); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.mqa div b { display: block; color: var(--ink); font-size: 12.5px; margin-bottom: 1px; }
+@media (max-width: 640px) { .goalsec { scroll-margin-top: 16px; } }
 </style>
 
 <div class="wrap">
   <header class="top">
     <div class="title">
+      <div class="brand"><h1>Forest fire trends by country</h1><div class="sub">Policy paper review · GFED5.1</div></div>
       <nav class="site" aria-label="Site"><span class="thumb" aria-hidden="true"></span><a href="https://rsl-slu.github.io/wildfire/">Dashboard</a><a href="https://rsl-slu.github.io/wildfire/explore.html">Explorer</a><a href="https://rsl-slu.github.io/wildfire/analyzer/" aria-current="page">Country analyzer</a></nav>
 <script>
 (() => { // site switch: slide the thumb to the picked page, then go there
@@ -290,8 +375,6 @@ td.empty { font-family: var(--font-body); color: var(--muted); text-align: left;
   }));
 })();
 </script>
-      <h1>Forest fire trends by country</h1>
-      <div class="sub">Policy paper review · GFED5.1</div>
     </div>
     <div class="ctls" role="toolbar" aria-label="Analysis settings">
       <div class="seg" id="ser">
@@ -308,11 +391,11 @@ td.empty { font-family: var(--font-body); color: var(--muted); text-align: left;
         <input type="range" id="alpha" min="0.01" max="0.2" step="0.01" value="0.05">
         <output id="alpha-v" for="alpha">p &lt; 0.05</output></label>
       <button type="button" class="reset" id="alpha-reset" hidden>Back to p &lt; 0.05</button>
-      <button type="button" class="themebtn" id="themebtn"></button>
+      <button type="button" class="themebtn icon" id="themebtn"></button>
       <label class="find"><span class="vh">Find a country</span><input id="find" list="countrylist" placeholder="Find a country" autocomplete="off"></label>
       <datalist id="countrylist"></datalist>
     </div>
-    <nav class="jump" aria-label="Sections"><a href="#overview">Overview</a><a href="#map">Map</a><a href="#landcover">Land cover</a><a href="#goal1">Goal 1 · Rising?</a><a href="#goal2">Goal 2 · Drivers</a><a href="#goal3">Goal 3 · Unmanaged land</a><a href="#goal2a">Goal 2a · Draft</a><a href="#methods">Methods</a></nav>
+    <nav class="jump" aria-label="Sections"><a href="#goal1">1 · Rising?</a><a href="#landcover">2 · What burns</a><a href="#goal2">3 · Which countries</a><a href="#sure">4 · How sure</a><a href="#goal2a">5 · Bad years (draft)</a><a href="#goal3">6 · Unmanaged land</a><a href="#methods">Methods</a><a href="#map">Map</a></nav>
   </header>
   <div id="app"><p class="loading">Loading country series…</p></div>
 </div>
@@ -577,6 +660,119 @@ const panel = (title, id, key = "") => `<div class="panel"><div class="qrow" sty
 const names = a => a.map(r => short(r.name)).join(", ").replace(/, ([^,]*)$/, " and $1");
 const plural = (n, one, many) => `${n} ${+n === 1 ? one : many}`;
 
+// ---------- left panel: the method of the statistical chart being read (17 Dec 2026) ----------
+// Only parts that carry a test or a trend have data-m. While one of them is being read its card shows on the left;
+// plain totals (stacked bars, the UNFCCC grouping) show nothing there.
+const AREA_TOTAL = "No. Every number is a country total in Tg C per year. A big country can emit more simply because it is big.";
+const AREA_PCT = "No. % per year divides the trend by the country's own average, so big and small countries share one scale. Area is not used.";
+const YEARS_Q = () => `2002–${state.per}. ${state.per >= NRT0 ? `${NRT0}–${state.per} come from GFED5.1 NRT (VIIRS), shaded “NRT” in the charts.` : "GFED5.1 only."}`;
+const ARW = `<defs><marker id="mA" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink-2)"/></marker>
+  <marker id="mB" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--accent)"/></marker></defs>`;
+const MF = {
+  // first half against second half: two means
+  halves(lab = "change in the mean") {
+    const v = [30, 38, 26, 34, 42, 30, 36, 28, 40, 34, 32, 38, 44, 36, 52, 40, 48, 58, 42, 50, 46, 62, 54, 48];
+    const bw = 10.4, x0 = 14, b = 108, m1 = d3.mean(v.slice(0, 12)), m2 = d3.mean(v.slice(12));
+    const bars = v.map((h, i) => `<rect x="${(x0 + i * bw).toFixed(1)}" y="${b - h}" width="${bw - 2.4}" height="${h}" rx="1.2" fill="${i < 12 ? "var(--axis)" : "var(--accent)"}" opacity="${i < 12 ? 1 : .55}"/>`).join("");
+    const xm = x0 + 12 * bw - 1.2;
+    return `<svg viewBox="0 0 300 140">${ARW}${bars}<line x1="${x0}" x2="${xm}" y1="${b - m1}" y2="${b - m1}" stroke="var(--ink)" stroke-width="2"/>
+      <line x1="${xm + 2}" x2="${x0 + 24 * bw}" y1="${b - m2}" y2="${b - m2}" stroke="var(--ink)" stroke-width="2"/>
+      <path d="M270 ${b - m1}V${b - m2 + 4}" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#mB)"/>
+      <text x="72" y="126" text-anchor="middle">first half · mean</text><text x="200" y="126" text-anchor="middle">second half · mean</text>
+      <text x="268" y="${b - m2 - 8}" text-anchor="end" class="b">${lab}</text></svg>`;
+  },
+  // Theil–Sen: the median of the slopes between every pair of years
+  trend() {
+    const ys = [64, 58, 70, 52, 66, 60, 38, 56, 48, 52, 40, 44], X = i => 20 + i * 23, Y = v => v + 6;
+    const pairs = [[0, 5], [1, 9], [2, 7], [3, 11], [0, 11], [4, 10], [2, 8], [6, 9], [1, 6], [5, 11]];
+    const pl = pairs.map(([a, b]) => `<line x1="${X(a)}" y1="${Y(ys[a])}" x2="${X(b)}" y2="${Y(ys[b])}" stroke="var(--muted)" stroke-width="1" opacity=".45"/>`).join("");
+    const dots = ys.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="3.6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>`).join("");
+    return `<svg viewBox="0 0 300 140">${pl}<line x1="${X(0)}" y1="${Y(66)}" x2="${X(11)}" y2="${Y(42)}" stroke="var(--accent)" stroke-width="2.6"/>${dots}
+      <text x="14" y="124">thin: slope of each pair of years</text><text x="14" y="136" class="b" style="fill:var(--accent)">bold: their median = the trend</text></svg>`;
+  },
+  // ranking by tonnes, summed until half the rise
+  rise() {
+    const v = [80, 55, 40, 22, 15, 10, 6], tot = d3.sum(v); let cum = 0;
+    const bars = v.map((w, i) => `<text x="12" y="${21 + i * 14}" style="font-size:9.5px">${String.fromCharCode(65 + i)}</text><rect x="24" y="${13 + i * 14}" width="${w * 1.2}" height="10" rx="2" fill="${i < 2 ? "var(--accent)" : "var(--absent)"}"/>`).join("");
+    const seg = v.map((w, i) => { const x = 150 + 140 * cum / tot, ww = 140 * w / tot; cum += w; return `<rect x="${x.toFixed(1)}" y="52" width="${Math.max(0, ww - 1).toFixed(1)}" height="18" rx="2" fill="${i < 2 ? "var(--accent)" : "var(--absent)"}" opacity="${i < 2 ? 1 - i * .3 : 1}"/>`; }).join("");
+    return `<svg viewBox="0 0 300 140">${bars}${seg}<line x1="220" x2="220" y1="42" y2="80" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="220" y="36" text-anchor="middle" class="b">50% of the summed rise</text><text x="150" y="94">A + B are past the line:</text><text x="150" y="107" class="b">2 countries = half the rise</text>
+      <text x="12" y="126">rising countries, ranked by tonnes added per year</text></svg>`;
+  },
+  // bootstrap: redraw the years with replacement
+  boot() {
+    const real = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], r1 = [3, 3, 7, 1, 9, 9, 12, 5, 2, 7, 11, 4], r2 = [8, 1, 1, 6, 10, 2, 12, 12, 5, 4, 9, 3];
+    const row = (a, y, dupe) => a.map((n, i) => { const d = dupe && a.indexOf(n) !== a.lastIndexOf(n);
+      return `<rect x="${58 + i * 19}" y="${y}" width="16" height="16" rx="3" fill="${d ? "var(--accent-wash)" : "var(--surface)"}" stroke="${d ? "var(--accent)" : "var(--axis)"}"/><text x="${66 + i * 19}" y="${y + 11.5}" text-anchor="middle" style="font-size:9px">${n}</text>`; }).join("");
+    return `<svg viewBox="0 0 300 140"><text x="4" y="24">real years</text>${row(real, 12, false)}<text x="4" y="58">rerun 1</text>${row(r1, 46, true)}
+      <text x="4" y="82">rerun 2</text>${row(r2, 70, true)}<text x="4" y="106">…</text><text x="58" y="106">× ${fmt(R && R.boot && R.boot.B || D.bootB, 0)}, each one ranked again</text>
+      <text x="4" y="128" style="fill:var(--accent)">orange = a year drawn twice</text></svg>`;
+  },
+  // each year above the country's own average
+  excess() {
+    const v = [30, 44, 26, 38, 60, 28, 34, 70, 32, 40, 52, 30], mean = d3.mean(v), b = 104, X = i => 16 + i * 22;
+    const bars = v.map((h, i) => { const up = h > mean;
+      return `<rect x="${X(i)}" y="${b - Math.min(h, mean)}" width="16" height="${Math.min(h, mean)}" rx="1.5" fill="var(--axis)"/>${up ? `<rect x="${X(i)}" y="${b - h}" width="16" height="${h - mean}" rx="1.5" fill="var(--accent)"/>` : ""}`; }).join("");
+    return `<svg viewBox="0 0 300 140">${bars}<line x1="10" x2="282" y1="${b - mean}" y2="${b - mean}" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 2.5"/>
+      <text x="282" y="${b - mean - 5}" text-anchor="end" class="b">country's own average</text>
+      <text x="10" y="124" style="fill:var(--accent)">orange = above normal in that year;</text><text x="10" y="136">added up over countries, year by year</text></svg>`;
+  },
+};
+// a big emitter whose rise is not significant: the answer to "why is Russia not significant?"
+function bigNotSig() {
+  const r = d3.greatest(R.rel.filter(x => x.t.pct > 0 && !x.t.sig), x => x.t.mean);
+  return r ? `${short(r.name)} rises ${sgn(r.t.pct, 1)}% a year, but its years swing from ${fmt(d3.min(r.y), 0)} to ${fmt(d3.max(r.y), 0)} Tg C. A steady rise that size cannot be told apart from those swings (p ${pfmt(r.t.p)}).` : "";
+}
+const METH = {
+  trend: () => ({ t: "Trend and its test", fig: MF.trend(),
+    steps: [`For <b>every pair of years</b>, the slope of the line between them.`, `The <b>median</b> of all those slopes is the trend (Theil–Sen). One extreme fire year cannot pull it much.`,
+      `Divided by the country's own average → <b>% per year</b>.`, `<b>Mann–Kendall test</b> counts rises against falls over all pairs. Significant when p &lt; ${state.alpha} (the slider at the top).`, `Only countries with at least ${MIN_MEAN} Tg C/yr are tested.`],
+    qa: [["Big rise, not significant?", `Significance asks whether the rise is steady compared with the year-to-year swings, not whether it is big. ${bigNotSig()}`],
+      ["Divided by country area?", AREA_PCT], ["Which years?", YEARS_Q()]] }),
+  halves: () => ({ t: "First half against second half", fig: MF.halves(),
+    steps: [`Average per year in <b>${R.y1s[0]}–${R.y1s[R.y1s.length - 1]}</b> and in <b>${R.y2s[0]}–${state.per}</b>.`, `Change = second mean − first mean (Tg C/yr), also as %.`, `A check that needs no trend model.`],
+    qa: [["Divided by area?", AREA_TOTAL]] }),
+  lchalves: () => ({ t: "Halves per land cover, Mann–Whitney test", fig: MF.halves("% change"),
+    steps: [`Average per year in <b>${R.y1s[0]}–${R.y1s[R.y1s.length - 1]}</b> and in <b>${R.y2s[0]}–${state.per}</b>, per land cover.`, `Change = second mean ÷ first mean − 1.`,
+      `<b>Mann–Whitney test</b>: could the two sets of yearly values differ this much by chance? Significant (outlined) when p &lt; ${state.alpha}; “ns” = not significant.`, `No straight-line trend is needed.`],
+    qa: [["Divided by area?", AREA_TOTAL], ["Why blank cells?", `Rows under ${LC_MIN} Tg C/yr in both halves are left blank: too small to compare.`]] }),
+  rise: () => ({ t: "Who adds the most to the rise", fig: MF.rise(),
+    steps: [`Keep the countries with a rising trend.`, `Rank them by <b>tonnes added per year</b> (Theil–Sen slope), not by %.`, `Add them up from the top until they reach <b>50, 75 and 90%</b> of the summed rise.`],
+    qa: [["Divided by area?", "No. Tonnes added per year by the whole country. That is why big emitters lead."], ["Why not the world trend?", "Trends do not add up exactly, so the summed rise differs a little from the world trend."]] }),
+  boot: () => ({ t: "Reruns on redrawn years (bootstrap)", fig: MF.boot(),
+    steps: [`Draw ${R.k} years at random from the real ones, <b>with replacement</b>: some years twice, some not at all.`, `Recompute every country's trend and the ranking.`,
+      `Repeat ${fmt(R.boot.B || D.bootB, 0)} times; count how often each country is in the 50% and 90% groups.`],
+    qa: [["What it tells you", "A country that is a driver in nearly every rerun stays a driver whatever one odd fire year does."], ["Not significant, yet a driver?", "Yes, that can happen: a big emitter with an erratic rise still adds many tonnes in most reruns."]] }),
+  excess: () => ({ t: "Bad fire years (draft)", fig: MF.excess(),
+    steps: [`Each year, each country's emissions <b>above its own average</b>.`, `Added up over all countries for that year.`, `Count how few countries hold 50, 75 and 90% of that excess.`],
+    qa: [["Divided by area?", "No. Each country is compared with its own average."], ["Status", "Draft definition, to be agreed with the paper team."]] }),
+};
+let curM = null;
+function showMethod(k) {
+  const card = document.getElementById("mcard");
+  if (!card) return;
+  if (!k || !METH[k]) { card.classList.add("off"); curM = null; return; }
+  if (k === curM) return;
+  const m = METH[k](), was = !card.classList.contains("off");
+  card.innerHTML = `<div class="mk">How this chart is made</div><h3>${m.t}</h3><figure class="mfig">${m.fig}</figure>
+    <ol class="msteps">${m.steps.map(t => `<li><span>${t}</span></li>`).join("")}</ol>
+    <div class="mqa">${m.qa.map(([q, a]) => `<div><b>${q}</b>${a}</div>`).join("")}</div>`;
+  card.classList.remove("off");
+  if (was) { card.classList.remove("swap"); void card.offsetWidth; card.classList.add("swap"); }
+  document.getElementById("meth").scrollTop = 0;
+  curM = k;
+}
+// the part (or section header) whose top has passed the reading line is the one being read; only stat parts open a card
+function trackMethod() {
+  if (!SIDE.matches) return;
+  const line = innerHeight * .5, els = [...document.querySelectorAll("#app > section:not(#map) > .ghead, #app > section:not(#map) > .part")];
+  let cur = null;
+  for (const e of els) { if (e.getBoundingClientRect().top <= line) cur = e; else break; }
+  showMethod(cur && cur.getBoundingClientRect().bottom > 80 ? cur.dataset.m : null);
+}
+let methRaf = 0;
+addEventListener("scroll", () => { if (!methRaf) methRaf = requestAnimationFrame(() => { methRaf = 0; trackMethod(); }); }, { passive: true });
+
 // ---------- render ----------
 function render() {
   R = compute();
@@ -588,99 +784,135 @@ function render() {
   const halfLabel = n => `${plural(n, "country", "countries")} = half the rise`;
   const byStatusNames = ks => R.rising.filter(r => ks.includes(r.st));
 
-  // ---- overview: world series, forest-type donut, three headline cards
-  const ov = el("section", { id: "overview" });
-  ov.innerHTML = `<h2 class="vh">Overview</h2><div class="hero">
-      ${panel(`World ${FF()} carbon, Tg C per year`, "cw", `<span class="key"><span><span class="sw" style="background:${col}"></span>${SER_NAME[SK()]}</span><span><span class="sw" style="background:var(--muted);height:2px"></span>${other}</span><span><span class="sw" style="background:var(--accent);height:2px"></span>trend</span></span>`)}
-      ${panel(`Which forests burn, ${P}`, "cfx")}
-    </div>
-    <div class="kpirow">
-      <a href="#goal1"><div class="panel tile"><div class="k">Countries with a significant trend</div><div class="big">${R.up.length}<small>up</small> ${R.down.length}<small>down</small></div><div id="t1"></div></div></a>
-      <a href="#goal2"><div class="panel tile"><div class="k">Countries that make up half the rise (${R.n[75]} for 75%, ${R.n[90]} for 90%)</div><div class="big">${R.n[50]}</div><div id="t2"></div></div></a>
-      <a href="#goal3"><div class="panel tile"><div class="k">Share of the rise from countries reporting unmanaged forest</div><div class="big">${fmt(100 * sh("unmanaged"), 0)}<small>%</small></div><div id="t3"></div></div></a>
-    </div>`;
-  app.append(ov);
-  drawWorld(ov.querySelector("#cw")); drawTile1(ov.querySelector("#t1")); drawTile2(ov.querySelector("#t2")); drawTile3(ov.querySelector("#t3"));
-  const wfx = FX.map(f => ({ label: f.label, c: f.c, v: d3.sum(R.rows, r => d3.sum(r.fx_abs[f.k])) }));
-  drawDonut(ov.querySelector("#cfx"), wfx, [fmt(d3.sum(wfx, d => d.v) / R.k, 0), "Tg C per year"]);
-
+  const meth = el("aside", { id: "meth", "aria-label": "How the chart in view is made" });
+  meth.innerHTML = `<div class="mcard off" id="mcard" aria-live="polite"></div>`;
+  app.append(meth); curM = null;
   const map = el("section", { class: "goalsec", id: "map" });
   map.innerHTML = `<div class="phead"><h2 class="h2s">Map</h2><p>Pick a layer. Hover or tap a country for all its numbers; click it for its time series.</p></div>
     <div class="seg" id="layer" role="group" aria-label="Map layer" style="justify-self:start;flex-wrap:wrap;border-radius:16px">${LAYERS.map(l => `<button type="button" data-v="${l.k}" aria-pressed="${state.layer === l.k}">${l.label}</button>`).join("")}</div>
     <div class="panel"><div class="qrow" style="justify-content:space-between"><h3 id="maptitle"></h3><span class="key" id="mapkey"></span></div><div class="chart map" id="cm"></div></div>`;
   app.append(map);
+  if (SIDE.matches) map.append(drawer); else if (drawer.parentNode !== document.body) document.body.append(drawer);
   const cm = map.querySelector("#cm"), redrawMap = () => { cm.innerHTML = ""; drawMap(cm, map.querySelector("#mapkey"), map.querySelector("#maptitle")); cm.scrollLeft = (cm.scrollWidth - cm.clientWidth) / 2; }; // phones scroll the map sideways: start centred
   redrawMap();
   map.querySelectorAll("#layer button").forEach(b => b.addEventListener("click", () => {
     state.layer = b.dataset.v; map.querySelectorAll("#layer button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); redrawMap(); }));
-  const lcs = landcoverSection(H1, H2, P); app.append(lcs); lcs.drawCharts();
+  // The page reads as one story (17 Dec 2026): is it rising → what burns → where → how sure → bad years → unmanaged land.
+  // Section numbers only; the early "Goal" labels were dropped (17 Dec 2026).
 
-  // ---- Goal 1: the answer follows the test, so it cannot contradict the controls
+  // ---- 1. Is it rising? (Goal 1, world): the answer follows the test, so it cannot contradict the controls
   const halvesTxt = `${H2} averaged ${sgn(wch, 0)}% ${wch >= 0 ? "more" : "less"} than ${H1}`;
   const lede1 = wt.pct > 0 && wt.sig ? `Yes: ${sgn(wt.pct, 1)}% a year worldwide (p ${pfmt(wt.p)}), and ${halvesTxt}.`
     : wt.pct > 0 ? `Rising by ${sgn(wt.pct, 1)}% a year, but not significant at p &lt; ${state.alpha} (p ${pfmt(wt.p)}); ${halvesTxt}.`
     : wt.sig ? `No: falling by ${sgn(wt.pct, 1)}% a year worldwide (p ${pfmt(wt.p)}); ${halvesTxt}.`
     : `No clear trend: ${sgn(wt.pct, 1)}% a year, not significant at p &lt; ${state.alpha}; ${halvesTxt}.`;
-  const g1 = goalSection("goal1", "Goal 1", `Is ${FF()} carbon rising?`, lede1,
-    [[sgn(wt.pct, 1) + "%", `per year worldwide, ${P}`], [sgn(wch, 0) + "%", `${H2} against ${H1}`],
-     [`${R.up.length} · ${R.down.length}`, "countries rising · falling significantly"]]);
+  const g1 = goalSection("goal1", "1 · Trend", `Is ${FF()} carbon rising?`, lede1,
+    [[sgn(wt.pct, 1) + "%", `per year worldwide, ${P}`], [sgn(wch, 0) + "%", `${H2} against ${H1}`], [`p ${pfmt(wt.p)}`, "world trend (Mann–Kendall test)"]]);
+  const p1w = part("World, year by year and half against half", `Every year of ${P}, then the average of ${H1} against ${H2}.`);
+  p1w.insertAdjacentHTML("beforeend", `<div class="grid2">
+      ${panel(`World ${FF()} carbon, Tg C per year`, "cw", `<span class="key"><span><span class="sw" style="background:${col}"></span>${SER_NAME[SK()]}</span><span><span class="sw" style="background:var(--muted);height:2px"></span>${other}</span><span><span class="sw" style="background:var(--accent);height:2px"></span>trend</span></span>`)}
+      ${panel("World, first half against second half", "chA", `<span class="key"><span><span class="sw" style="background:var(--ink);height:2px"></span>half average</span></span>`)}</div>
+    <div class="kpirow">
+      <a href="#goal2"><div class="panel tile"><div class="k">Countries with a significant trend</div><div class="big">${R.up.length}<small>up</small> ${R.down.length}<small>down</small></div><div id="t1"></div></div></a>
+      <a href="#goal2"><div class="panel tile"><div class="k">Countries that make up half the rise (${R.n[75]} for 75%, ${R.n[90]} for 90%)</div><div class="big">${R.n[50]}</div><div id="t2"></div></div></a>
+      <a href="#goal3"><div class="panel tile"><div class="k">Share of the rise from countries reporting unmanaged forest</div><div class="big">${fmt(100 * sh("unmanaged"), 0)}<small>%</small></div><div id="t3"></div></div></a>
+    </div>`);
+  p1w.dataset.m = "trend"; g1.append(p1w);
+  g1.append(howTo([
+    `<b>World trend:</b> Theil–Sen slope of the yearly world totals, shown as % of the period average per year; Mann–Kendall test, significant when p &lt; ${state.alpha}.`,
+    `<b>Halves</b> compare the average year of ${H1} with that of ${H2}. No trend model is needed, so it is a check on the trend.`,
+    state.per >= NRT0 ? `<b>${NRT0}–${state.per}</b> come from GFED5.1 NRT, a near-real-time version (shaded “NRT” in the charts). The 2002–2022 switch at the top gives the GFED5.1-only result.` : `GFED5.1 only, 2002–2022.`]));
+  app.append(g1);
+  drawWorld(g1.querySelector("#cw")); drawHalvesWorld(g1.querySelector("#chA"));
+  drawTile1(g1.querySelector("#t1")); drawTile2(g1.querySelector("#t2")); drawTile3(g1.querySelector("#t3"));
+
+  // ---- 2. What burns: forest types, then all land cover
+  const lcs = landcoverSection(H1, H2, P);
+  // world view side by side: which forests burn, and how each land cover changed (the donut alone looked stranded)
+  const pA = lcs.querySelector("#lcw").closest(".part"), lcwPanel = lcs.querySelector("#lcw").closest(".panel");
+  const pfx = part("World: which forests burn, and what changed", `Left: forest fire carbon by forest class, ${P}. Right: average per year in ${H1} (open dot) and ${H2} (filled dot), per land cover.`);
+  pfx.insertAdjacentHTML("beforeend", `<div class="grid2">${panel(`Which forests burn, ${P}`, "cfx")}</div>`);
+  pfx.querySelector(".grid2").append(lcwPanel); pA.replaceWith(pfx);
+  pfx.dataset.m = "lchalves"; lcs.querySelector("#lch").closest(".part").dataset.m = "lchalves";
+  app.append(lcs); lcs.drawCharts();
+  const wfx = FX.map(f => ({ label: f.label, c: f.c, v: d3.sum(R.rows, r => d3.sum(r.fx_abs[f.k])) }));
+  drawDonut(lcs.querySelector("#cfx"), wfx, [fmt(d3.sum(wfx, d => d.v) / R.k, 0), "Tg C per year"]);
+
+  // ---- 3. Where it is rising (Goal 1 per country, Goal 2b)
+  const unsure = half.filter(r => !r.t.sig), fastest = R.rising.filter(r => r.reliable).sort((a, b) => b.t.pct - a.t.pct)[0];
+  const g2 = goalSection("goal2", "3 · Countries", "Which countries drive the rise?",
+    `${names(half)} ${half.length === 1 ? "makes" : "make"} up half of it; ${R.n[90]} countries make up 90%.`,
+    [[R.n[50], `${halfLabel(R.n[50]).replace(/^\d+ /, "")} (${R.n[75]} for 75%, ${R.n[90]} for 90%)`],
+     [`${R.up.length} · ${R.down.length}`, "countries rising · falling significantly"], [R.rising.length, "countries with a rising trend"]]);
   const cap1 = "Biggest emitters on top. The bar shows how fast each one grows (% per year); filled dot = significant trend.";
   const p1a = part("Trend of each country", cap1);
   p1a.insertAdjacentHTML("beforeend", `<div class="panel"><div class="qrow" style="justify-content:space-between">${pickHtml("top1", state.top1, R.rel.length, "biggest emitters")}
     <span class="key"><span><span class="dot" style="background:${col}"></span>significant</span><span><span class="dot" style="border:1.5px solid ${col}"></span>not significant</span><span><span class="sw" style="background:var(--muted);width:2px"></span>${other}</span></span></div><div class="chart" id="c1"></div></div>`);
-  const p1b = part("First half against second half", `Average per year in ${H1} and in ${H2}. No trend model needed.`);
-  p1b.insertAdjacentHTML("beforeend", `<div class="grid2">${panel("World", "chA", `<span class="key"><span><span class="sw" style="background:var(--ink);height:2px"></span>half average</span></span>`)}
-    <div class="panel"><div class="qrow" style="justify-content:space-between"><div class="qrow"><h3>Largest changes, Tg C/yr</h3>${pickHtml("top3", state.top3, R.rel.length)}</div><span class="key"><span><span class="dot" style="border:1.5px solid var(--ink-2)"></span>${H1}</span><span><span class="dot" style="background:${col}"></span>${H2}</span></span></div><div class="chart" id="chB"></div></div></div>`);
-  g1.append(p1a, p1b);
-  g1.append(howTo([
+  const p1b = part("First half against second half, per country", `Average per year in ${H1} and in ${H2}, largest changes in tonnes.`);
+  p1b.insertAdjacentHTML("beforeend", `<div class="panel"><div class="qrow" style="justify-content:space-between"><div class="qrow"><h3>Largest changes, Tg C/yr</h3>${pickHtml("top3", state.top3, R.rel.length)}</div><span class="key"><span><span class="dot" style="border:1.5px solid var(--ink-2)"></span>${H1}</span><span><span class="dot" style="background:${col}"></span>${H2}</span></span></div><div class="chart" id="chB"></div></div>`);
+  const p2a = part("Who adds the most", `Each rising country's trend in tonnes, added up: +${fmt(R.totRise, 1)} Tg C/yr per year in total. Ranked by tonnes, not by %.`);
+  p2a.insertAdjacentHTML("beforeend", `<div class="grid2">${panel("Share of the summed rise", "c2d")}
+    <div class="panel"><div class="qrow" style="justify-content:space-between"><div class="qrow"><h3>Largest rising trends</h3>${pickHtml("top2", state.top2, R.rising.length)}</div><span class="key"><span><span class="sw" style="background:${col}"></span>significant</span><span><span class="sw" style="border:1.4px solid ${col}"></span>not significant</span><span><span class="sw" style="background:var(--ink-2);width:12px;height:2px"></span>95% range</span></span></div><div class="chart" id="c2b"></div></div></div>`);
+  p1a.dataset.m = "trend"; p1b.dataset.m = "halves"; p2a.dataset.m = "rise";
+  g2.append(p1a, p1b, p2a);
+  g2.append(howTo([
     `<b>Significant</b> means the rise or fall is steady enough that it is unlikely to come from a few unusual fire years alone (Mann–Kendall p &lt; ${state.alpha}). We test the ${R.rel.length} countries that emit at least ${MIN_MEAN} Tg C/yr. About ${fmt(R.rel.length * state.alpha, 0)} of them would look significant by luck alone. We found ${R.up.length + R.down.length}, so the pattern is real, but check single countries with care.`,
     `<b>Trend in % per year</b> is the yearly change divided by the country's own average, so small and large emitters compare on one scale. The number left of each name is its size rank. The test does not correct for one year depending on the last, or for testing many countries at once.`,
     `<b>Halves:</b> of the ${R.rel.length} tested countries, ${R.rel.filter(r => r.rch >= 25).length} grew by a quarter or more and ${R.rel.filter(r => r.rch <= -25).length} shrank by a quarter or more.`,
-    state.per >= NRT0 ? `<b>${NRT0}–${state.per}</b> come from GFED5.1 NRT, a near-real-time version (shaded “NRT” in the charts). The 2002–2022 switch at the top gives the GFED5.1-only result.` : `GFED5.1 only, 2002–2022.`]));
-  g1.append(tableDetails("Table: trend per country", R.rows.filter(r => r.t.mean > 0),
+    `<b>Summed rise:</b> the ${R.rising.length} countries with an upward trend add +${fmt(R.totRise, 2)} Tg C/yr per year; falling countries take off ${fmt(-R.fall, 2)}. The world trend (+${fmt(wt.slope, 1)}) is not exactly this sum, because a trend of a total is not the sum of the parts' trends.`,
+    fastest && R.rising[0] && fastest !== R.rising[0] ? `<b>Tonnes, not %:</b> a big emitter with a small % trend can add more tonnes than a small one growing fast. That is why ${short(R.rising[0].name)} (${sgn(R.rising[0].t.pct, 1)}%/yr) ranks above ${short(fastest.name)} (${sgn(fastest.t.pct, 1)}%/yr) here.` : ""]));
+  g2.append(tableDetails("Table: trend per country", R.rows.filter(r => r.t.mean > 0),
     [["Country", r => r.name, "s"], ["Mean, Tg C/yr", r => r.t.mean, 2], ["Trend, Tg C/yr per year", r => r.t.slope, 3], ["95% range, low", r => r.t.lo, 3], ["95% range, high", r => r.t.hi, 3], ["Trend, %/yr", r => r.t.pct, 2],
      ["p", r => r.t.p, "p"], ["Year-to-year variability (CV)", r => r.t.cv, 2], ...FX.map(f => [`${f.label}, %`, r => 100 * r.fx[f.k], 0]), ["≥ 1 Tg C/yr", r => r.reliable ? "yes" : "", "s"]], 1));
-  g1.append(tableDetails("Table: first and second half", R.rows.filter(r => r.t.mean > 0),
+  g2.append(tableDetails("Table: first and second half", R.rows.filter(r => r.t.mean > 0),
     [["Country", r => r.name, "s"], [`Mean ${H1}`, r => r.m1, 2], [`Mean ${H2}`, r => r.m2, 2], ["Change, Tg C/yr", r => r.d, 2], ["Change, %", r => r.rch, 0],
      ["Share of increase, %", r => r.d > 0 ? 100 * r.d / R.totInc : null, 1], [`Trend ${H1}, %/yr`, r => r.t1.pct, 1], [`p ${H1}`, r => r.t1.p, "p"], [`Trend ${H2}, %/yr`, r => r.t2.pct, 1], [`p ${H2}`, r => r.t2.p, "p"]], 3));
-  app.append(g1);
-  const c1 = g1.querySelector("#c1"), redraw1 = () => { c1.innerHTML = ""; drawDots(c1); };
-  redraw1(); bindPick(g1, "top1", "top1", redraw1);
-  drawHalvesWorld(g1.querySelector("#chA"));
-  const chB = g1.querySelector("#chB"), redrawH = () => { chB.innerHTML = ""; drawDumbbell(chB); };
-  redrawH(); bindPick(g1, "top3", "top3", redrawH);
-
-  // ---- Goal 2 (2b and how sure; the draft 2a gets its own section below)
-  const unsure = half.filter(r => !r.t.sig), fastest = R.rising.filter(r => r.reliable).sort((a, b) => b.t.pct - a.t.pct)[0];
-  const g2 = goalSection("goal2", "Goal 2", "Which countries drive the rise?",
-    `${names(half)} ${half.length === 1 ? "makes" : "make"} up half of it.${core.length ? ` In ${fmt(B, 0)} reruns with reshuffled years, ${names(core)} ${core.length === 1 ? "is a driver" : "are drivers"} at least 80% of the time.` : ""}`,
-    [[R.n[50], `${halfLabel(R.n[50]).replace(/^\d+ /, "")} (${R.n[75]} for 75%, ${R.n[90]} for 90%)`], [core.length, "countries are drivers in 80% or more of reruns"],
-     [`${R.boot.n[90][0]}–${R.boot.n[90][2]}`, "countries needed for 90% of the rise, in 9 of 10 reruns"]]);
-  const p2a = part("Goal 2b · Who adds the most", `Each rising country's trend in tonnes, added up: +${fmt(R.totRise, 1)} Tg C/yr per year in total. Ranked by tonnes, not by %.`);
-  p2a.insertAdjacentHTML("beforeend", `<div class="grid2">${panel("Share of the summed rise", "c2d")}
-    <div class="panel"><div class="qrow" style="justify-content:space-between"><div class="qrow"><h3>Largest rising trends</h3>${pickHtml("top2", state.top2, R.rising.length)}</div><span class="key"><span><span class="sw" style="background:${col}"></span>significant</span><span><span class="sw" style="border:1.4px solid ${col}"></span>not significant</span><span><span class="sw" style="background:var(--ink-2);width:12px;height:2px"></span>95% range</span></span></div><div class="chart" id="c2b"></div></div></div>`);
-  const p2s = part("How sure are we?", `We reran the ranking ${fmt(B, 0)} times, each time on a random redraw of the ${R.k} years.`);
-  p2s.insertAdjacentHTML("beforeend", `<div class="grid2">${panel("How often each country is a driver", "cs1", `<span class="key"><span><span class="sw" style="background:var(--accent);opacity:.55"></span>in the 90% group</span><span><span class="sw" style="background:var(--seq-3)"></span>in the 50% group</span></span>`)}
-    ${panel("Countries needed for 90% of the rise", "cs2", `<span class="key"><span><span class="sw" style="background:var(--accent)"></span>middle 90% of reruns</span><span><span class="sw" style="background:var(--ink);width:2px"></span>real data</span></span>`)}</div>`);
-  g2.append(p2a, p2s);
-  g2.append(howTo([
-    `<b>Summed rise:</b> the ${R.rising.length} countries with an upward trend add +${fmt(R.totRise, 2)} Tg C/yr per year; falling countries take off ${fmt(-R.fall, 2)}. The world trend (+${fmt(wt.slope, 1)}) is not exactly this sum, because a trend of a total is not the sum of the parts' trends.`,
-    fastest && R.rising[0] && fastest !== R.rising[0] ? `<b>Tonnes, not %:</b> a big emitter with a small % trend can add more tonnes than a small one growing fast. That is why ${short(R.rising[0].name)} (${sgn(R.rising[0].t.pct, 1)}%/yr) ranks above ${short(fastest.name)} (${sgn(fastest.t.pct, 1)}%/yr) here.` : "",
-    `<b>Reruns (bootstrap):</b> with ${R.k} years, one extreme season can reorder the ranking. Each rerun draws ${R.k} years at random from the real ones, some twice and some not at all, recomputes every trend and ranks again. A country in the 90% group in nearly every rerun is a driver whatever the odd year does.${unsure.length ? ` ${names(unsure)} ${unsure.length === 1 ? "has" : "have"} no significant trend, yet ${unsure.length === 1 ? "stays a driver" : "stay drivers"} in ${unsure.map(r => fmt(100 * r.f90, 0) + "%").join(" and ")} of reruns.` : ""}`]));
   g2.append(tableDetails("Table: rising countries", R.rising,
     [["Country", r => r.name, "s"], ["Trend, Tg C/yr per year", r => r.t.slope, 3], ["95% range, low", r => r.t.lo, 3], ["95% range, high", r => r.t.hi, 3], ["Trend, %/yr", r => r.t.pct, 2], ["p", r => r.t.p, "p"],
      ["Running total, %", r => 100 * r.cum, 1], ["Driver in reruns, %", r => 100 * r.f90, 0], ["UNFCCC", r => ST[r.st].label, "s"]], 1));
   app.append(g2);
+  const c1 = g2.querySelector("#c1"), redraw1 = () => { c1.innerHTML = ""; drawDots(c1); };
+  redraw1(); bindPick(g2, "top1", "top1", redraw1);
+  const chB = g2.querySelector("#chB"), redrawH = () => { chB.innerHTML = ""; drawDumbbell(chB); };
+  redrawH(); bindPick(g2, "top3", "top3", redrawH);
   const top3 = R.rising.slice(0, 3), rest = R.totRise - d3.sum(top3, r => r.t.slope), shades = ["var(--seq-3)", "var(--seq-2)", "var(--seq-1)"];
   drawDonut(g2.querySelector("#c2d"), [...top3.map((r, i) => ({ label: short(r.name), v: r.t.slope, c: shades[i], iso: r.iso, sub: `${sgn(r.t.slope, 2)} Tg C/yr per year` })),
     { label: `${R.rising.length - 3} other countries`, v: rest, c: "var(--absent)", sub: `${sgn(rest, 2)} Tg C/yr per year` }], [R.n[50], "make up half"]);
   const c2b = g2.querySelector("#c2b"), redraw2 = () => { c2b.innerHTML = ""; drawRankBars(c2b); };
   redraw2(); bindPick(g2, "top2", "top2", redraw2);
-  drawSure(g2.querySelector("#cs1"), sure.slice(0, 10)); drawSureHist(g2.querySelector("#cs2"));
 
-  // ---- Goal 3
+  // ---- 4. How sure are we? (Goal 2 robustness)
+  const gS = goalSection("sure", "4 · Robustness", "How sure are we about the drivers?",
+    core.length ? `In ${fmt(B, 0)} reruns with reshuffled years, ${names(core)} ${core.length === 1 ? "is a driver" : "are drivers"} at least 80% of the time.` : `In ${fmt(B, 0)} reruns with reshuffled years, no country is a driver 80% of the time.`,
+    [[core.length, "countries are drivers in 80% or more of reruns"], [`${R.boot.n[90][0]}–${R.boot.n[90][2]}`, "countries needed for 90% of the rise, in 9 of 10 reruns"]]);
+  const p2s = part("Reruns on redrawn years", `We reran the ranking ${fmt(B, 0)} times, each time on a random redraw of the ${R.k} years.`);
+  p2s.insertAdjacentHTML("beforeend", `<div class="grid2">${panel("How often each country is a driver", "cs1", `<span class="key"><span><span class="sw" style="background:var(--accent);opacity:.55"></span>in the 90% group</span><span><span class="sw" style="background:var(--seq-3)"></span>in the 50% group</span></span>`)}
+    ${panel("Countries needed for 90% of the rise", "cs2", `<span class="key"><span><span class="sw" style="background:var(--accent)"></span>middle 90% of reruns</span><span><span class="sw" style="background:var(--ink);width:2px"></span>real data</span></span>`)}</div>`);
+  p2s.dataset.m = "boot"; gS.append(p2s);
+  gS.append(howTo([
+    `<b>Reruns (bootstrap):</b> with ${R.k} years, one extreme season can reorder the ranking. Each rerun draws ${R.k} years at random from the real ones, some twice and some not at all, recomputes every trend and ranks again. A country in the 90% group in nearly every rerun is a driver whatever the odd year does.${unsure.length ? ` ${names(unsure)} ${unsure.length === 1 ? "has" : "have"} no significant trend, yet ${unsure.length === 1 ? "stays a driver" : "stay drivers"} in ${unsure.map(r => fmt(100 * r.f90, 0) + "%").join(" and ")} of reruns.` : ""}`]));
+  app.append(gS);
+  drawSure(gS.querySelector("#cs1"), sure.slice(0, 10)); drawSureHist(gS.querySelector("#cs2"));
+
+  // ---- 5. Bad fire years (Goal 2a): draft, kept apart from the finished results
+  const med = d3.median(R.annual, a => a.n50), peak = R.annual.reduce((a, b) => b.tot > a.tot ? b : a);
+  const g2y = goalSection("goal2a", "5 · Bad fire years", "Which countries drive year-to-year swings?",
+    `In a typical year, ${plural(fmt(med, 0), "country holds", "countries hold")} half of the above-normal fire carbon. The biggest excess was in ${peak.yr}, led by ${names(peak.top.slice(0, 2))}.`,
+    [[fmt(med, 0), "countries hold half of a typical year's excess"], [peak.yr, "year with the largest excess"]], true);
+  const p2y = part("How concentrated the bad fire years are", "Each year, every country's emissions above its own average, added up.");
+  p2y.insertAdjacentHTML("beforeend", `<div class="grid2">${panel("Countries needed each year", "c3a")}${panel("Each year against the country's own average", "c3b", `<span class="key" id="heatkey"></span>`)}</div>`);
+  p2y.dataset.m = "excess"; g2y.append(p2y);
+  g2y.append(howTo(["The chart counts how few countries hold 50, 75 or 90% of each year's excess. This measures how concentrated the bad years are, not a trend. The definition is still to be agreed with the paper team.",
+    "Heatmap: red = above the country's own average, blue = below. The right column (CV) is year-to-year variability: higher = more erratic."]));
+  g2y.append(tableDetails("Table: year by year", R.annual,
+    [["Year", r => String(r.yr), "s"], ["Above normal, Tg C", r => r.tot, 1], ["50%", r => r.n50, 0], ["75%", r => r.n75, 0], ["90%", r => r.n90, 0],
+     ["Largest contributors", r => r.top.map(c => short(c.name)).join(", "), "s"]], -1));
+  app.append(g2y);
+  drawAnnualCounts(g2y.querySelector("#c3a")); drawHeat(g2y.querySelector("#c3b"), g2y.querySelector("#heatkey"));
+
+  // ---- 6. Unmanaged land (Goal 3): the policy question comes last
   const unm = byStatusNames(["unmanaged"]), none = byStatusNames(["absent", "nodata"]), allUnm = R.rows.filter(r => r.unmanShare > .9 && r.t.mean >= .1);
-  const g3 = goalSection("goal3", "Goal 3", "How much of the rise is on unmanaged forest land?",
+  const g3 = goalSection("goal3", "6 · UNFCCC reporting", "How much of the rise is on unmanaged forest land?",
     `${fmt(100 * sh("unmanaged"), 0)}% of the rise comes from countries that report unmanaged forest to the UNFCCC${unm.length ? `, mostly ${names(unm.slice(0, 2))}` : ""}.`,
     [[fmt(100 * sh("unmanaged"), 0) + "%", "of the rise: countries reporting unmanaged forest"], [fmt(100 * sh("managed"), 0) + "%", "of the rise: all forest reported as managed"],
      [fmt(100 * (sh("absent") + sh("nodata")), 0) + "%", `of the rise: no UNFCCC number${none.length ? ` (${names(none.slice(0, 3))})` : ""}`]]);
@@ -703,40 +935,24 @@ function render() {
   drawDonut(g3.querySelector("#c4a"), stParts, [fmt(100 * sh("unmanaged"), 0) + "%", "unmanaged"]);
   drawScatter(g3.querySelector("#c4b"));
 
-  // ---- Goal 2a: draft, kept apart from the finished results
-  const med = d3.median(R.annual, a => a.n50), peak = R.annual.reduce((a, b) => b.tot > a.tot ? b : a);
-  const g2y = goalSection("goal2a", "Goal 2a", "Which countries drive year-to-year swings?",
-    `In a typical year, ${plural(fmt(med, 0), "country holds", "countries hold")} half of the above-normal fire carbon. The biggest excess was in ${peak.yr}, led by ${names(peak.top.slice(0, 2))}.`,
-    [[fmt(med, 0), "countries hold half of a typical year's excess"], [peak.yr, "year with the largest excess"]], true);
-  const p2y = part("How concentrated the bad fire years are", "Each year, every country's emissions above its own average, added up.");
-  p2y.insertAdjacentHTML("beforeend", `<div class="grid2">${panel("Countries needed each year", "c3a")}${panel("Each year against the country's own average", "c3b", `<span class="key" id="heatkey"></span>`)}</div>`);
-  g2y.append(p2y);
-  g2y.append(howTo(["The chart counts how few countries hold 50, 75 or 90% of each year's excess. This measures how concentrated the bad years are, not a trend. The definition is still to be agreed with the paper team.",
-    "Heatmap: red = above the country's own average, blue = below. The right column (CV) is year-to-year variability: higher = more erratic."]));
-  g2y.append(tableDetails("Table: year by year", R.annual,
-    [["Year", r => String(r.yr), "s"], ["Above normal, Tg C", r => r.tot, 1], ["50%", r => r.n50, 0], ["75%", r => r.n75, 0], ["90%", r => r.n90, 0],
-     ["Largest contributors", r => r.top.map(c => short(c.name)).join(", "), "s"]], -1));
-  app.append(g2y);
-  drawAnnualCounts(g2y.querySelector("#c3a")); drawHeat(g2y.querySelector("#c3b"), g2y.querySelector("#heatkey"));
-
   // ---- methods
   const m = el("details");
   m.innerHTML = `<summary>Methods and data</summary><div class="dbody methods">
     <p><b>Fire carbon.</b> GFED5.1 (2002–2022) and GFED5.1 NRT reprocessed with combined VIIRS (2023–2025), shared out to countries on a 0.05° grid; the numbers of rsl-slu.github.io/wildfire and the shared data sheet. Tg C per year; × 3.664 for Tg CO₂.</p>
     <p><b>Definitions and forest type.</b> Forest overall = GFED classes boreal forest (sparse boreal 2 + boreal 3), temperate forest (7), tropical forest (12) and deforestation (16). Without deforestation = classes 2, 3, 7 and 12. The forest-type split is each class's share of forest-overall carbon over the period; the map colours the largest of the three forest classes.</p>
     <p><b>Trend.</b> Theil–Sen slope (Tg C/yr per year), also as % of the period mean per year; Mann–Kendall test, significant when p &lt; ${state.alpha} (slider; 0.05 is the paper's convention). 95% range of the slope from Sen (1968), as in scipy.stats.theilslopes. No correction for serial correlation or for testing many countries. Countries below ${MIN_MEAN} Tg C/yr are hatched on the map and left out of the trend chart.</p>
-    <p><b>All land cover series.</b> Every fire in every GFED5.1 class (1–16), so savanna, grassland, shrubland, cropland, peat and deforestation fires count along with forest. All goals, the map, the reruns and the drawer then use this series; the forest-type donut stays forest only. Trend reliability uses the series' own mean (≥ ${MIN_MEAN} Tg C/yr). The land cover picker beside the switch narrows every number to the ticked groups, summed (default: all classes). Reruns for one group are precomputed (${fmt(D.bootB, 0)}); for a mix of groups they run in the browser with ${fmt(BOOT_CUSTOM, 0)} resamples, same method.</p>
+    <p><b>All land cover series.</b> Every fire in every GFED5.1 class (1–16), so savanna, grassland, shrubland, cropland, peat and deforestation fires count along with forest. Every section, the map, the reruns and the drawer then use this series; the forest-type donut stays forest only. Trend reliability uses the series' own mean (≥ ${MIN_MEAN} Tg C/yr). The land cover picker beside the switch narrows every number to the ticked groups, summed (default: all classes). Reruns for one group are precomputed (${fmt(D.bootB, 0)}); for a mix of groups they run in the browser with ${fmt(BOOT_CUSTOM, 0)} resamples, same method.</p>
     <p><b>Land cover.</b> All fire carbon, split by the GFED5.1 land-cover class of the burned cell: ${LC.map(g => `${g.label} (${g.cls})`).join(", ")}. Forest here equals the “without deforestation” series. First and second half compared with a two-sided Mann–Whitney U test on the yearly values (normal approximation with tie correction), significant at the slider's p. Rows below ${LC_MIN} Tg C/yr in both halves are left blank. Same numbers as 07_landcover_halves.py.</p>
-    <p><b>Halves.</b> ${H1} against ${H2} (${R.y1s.length} and ${R.y2s.length} years): change in the mean, and a Theil–Sen trend with Mann–Kendall p inside each half. Countries holding 50, 75 or 90% of the increase are counted as in Goal 2b, from the countries whose mean went up.</p>
-    <p><b>Goal 2b.</b> Countries with a positive slope, ranked by slope in Tg C/yr per year; the smallest number whose slopes add up to 50, 75 or 90% of the summed positive slopes. Falling countries are left out, and because Theil–Sen slopes are not additive the sum differs from the world trend. The map's first layer shows each country's share of this sum.</p>
-    <p><b>Reruns.</b> Nonparametric bootstrap over years: ${fmt(B, 0)} resamples of the ${R.k} years with replacement (fixed seed), Theil–Sen slope per country in each (pairs of identical years skipped), Goal 2b ranking repeated; share of resamples in which a country is among those making up 50% and 90% of the summed rise, and the 5–95% range of the counts. Assumes little year-to-year carry-over. Computed in code/04_analyzer_data.py.</p>
-    <p><b>Goal 2a (draft).</b> Each year, each country's emissions above its own period mean; the number of countries making up 50, 75 or 90% of that year's excess. To be confirmed with the paper team.</p>
+    <p><b>Halves.</b> ${H1} against ${H2} (${R.y1s.length} and ${R.y2s.length} years): change in the mean, and a Theil–Sen trend with Mann–Kendall p inside each half. Countries holding 50, 75 or 90% of the increase are counted as for the drivers, from the countries whose mean went up.</p>
+    <p><b>Drivers (who adds the most).</b> Countries with a positive slope, ranked by slope in Tg C/yr per year; the smallest number whose slopes add up to 50, 75 or 90% of the summed positive slopes. Falling countries are left out, and because Theil–Sen slopes are not additive the sum differs from the world trend. The map's first layer shows each country's share of this sum.</p>
+    <p><b>Reruns.</b> Nonparametric bootstrap over years: ${fmt(B, 0)} resamples of the ${R.k} years with replacement (fixed seed), Theil–Sen slope per country in each (pairs of identical years skipped), driver ranking repeated; share of resamples in which a country is among those making up 50% and 90% of the summed rise, and the 5–95% range of the counts. Assumes little year-to-year carry-over. Computed in code/04_analyzer_data.py.</p>
+    <p><b>Bad fire years (draft).</b> Each year, each country's emissions above its own period mean; the number of countries making up 50, 75 or 90% of that year's excess. To be confirmed with the paper team.</p>
     <p><b>Managed / unmanaged.</b> UNFCCC CRT Table 4.1 final area compiled by Victoria Dombrowik. Ecuador and Honduras divided by 1000 (reported in ha); EU total, France and UK "Annex" rows and the Pakistan duplicate dropped; newest submission for Denmark and Lithuania. Unmanaged coded NO or NA counted as 0. Updated 4 Dec 2026 with Victoria's notes: Papua New Guinea added (new CRT), Belize and Nepal count as all managed; DR Congo's first CRT leaves the cells blank. Values are as reported (Argentina, for example, reports 97% unmanaged).</p>
     <p><b>Product change in 2023.</b> 2023–2025 come from GFED5.1 NRT with VIIRS, shaded in the charts; trends ending in 2025 lean on these years, including Canada's record 2023 season.</p>
     <p><b>Known artefact.</b> Zimbabwe drops to 0 from 2020 because GFED's land-cover map stops classing any Zimbabwe cell as tropical forest.</p>
     <p class="muted">${D.countries.filter(c => d3.sum(c.ov) > 0).length} countries with forest fire in at least one year; ${D.countries.length} with any fire (land cover section). Data built ${D.built}.</p></div>`;
   const mb = el("section", { class: "goalsec", id: "methods" });
-  const pf = part("How the numbers are made", "From satellite fire data to each goal's answer.");
+  const pf = part("How the numbers are made", "From satellite fire data to each answer on this page.");
   pf.insertAdjacentHTML("beforeend", `<div class="panel">${flowFigure(H1, H2)}</div>`);
   mb.append(pf, m); app.append(mb);
   watchSections();
@@ -748,7 +964,7 @@ function landcoverSection(H1, H2, P) {
   const w = R.wlc, tot = R.wall.m, sh = k => 100 * w[k].m / tot;
   const top20 = R.lcRows.slice(0, 20), open = top20.filter(r => r.lc.sv.m + r.lc.gs.m > r.lc.fo.m + r.lc.df.m);
   const sig = k => w[k].p < state.alpha ? "" : " (not significant)";
-  const g = goalSection("landcover", "Land cover", "Forest, savanna or grassland: what burns?",
+  const g = goalSection("landcover", "2 · Land cover", "Forest, savanna or grassland: what burns?",
     `Forest is ${fmt(sh("fo"), 0)}% of all fire carbon worldwide; savanna is ${fmt(sh("sv"), 0)}% and grassland & shrubland ${fmt(sh("gs"), 0)}%. From ${H1} to ${H2}, forest fire carbon changed ${sgn(w.fo.rch, 0)}%${sig("fo")}, savanna ${sgn(w.sv.rch, 0)}%${sig("sv")}.`,
     [[fmt(sh("fo"), 0) + "%", `of all fire carbon is forest (deforestation another ${fmt(sh("df"), 0)}%)`],
      [sgn(w.fo.rch, 0) + "%", `forest fire carbon, ${H2} against ${H1}`], [sgn(w.sv.rch, 0) + "%", `savanna, ${H2} against ${H1}`],
@@ -764,8 +980,8 @@ function landcoverSection(H1, H2, P) {
   g.append(pA, pB, pC);
   const au = R.byIso.get("AUS"), br = R.byIso.get("BRA"), shr = (r, k) => fmt(100 * r.lc[k].m / r.all.m, 0) + "%";
   g.append(howTo([
-    `<b>Why this matters:</b> the goals above count forest only. ${au ? `In Australia forest is ${shr(au, "fo")} of fire carbon and grassland & shrubland ${shr(au, "gs")}. ` : ""}${br ? `In Brazil savanna (${shr(br, "sv")}) and grassland & shrubland (${shr(br, "gs")}) together match forest (${shr(br, "fo")}) and deforestation (${shr(br, "df")}).` : ""}`,
-    `<b>Land cover</b> is GFED5.1's class of the burned cell: ${LC.map(x => `${x.label} = classes ${x.cls}`).join("; ")}. Forest here is the same as the “without deforestation” series of the goals.`,
+    `<b>Why this matters:</b> the other sections count forest only. ${au ? `In Australia forest is ${shr(au, "fo")} of fire carbon and grassland & shrubland ${shr(au, "gs")}. ` : ""}${br ? `In Brazil savanna (${shr(br, "sv")}) and grassland & shrubland (${shr(br, "gs")}) together match forest (${shr(br, "fo")}) and deforestation (${shr(br, "df")}).` : ""}`,
+    `<b>Land cover</b> is GFED5.1's class of the burned cell: ${LC.map(x => `${x.label} = classes ${x.cls}`).join("; ")}. Forest here is the same as the “without deforestation” series used in the other sections.`,
     `<b>Significant</b> here compares the ${R.y1s.length} yearly values of ${H1} with the ${R.y2s.length} of ${H2} (Mann–Whitney test): unlikely to differ this much by chance. It does not need a straight-line trend.`]));
   const long = R.lcRows.flatMap(r => LC.filter(x => r.lc[x.k].m > 0).map(x => ({ iso: r.iso, name: r.name, lab: x.label, ...r.lc[x.k], share: r.lc[x.k].m / r.all.m })));
   g.append(tableDetails("Table: land cover per country, first and second half", long,
@@ -862,7 +1078,7 @@ function flowFigure(H1, H2) {
     ${lines.map((l, i) => `<text x="${x + 14}" y="${y + 42 + i * 17}" style="font: 12.5px var(--font-body); fill: currentColor">${l}</text>`).join("")}`;
   const arrow = d => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#fa)"/>`;
   const lab = (x, y, t, a = "start") => `<text x="${x}" y="${y}" text-anchor="${a}" style="font: italic 12.5px var(--font-body); fill: currentColor">${t}</text>`;
-  const claim = "Calculation procedure: GFED5.1 and NRT fire carbon are summed per country and forest class, turned into two series, a trend is fitted per country, and each goal is computed from that trend; Goal 2a uses the yearly values and Goal 3 adds the UNFCCC table.";
+  const claim = "Calculation procedure: GFED5.1 and NRT fire carbon are summed per country and forest class, turned into two series, a trend is fitted per country, and each result is computed from that trend; bad fire years use the yearly values and unmanaged land adds the UNFCCC table.";
   return `<figure class="flow"><div class="fwrap"><svg viewBox="0 0 1140 612" role="img" aria-label="${claim}">
     <defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
     ${box(300, 16, 250, 58, "GFED5.1", ["2002–2022 · 0.05° grid"])}
@@ -880,13 +1096,13 @@ function flowFigure(H1, H2) {
     ${arrow("M344,378 V444")}${lab(352, 416, "rising countries")}
     ${arrow("M570,378 V444")}${lab(578, 416, "resampled years")}
     ${arrow("M796,378 V444")}${lab(804, 416, "group by status")}
-    ${box(20, 446, 196, 100, "Goal 1", ["% per year, significant", "if p &lt; " + state.alpha, "first vs second half"], true)}
-    ${box(246, 446, 196, 100, "Goal 2b", ["rank by tonnes added;", "countries needed for", "50 · 75 · 90% of the rise"], true)}
+    ${box(20, 446, 196, 100, "Trend", ["% per year, significant", "if p &lt; " + state.alpha, "first vs second half"], true)}
+    ${box(246, 446, 196, 100, "Drivers", ["rank by tonnes added;", "countries needed for", "50 · 75 · 90% of the rise"], true)}
     ${box(472, 446, 196, 100, "How sure", [`${fmt(D.bootB, 0)} reruns: how often`, "each country is among", "the drivers"], true)}
-    ${box(698, 446, 196, 100, "Goal 3", ["share of the rise by", "what each country", "reports to the UNFCCC"], true)}
-    ${box(924, 446, 196, 100, "Goal 2a (draft)", ["each year's excess", "over the country's", "own average"], true)}
+    ${box(698, 446, 196, 100, "Unmanaged land", ["share of the rise by", "what each country", "reports to the UNFCCC"], true)}
+    ${box(924, 446, 196, 100, "Bad years (draft)", ["each year's excess", "over the country's", "own average"], true)}
     ${arrow("M344,546 V580 H796 V550")}${lab(570, 600, "each country's rise", "middle")}
-  </svg></div><figcaption>How every number on this page is made. All goals start from the same per-country trend, except Goal 2a, which uses the yearly values directly; Goal 3 adds the UNFCCC forest-land table.</figcaption></figure>`;
+  </svg></div><figcaption>How every number on this page is made. All results start from the same per-country trend, except bad fire years, which use the yearly values directly; unmanaged land adds the UNFCCC forest-land table.</figcaption></figure>`;
 }
 
 function drawDonut(node, parts, [big, small]) {
@@ -1049,7 +1265,7 @@ function drawMap(node, keyNode, titleNode) {
   s.append("defs").html(`<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--land)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--land-2)" stroke-width="2.6"/></pattern>`);
   s.append("rect").attr("width", W).attr("height", H).attr("rx", 6).attr("fill", "var(--ocean)");
   s.append("g").selectAll("path").data(GEO.features).join("path").attr("class", "country").attr("d", path)
-    .attr("fill", "var(--land)")
+    .attr("fill", "var(--land)").classed("sel", f => !drawer.hidden && f.properties.iso === drawer.dataset.iso)
     .each(function (f) {
       const r = R.byIso.get(f.properties.iso), sel = d3.select(this);
       if (!r) { sel.style("cursor", "default"); return; }
@@ -1293,12 +1509,13 @@ function drawScatter(node) {
 }
 
 // ---------- country drawer ----------
-const drawer = document.getElementById("drawer");
+const drawer = document.getElementById("drawer"), SIDE = matchMedia("(min-width: 1100px)");
 let lastFocus = null;
 function closeDrawer() {
   if (drawer.hidden) return;
   drawer.hidden = true; delete drawer.dataset.iso;
-  if (lastFocus && lastFocus.isConnected) lastFocus.focus();
+  markCountry(null);
+  if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
 }
 // re-render keeps the open drawer and any expanded statistics panels
 function rerender(animate = true) {
@@ -1343,9 +1560,9 @@ function openCountry(iso, focus = true) {
       <dt>Managed forest (UNFCCC)</dt><dd>${r.man == null ? "–" : fmt(r.man, 0) + " kha"}</dd>
       <dt>Unmanaged forest (UNFCCC)</dt><dd>${r.unman == null ? "–" : fmt(r.unman, 0) + " kha"}</dd>
     </dl>`;
-  drawer.hidden = false;
+  drawer.hidden = false; markCountry(r.iso);
   document.getElementById("dclose").addEventListener("click", closeDrawer);
-  const W = 400, H = 210, m = { t: 8, r: 8, b: 22, l: 40 };
+  const W = Math.max(360, Math.round(document.getElementById("dchart").clientWidth) || 400), H = Math.min(240, Math.round(W * .42)), m = { t: 8, r: 8, b: 22, l: 40 };
   const x = d3.scaleBand().domain(yrs).range([m.l, W - m.r]).padding(.18);
   const y = d3.scaleLinear().domain([0, d3.max([...r.y, ...other]) || 1]).nice().range([H - m.b, m.t]);
   const s = d3.select("#dchart").append("svg").attr("viewBox", `0 0 ${W} ${H}`).style("width", "100%");
@@ -1360,25 +1577,34 @@ function openCountry(iso, focus = true) {
   if (isFinite(r.t.slope)) { const f = yr => Math.max(0, r.t.icpt + r.t.slope * yr);
     s.append("line").attr("x1", x(yrs[0]) + x.bandwidth() / 2).attr("x2", x(yrs[k - 1]) + x.bandwidth() / 2).attr("y1", y(f(yrs[0]))).attr("y2", y(f(yrs[k - 1])))
       .attr("stroke", "var(--accent)").attr("stroke-width", 2).attr("stroke-dasharray", "5 3"); }
-  if (focus) document.getElementById("dclose").focus();
+  if (focus) document.getElementById("dclose").focus({ preventScroll: SIDE.matches });
+  drawer.scrollTop = 0;
 }
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 // keep keyboard focus inside the open drawer
+function markCountry(iso) { d3.selectAll("#cm .country").classed("sel", f => f.properties.iso === iso).filter(".sel").raise(); }
 drawer.addEventListener("keydown", e => {
-  if (e.key !== "Tab") return;
+  if (e.key !== "Tab" || drawer.closest("#map")) return; // under the map it is part of the page, not a dialog
   const f = [...drawer.querySelectorAll("button, [href], input, select, [tabindex]:not([tabindex='-1'])")]; if (!f.length) return;
   const a = f[0], z = f[f.length - 1];
   if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
 });
-// jump links mark the section being read
-let secObs;
-function watchSections() {
-  if (!("IntersectionObserver" in window)) return;
-  if (secObs) secObs.disconnect();
-  const links = [...document.querySelectorAll(".jump a")];
-  secObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.getAttribute("href") === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }), { rootMargin: "-35% 0px -60% 0px" });
-  links.forEach(a => { const t = document.querySelector(a.getAttribute("href")); if (t) secObs.observe(t); });
+// header and frozen map heights set where things stick and where section links land
+{ const top = document.querySelector(".top"), rootS = document.documentElement.style;
+  const setH = () => rootS.setProperty("--hh", top.offsetHeight + "px"); setH(); new ResizeObserver(setH).observe(top);
 }
+// jump links mark the section being read
+// the section whose top has passed the bottom of the header and frozen map is the one being read
+function markSection() {
+  const cs = getComputedStyle(document.documentElement), line = (parseFloat(cs.getPropertyValue("--hh")) || 0) + (parseFloat(cs.getPropertyValue("--mh")) || 0) + 60;
+  const links = [...document.querySelectorAll(".jump a")]; let cur = null;
+  for (const a of links) { const t = document.querySelector(a.getAttribute("href")); if (t && t.id !== "map" && t.getBoundingClientRect().top <= line) cur = a; }
+  if (!cur || scrollY < 40) cur = links[0];
+  links.forEach(a => a === cur ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+}
+let secRaf = 0;
+addEventListener("scroll", () => { if (!secRaf) secRaf = requestAnimationFrame(() => { secRaf = 0; markSection(); }); }, { passive: true });
+function watchSections() { markSection(); trackMethod(); }
 // header search: type a country, open its drawer
 {
   const f = document.getElementById("find"), go = () => {
@@ -1438,7 +1664,9 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => D 
 { // light / dark switch: remembered across the dashboard, explorer and analyzer; charts redraw in the new colours
   const KEY = "rsl-theme", root = document.documentElement, btn = document.getElementById("themebtn");
   const cur = () => root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  const show = () => { btn.textContent = cur() === "dark" ? "Light theme" : "Dark theme"; };
+  const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>',
+    MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>';
+  const show = () => { const d = cur() === "dark"; btn.innerHTML = d ? SUN : MOON; btn.setAttribute("aria-label", d ? "Light theme" : "Dark theme"); btn.title = d ? "Light theme" : "Dark theme"; };
   try { const t = localStorage.getItem(KEY); if (t === "light" || t === "dark") root.dataset.theme = t; } catch (e) {}
   show();
   btn.addEventListener("click", () => { const t = cur() === "dark" ? "light" : "dark"; root.dataset.theme = t; try { localStorage.setItem(KEY, t); } catch (e) {} show(); });
