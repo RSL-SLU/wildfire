@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GFED Fire Carbon Dashboard</title>
+<title>Global Fire Carbon Dashboard</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Fire carbon emissions from GFED5.1, 1997-2025: gridded maps of amount, unusual years, trends and land cover, with charts for the world, a GFED biome region or any country.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout (after Global Forest Watch dashboards): a top bar picks the area, fire type, measure and
    years; a scrolling column of chart cards sits left of a large gridded map that stays put.
@@ -16,29 +16,30 @@
    Under 1000px the map goes on top and the page scrolls. */
 :root {
   color-scheme: light;
-  --bg: #f1f1ed;
-  --surface: #ffffff;
+  --bg: #e5e3dc;
+  --surface: #f3f1eb;
   --ink: #1a1b1c;
   --ink-2: #4f5357;
-  --muted: #868a8f;
+  --muted: #64686d;
   --line: #e4e5e0;
   --axis: #c8cac4;
   --accent: #c0461d;
   --accent-wash: #fbebe3;
   --ocean: #edf2f5;
-  --land: #e6e4de;
-  --border: #ffffff;
+  --land: #dcd9d0;
+  --border: #f3f1eb;
   --grat: #dbe3e9;
   --rim: #c2cdd5;
   --seq-0: #fdebd3; --seq-1: #f7b27a; --seq-2: #e3683a; --seq-3: #b5321e; --seq-4: #5e1010;
   --div-neg: #1c5cab; --div-neg-2: #86b6ef; --div-mid: #ecebe6; --div-pos-2: #ef9a8e; --div-pos: #b3261e;
-  --g-forest: #008300; --g-deforestation: #e34948; --g-other: #2a78d6;
-  --g-savanna: #eda100; --g-cropland: #6250d6; --g-peat: #eb6834; --g-total: #a7a59f;
+  --g-forest: #367f24; --g-deforestation: #d27458; --g-other: #3aa6d3;
+  --g-savanna: #e3a930; --g-cropland: #6c5594; --g-peat: #7b4302; --g-total: #b4b2ab; --g-ctx: #dddbd5;
   --s-overall: #7a5aa6; --s-clean: #2f7d4f;
-  --outline: rgba(70, 74, 78, .35); --circ: rgba(26, 27, 28, .10); --circ-h: rgba(26, 27, 28, .22); --legend-bg: rgba(255, 255, 255, .94);
-  --font-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-data: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --outline: rgba(70, 74, 78, .35); --circ: rgba(26, 27, 28, .10); --circ-h: rgba(26, 27, 28, .22); --legend-bg: rgba(243, 241, 235, .94);
+  /* one very readable face everywhere: Inter, with tabular figures so numbers line up */
+  --font-display: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-data: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --r: 8px;
 }
 @media (prefers-color-scheme: dark) {
@@ -49,8 +50,8 @@
     --ocean: #131b22; --land: #27292c; --border: #121315; --grat: #212a32; --rim: #33404a;
     --seq-0: #4a1f12; --seq-1: #8a2d16; --seq-2: #d0562a; --seq-3: #f7a35f; --seq-4: #ffe6b8;
     --div-neg: #5598e7; --div-neg-2: #2c4f7c; --div-mid: #34363a; --div-pos-2: #84403a; --div-pos: #e66767;
-    --g-forest: #008300; --g-deforestation: #e66767; --g-other: #3987e5;
-    --g-savanna: #c98500; --g-cropland: #9085e9; --g-peat: #d95926; --g-total: #6e6c67;
+    --g-forest: #458e34; --g-deforestation: #d36a56; --g-other: #3b93d5;
+    --g-savanna: #bc9a1c; --g-cropland: #7e5db1; --g-peat: #8f4a06; --g-total: #5f5d59; --g-ctx: #3b3d41;
     --s-overall: #9a82cf; --s-clean: #3f9d63;
     --outline: rgba(205, 210, 215, .22); --circ: rgba(240, 240, 240, .10); --circ-h: rgba(240, 240, 240, .24); --legend-bg: rgba(26, 27, 29, .92);
   }
@@ -62,8 +63,8 @@
   --ocean: #131b22; --land: #27292c; --border: #121315; --grat: #212a32; --rim: #33404a;
   --seq-0: #4a1f12; --seq-1: #8a2d16; --seq-2: #d0562a; --seq-3: #f7a35f; --seq-4: #ffe6b8;
   --div-neg: #5598e7; --div-neg-2: #2c4f7c; --div-mid: #34363a; --div-pos-2: #84403a; --div-pos: #e66767;
-  --g-forest: #008300; --g-deforestation: #e66767; --g-other: #3987e5;
-  --g-savanna: #c98500; --g-cropland: #9085e9; --g-peat: #d95926; --g-total: #6e6c67;
+  --g-forest: #458e34; --g-deforestation: #d36a56; --g-other: #3b93d5;
+  --g-savanna: #bc9a1c; --g-cropland: #7e5db1; --g-peat: #8f4a06; --g-total: #5f5d59; --g-ctx: #3b3d41;
   --s-overall: #9a82cf; --s-clean: #3f9d63;
   --outline: rgba(205, 210, 215, .22); --circ: rgba(240, 240, 240, .10); --circ-h: rgba(240, 240, 240, .24); --legend-bg: rgba(26, 27, 29, .92);
 }
@@ -71,44 +72,152 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font-body); display: flex; flex-direction: column; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14.5px/1.45 var(--font-body); font-variant-numeric: tabular-nums; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
 
 /* top bar */
 .bar {
-  display: flex; flex-wrap: wrap; align-items: end; gap: 10px 16px; background: var(--surface);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; background: var(--surface);
   border-bottom: 1px solid var(--line); padding-block: 10px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 .brand { align-self: center; display: flex; align-items: center; gap: 10px; }
 .brand .mark { width: 22px; height: 22px; border-radius: 5px; background: linear-gradient(160deg, var(--seq-2), var(--seq-4)); }
-.brand b { font: 800 20px/1 var(--font-display); font-stretch: 74%; letter-spacing: .01em; }
-.brand span { color: var(--muted); font: 12px var(--font-data); }
+.brand b { font: 800 19px/1 var(--font-display); letter-spacing: -.02em; }
+.brand span { color: var(--muted); font: 12.5px var(--font-data); }
+@media (max-width: 1700px) { .brand span { display: none; } }
 .f { display: grid; gap: 3px; }
-.f label, .f .lab { font-size: 11.5px; color: var(--muted); }
+.f label, .f .lab { font-size: 12px; color: var(--muted); }
 select {
-  font: 500 14px/1.2 var(--font-body); color: var(--ink); background: var(--surface);
+  font: 500 14.5px/1.2 var(--font-body); color: var(--ink); background: var(--surface);
   border: 1px solid var(--axis); border-radius: 6px; padding: 0 8px; min-height: 34px; max-width: 100%;
 }
-#area { min-width: 230px; font-weight: 600; }
+#area { width: 190px; font-weight: 600; min-height: 38px; }
+.bar .f.area { flex: none; }
 .seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 6px; overflow: hidden; background: var(--surface); }
-.seg button { font: 600 13px/1 var(--font-body); color: var(--ink-2); background: transparent; border: 0; padding: 0 11px; min-height: 32px; cursor: pointer; transition: background .2s, color .2s; }
+.seg button { font: 600 13.5px/1 var(--font-body); color: var(--ink-2); background: transparent; border: 0; padding: 0 11px; min-height: 32px; cursor: pointer; transition: background .2s, color .2s; }
 .seg button + button { border-left: 1px solid var(--axis); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
-.toggle { font: 600 13px/1 var(--font-body); color: var(--ink-2); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 0 11px; min-height: 34px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.seg button:disabled { opacity: .4; cursor: default; }
+/* land cover chips: pick which fires count; filled dot = in, hollow dot = out */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { --g: var(--ink-2); font: 600 13.5px/1 var(--font-body); color: var(--ink-2); background: var(--surface); border: 1px solid var(--axis); border-radius: 999px;
+  min-height: 34px; padding: 0 13px 0 11px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.chip i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--g); flex: none; transition: background .2s; }
+.chip[aria-pressed="true"] { color: var(--ink); border-color: var(--g); background: color-mix(in srgb, var(--g) 14%, var(--surface)); }
+.chip[aria-pressed="true"] i { background: var(--g); }
+.chip.all { padding: 0 13px; }
+.chip.all[aria-pressed="true"] { --g: var(--ink); }
+.chip:hover { border-color: var(--g); }
+.toggle { font: 600 13.5px/1 var(--font-body); color: var(--ink-2); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 0 11px; min-height: 34px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
 .toggle[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
 .toggle .dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid currentColor; }
 .toggle[aria-pressed="true"] .dot { background: var(--ink); border-color: var(--ink); }
 .period { display: flex; gap: 4px; align-items: center; color: var(--muted); }
 
-.themebtn { font: 600 13.5px/1 var(--font-body); color: var(--ink-2); background: var(--line); border: 0; border-radius: 999px; min-height: 38px; padding: 0 16px; cursor: pointer; }
+.themebtn { color: var(--ink-2); background: var(--line); border: 0; border-radius: 50%; width: 38px; height: 38px; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.themebtn svg { width: 19px; height: 19px; }
 .themebtn:hover { color: var(--ink); }
+/* partner logos: quiet, top right, beside the theme switch */
+.logos { align-self: center; display: flex; align-items: center; gap: 16px; margin-left: auto; }
+.logos a { display: block; line-height: 0; opacity: .85; transition: opacity .2s; }
+.logos a:hover { opacity: 1; }
+.logos .sep { width: 1px; height: 36px; background: var(--axis); }
+.logo-rsl { display: block; width: 100px; height: 49px; background: var(--ink); -webkit-mask: url(img/rsl_logo.png) center / contain no-repeat; mask: url(img/rsl_logo.png) center / contain no-repeat; }
+.logo-edf { display: block; width: 158px; height: 44px; background: url(img/edf_logo.svg) center / contain no-repeat; }
+:root[data-theme="dark"] .logo-edf { background: var(--ink); -webkit-mask: url(img/edf_logo.svg) center / contain no-repeat; mask: url(img/edf_logo.svg) center / contain no-repeat; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo-edf { background: var(--ink); -webkit-mask: url(img/edf_logo.svg) center / contain no-repeat; mask: url(img/edf_logo.svg) center / contain no-repeat; } }
+/* year range: two thumbs on one track pick the first and last year; Play runs through them */
+.yrs { min-width: 260px; flex: 1 1 600px; }
+/* desktop: everything on one line; the year bar takes what is left and the logos shrink a little on smaller screens */
+/* the header uses the same two columns as the page: title and site switch over the charts,
+   area, years and logos over the map, so the year bar starts where the map starts */
+.bl, .br { display: contents; }
+@media (min-width: 1200px) {
+  .bar { display: grid; grid-template-columns: minmax(360px, 4fr) minmax(0, 7fr); column-gap: 0; padding-left: 0; padding-right: 0; }
+  .bl, .br { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .bl { padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: 14px; }
+  .br { padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+  .br > :not(.yrs), .bl > * { flex: none; }
+}
+@media (max-width: 1500px) and (min-width: 1001px) {
+  .bar { gap: 10px; }
+  .site a { padding: 0 10px; }
+  .site .lg { display: none; }
+  .bar .site .sm { display: inline; }
+  .logos { gap: 12px; }
+  #area { width: 160px; }
+  .logo-rsl { width: 88px; height: 43px; }
+  .logo-edf { width: 140px; height: 39px; }
+}
+@media (max-width: 1320px) and (min-width: 1001px) {
+  .logo-rsl { width: 70px; height: 34px; }
+  .logo-edf { width: 108px; height: 30px; }
+  .brand b { font-size: 17px; }
+  #area { width: 160px; }
+  .yrlab span { display: none; }
+}
+@media (max-width: 1199px) { .yrs { order: 10; flex-basis: 100%; max-width: none; } }
+.yrlab { display: grid; line-height: 1.15; font-size: 11.5px; color: var(--ink-2); white-space: nowrap; }
+.yrlab b { font-size: 13.5px; color: var(--ink); font-weight: 650; }
+.yrrow { display: flex; align-items: center; gap: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px 4px 4px; }
+.yrs .lab b { color: var(--ink); font-weight: 600; }
+.range { position: relative; flex: 1; height: 44px; margin-left: 4px; min-width: 0; container-type: inline-size; }
+@container (max-width: 360px) { .rticks span.mn { display: none; } }
+@container (max-width: 250px) { .rticks span.mn2 { display: none; } }
+.rtrack { position: absolute; left: 11px; right: 11px; top: 12px; height: 10px; border-radius: 5px; background: var(--axis); opacity: 1; }
+.rnodata { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px 0 0 3px; background: repeating-linear-gradient(135deg, var(--muted) 0 1.5px, transparent 1.5px 4.5px); opacity: .55; }
+.rfill { position: absolute; top: 0; bottom: 0; background: linear-gradient(90deg, var(--seq-2), var(--accent)); border-radius: 4px; }
+.rhead { position: absolute; top: -6px; width: 3px; height: 18px; margin-left: -1.5px; border-radius: 2px; background: var(--ink); transition: left .3s; }
+.range input { position: absolute; left: 0; right: 0; top: 6px; width: 100%; margin: 0; height: 20px; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.range input::-webkit-slider-runnable-track { background: none; height: 20px; }
+.range input::-moz-range-track { background: none; }
+.range input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 22px; height: 22px; margin-top: -1px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); cursor: grab; box-shadow: 0 1px 3px rgb(0 0 0 / .2); }
+.range input::-moz-range-thumb { pointer-events: auto; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); cursor: grab; }
+.range input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rticks { position: absolute; left: 11px; right: 11px; top: 25px; height: 18px; font-size: 12px; color: var(--ink-2); }
+.rticks span { position: absolute; top: 5px; transform: translateX(-50%); line-height: 1; }
+.rticks i { position: absolute; top: 0; width: 1px; height: 3px; background: var(--axis); }
+.rticks i.M { height: 5px; background: var(--muted); }
+.rticks span { display: none; }
+.rv { position: absolute; top: 31px; transform: translateX(-50%); font-size: 13px; font-weight: 650; color: var(--ink); line-height: 1; pointer-events: none; transition: left .15s; }
+.rv.now { top: -6px; font-size: 11.5px; color: var(--accent); }
+/* boundary: a sliding switch between country and biome outlines */
+.bnd { display: flex; align-items: center; gap: 8px; }
+.bnd .lab { font-size: 12px; color: var(--muted); }
+.slide { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 999px; background: var(--line); isolation: isolate; }
+.slide button { position: relative; z-index: 1; font: 600 13px/1 var(--font-body); color: var(--ink-2); background: none; border: 0; border-radius: 999px; padding: 0 12px; min-height: 28px; cursor: pointer; transition: color .2s; }
+.slide button[aria-pressed="true"] { color: var(--surface); }
+.slide::before { content: ""; position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--ink); transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.slide[data-on="biome"]::before { transform: translateX(100%); }
+.seg.icons button { padding: 0 9px; display: inline-grid; place-items: center; }
+.seg.icons svg { width: 19px; height: 19px; }
+.lcrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-left: 10px; border-left: 1px solid var(--line); }
+.lcrow .chips { gap: 5px; }
+.lcrow .chip { min-height: 32px; padding: 0 10px 0 9px; gap: 6px; font-size: 13px; }
+.chip .s { display: none; }
+@container (max-width: 1240px) { .chip .f { display: none; } .chip .s { display: inline; } }
+@container (max-width: 1000px) {
+  .maptools .seg button { padding: 0 8px; }
+  .maptools .xl { display: none; }
+  .maptools { column-gap: 8px; }
+  .lcrow { padding-left: 7px; }
+  .lcrow .chips { gap: 3px; }
+  .lcrow .chip { padding: 0 7px 0 6px; gap: 5px; font-size: 12.5px; }
+  .lcrow .chip i { width: 9px; height: 9px; }
+}
+@container (max-width: 820px) { .lcrow { padding-left: 0; border-left: 0; } }
+/* boundary switch and circles sit on the map, bottom right */
+.mapopts { position: absolute; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 8px; background: var(--legend-bg); border: 1px solid var(--line); border-radius: var(--r); padding: 6px 8px; z-index: 2; }
+.lcrow .lab { font-size: 12px; color: var(--muted); }
+.toggle:disabled { opacity: .4; cursor: default; }
+.ahr { display: flex; align-items: center; gap: 12px; }
 .themebtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* site switch, shared by the three pages: an accent thumb marks the page and slides to the one you pick */
 .site { position: relative; display: inline-flex; align-items: center; padding: 3px; border-radius: 999px; background: var(--line); isolation: isolate; justify-self: start; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-.site a { position: relative; z-index: 1; font: 600 13.5px/1 var(--font-body); color: var(--ink-2); text-decoration: none; padding: 0 14px; min-height: 32px; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap; transition: color .2s; }
+.site a { position: relative; z-index: 1; font: 600 14px/1 var(--font-body); color: var(--ink-2); text-decoration: none; padding: 0 14px; min-height: 32px; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap; transition: color .2s; }
 .site a:hover { color: var(--ink); }
 .site a[aria-current="page"] { color: var(--surface); }
 .site:not(.ready) a[aria-current="page"] { background: var(--accent); }
@@ -116,22 +225,25 @@ select {
 .site .thumb { position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: 999px; background: var(--accent); transition: transform .26s cubic-bezier(.2, .8, .2, 1), width .26s cubic-bezier(.2, .8, .2, 1); }
 @media (prefers-reduced-motion: reduce) { .site .thumb, .site a { transition: none; } }
 .bar .site { align-self: center; }
-.bar .themebtn { align-self: center; margin-right: auto; }
+.site .sm { display: none; }
+.bar .themebtn { align-self: center; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* body: chart column + map */
 .main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(360px, 4fr) minmax(0, 7fr); }
 .col { overflow-y: auto; padding: 14px 14px 40px max(14px, env(safe-area-inset-left, 0px)); display: grid; gap: 12px; align-content: start; container-type: inline-size; }
 .area-head { display: flex; align-items: end; justify-content: space-between; gap: 10px; padding: 2px 2px 0; }
-.area-head .kind { font: 12px var(--font-data); color: var(--muted); }
-.area-head h1 { margin: 2px 0 0; font: 800 32px/1 var(--font-display); font-stretch: 72%; }
-.back { font: 600 12.5px/1 var(--font-body); color: var(--accent); background: none; border: 0; cursor: pointer; padding: 4px 0; }
+.area-head .kind { font: 12.5px var(--font-data); color: var(--muted); }
+.area-head h1 { margin: 2px 0 0; font: 800 30px/1.05 var(--font-display); letter-spacing: -.025em; }
+.back { font: 600 13.5px/1 var(--font-body); color: var(--accent); background: var(--accent-wash); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 999px; cursor: pointer; min-height: 32px; padding: 0 12px; }
+.back:hover { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
 .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px 8px; min-width: 0; display: grid; gap: 2px; }
-.kpi .k { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.kpi .v { font: 500 23px/1.1 var(--font-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.kpi .v small { font-size: 12px; color: var(--ink-2); margin-left: 3px; }
+.kpi .k { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi .v { font: 600 23px/1.1 var(--font-data); letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpi .v small { font-size: 12.5px; color: var(--ink-2); margin-left: 3px; }
 .kpi .v.up { color: var(--div-pos); } .kpi .v.down { color: var(--div-neg); }
-.kpi .s { font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi .s { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kpi svg.spark { width: 100%; height: 22px; display: block; }
 .kpi svg.spark.draw path.l { stroke-dasharray: 1; stroke-dashoffset: 1; animation: spark-draw .9s cubic-bezier(.2, .7, .2, 1) forwards; }
 .kpi svg.spark.draw path.a, .kpi svg.spark.draw circle.e { opacity: 0; animation: spark-fade .4s .7s forwards; }
@@ -140,35 +252,41 @@ select {
 .kpi svg.spark.draw path.a { animation-name: spark-fade-a; }
 @keyframes spark-fade-a { to { opacity: .12; } }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px 6px; min-width: 0; }
-.card h2 { margin: 0; font: 600 12px/1.2 var(--font-body); color: var(--muted); letter-spacing: .03em; text-transform: uppercase; }
-.card .say { margin: 5px 0 6px; font-size: 14.5px; line-height: 1.4; }
+.card h2 { margin: 0; font: 600 12.5px/1.2 var(--font-body); color: var(--muted); letter-spacing: .03em; text-transform: uppercase; }
+.card .say { margin: 5px 0 6px; font-size: 15px; line-height: 1.4; }
 .card .say b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .up-t { color: var(--div-pos); font-weight: 600; } .down-t { color: var(--div-neg); font-weight: 600; } .flat-t { color: var(--muted); font-weight: 600; }
 .chart { width: 100%; height: 165px; }
 .chart.s { height: 140px; }
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @container (max-width: 520px) { .duo { grid-template-columns: minmax(0, 1fr); } }
-.keys { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12px; color: var(--ink-2); }
+.keys { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12.5px; color: var(--ink-2); }
 .keys span { display: inline-flex; align-items: center; gap: 5px; }
 .keys i { width: 10px; height: 10px; border-radius: 2px; }
 .keys i.line { height: 3px; width: 14px; }
-.note { margin: 2px 0 8px; font-size: 12px; color: var(--muted); }
-details.about { font-size: 13px; color: var(--ink-2); padding: 4px 2px; }
+.note { margin: 2px 0 8px; font-size: 12.5px; color: var(--muted); }
+details.about { font-size: 13.5px; color: var(--ink-2); padding: 4px 2px; }
 details.about summary { cursor: pointer; font-weight: 600; color: var(--ink); }
 details.about p { margin: 6px 0; max-width: 70ch; }
 
 /* map */
 .mapcol { position: relative; min-height: 0; padding: 14px max(14px, env(safe-area-inset-right, 0px)) 14px 0; }
-.mapcard { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
-.maptools { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.mapcard { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.maptools { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--line); container-type: inline-size; }
 .maptools .sp { flex: 1; }
 .stage { position: relative; background: var(--surface); min-height: 0; overflow: hidden; }
 .stage > svg, .stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 canvas.grid { pointer-events: none; opacity: 0; transition: opacity .45s ease; }
+/* globe: one WebGL canvas (land, fire cells, see-through ocean) plus a 2D canvas for the selection and circles */
+canvas.gl { pointer-events: none; }
+.stage:not(.globe) canvas.gl, .stage.globe #base, .stage.globe canvas.grid, .stage.globe #over > g { display: none; }
+.stage.globe #over { cursor: grab; }
+.stage.globe.dragging #over { cursor: grabbing; }
+.stage.globe.overunit #over { cursor: pointer; }
 canvas.grid.on { opacity: 1; }
 svg#over { touch-action: none; }
-#base path.sphere { fill: var(--ocean); stroke: var(--rim); stroke-width: .8; vector-effect: non-scaling-stroke; }
-#base path.grat { fill: none; stroke: var(--grat); stroke-width: .5; vector-effect: non-scaling-stroke; }
+/* land only, like the globe: no ocean fill, outline or graticule behind the countries */
+#base path.sphere, #base path.grat { display: none; }
 #base path.land { fill: var(--land); }
 #over path.unit { fill: transparent; stroke: var(--outline); stroke-width: .5; vector-effect: non-scaling-stroke; cursor: pointer; }
 #over path.unit:hover { stroke: var(--ink); stroke-width: 1.4; }
@@ -177,53 +295,71 @@ svg#over { touch-action: none; }
 #over circle.tot:hover { fill: var(--circ-h); }
 #over circle.tot.selc { stroke: var(--accent); stroke-width: 2; }
 .title-ov { position: absolute; left: 14px; top: 12px; pointer-events: none; }
-.title-ov .t { font: 600 12px/1.2 var(--font-body); color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
-.title-ov .y { font: 800 44px/1 var(--font-display); font-stretch: 68%; color: var(--ink); margin-top: 2px; }
+.title-ov .t { font: 600 12.5px/1.2 var(--font-body); color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
+.title-ov .y { font: 800 34px/1.05 var(--font-display); letter-spacing: -.03em; color: var(--ink); margin-top: 2px; }
 .zoom { position: absolute; right: 10px; top: 10px; display: grid; gap: 4px; }
-.zoom button { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); font: 600 16px/1 var(--font-body); cursor: pointer; }
-.legend { position: absolute; left: 10px; bottom: 10px; background: var(--legend-bg); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 10px; font-size: 12px; color: var(--ink-2); max-width: calc(100% - 60px); }
+.zoom button { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); font: 600 16.5px/1 var(--font-body); cursor: pointer; }
+.legend { position: absolute; left: 10px; bottom: 10px; background: var(--legend-bg); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 10px; font-size: 12.5px; color: var(--ink-2); max-width: calc(100% - 60px); }
 .legend .bar { height: 9px; width: 230px; max-width: 100%; border-radius: 2px; margin: 5px 0 3px; }
-.legend .ticks { display: flex; justify-content: space-between; width: 230px; max-width: 100%; font: 11px var(--font-data); }
+.legend .ticks { display: flex; justify-content: space-between; width: 230px; max-width: 100%; font: 11.5px var(--font-data); }
 .legend .cats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 10px; margin-top: 4px; }
 .legend .cats span { display: flex; align-items: center; gap: 6px; }
 .legend i { width: 10px; height: 10px; border-radius: 2px; flex: none; display: inline-block; }
 .legend .sub { color: var(--muted); margin-top: 3px; }
-.tip { position: absolute; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 8px; font-size: 12.5px; line-height: 1.4; box-shadow: 0 4px 14px rgb(0 0 0 / .14); z-index: 5; max-width: 250px; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 8px; font-size: 13px; line-height: 1.4; box-shadow: 0 4px 14px rgb(0 0 0 / .14); z-index: 5; max-width: 250px; }
 .tip b { display: block; }
 .tip .m { color: var(--muted); }
 .timeline { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-top: 1px solid var(--line); transition: opacity .2s; }
 .timeline.off { opacity: .4; pointer-events: none; }
-.play { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.play { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; cursor: pointer; display: grid; place-items: center; }
 .play svg { width: 12px; height: 12px; }
-.avg { flex: none; font: 600 12.5px/1 var(--font-body); min-height: 30px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); cursor: pointer; }
+.avg { flex: none; font: 600 13px/1 var(--font-body); min-height: 30px; padding: 0 9px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); cursor: pointer; }
 .avg[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .avg:disabled { opacity: .4; cursor: default; }
 .track { flex: 1; min-width: 0; }
 .track input { width: 100%; accent-color: var(--accent); margin: 0; }
 .track.idle input { opacity: .35; }
-.track .ticks { display: flex; justify-content: space-between; font: 11px var(--font-data); color: var(--muted); }
+.track .ticks { display: flex; justify-content: space-between; font: 11.5px var(--font-data); color: var(--muted); }
 .loading { position: fixed; inset: 0; display: grid; place-items: center; color: var(--ink-2); background: var(--bg); z-index: 20; }
-.spin { position: absolute; right: 50px; top: 14px; font: 12px var(--font-data); color: var(--muted); }
+.spin { position: absolute; right: 50px; top: 14px; font: 12.5px var(--font-data); color: var(--muted); }
 
 @media (max-width: 1000px) {
   body { display: block; height: auto; }
   .main { display: flex; flex-direction: column; }
-  .mapcol { order: 1; height: 72vh; padding: 12px max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px)); }
+  .mapcol { order: 1; height: auto; padding: 12px max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px)); }
   .col { order: 2; overflow: visible; padding: 12px max(12px, env(safe-area-inset-right, 0px)) 32px max(12px, env(safe-area-inset-left, 0px)); }
   #area { min-width: 0; width: 100%; }
   .f.area { flex-basis: 100%; }
-  .title-ov .y { font-size: 32px; }
+  .title-ov .y { font-size: 32.5px; }
+  .mapcard { height: auto; }
+  .stage { height: 320px; } /* replaced in fit() by the height the map needs */
+  .zoom { grid-auto-flow: column; }
+}
+@media (max-width: 600px) {
+  .title-ov { left: 10px; top: 8px; }
+  .title-ov .t { font-size: 11.5px; }
+  .title-ov .y { font-size: 26.5px; }
+  .zoom { right: 8px; top: 8px; }
+  .zoom button { width: 32px; height: 32px; }
+  .legend { left: 8px; bottom: 8px; padding: 6px 8px; font-size: 12px; }
+  .mapopts { left: 8px; right: auto; bottom: auto; top: 58px; padding: 4px 6px; }
+  .legend .bar, .legend .ticks { width: 200px; }
+  .maptools { gap: 6px; padding: 8px; }
+  .maptools .sp { display: none; }
+  .seg button { padding: 0 9px; }
+  .bar { gap: 8px 12px; }
 }
 @media (max-width: 480px) { .kpis { grid-template-columns: 1fr 1fr; } .kpi:nth-child(3) { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<p class="loading" id="loading">Loading GFED data&hellip;</p>
+<p class="loading" id="loading">Loading fire data&hellip;</p>
 
 <div class="bar">
-  <div class="brand"><span class="mark" aria-hidden="true"></span><b>GFED Fire Carbon</b><span>GFED5.1 &middot; 1997&ndash;2025</span></div>
-  <nav class="site" aria-label="Site"><span class="thumb" aria-hidden="true"></span><a href="./" aria-current="page">Dashboard</a><a href="explore.html">Explorer</a><a href="analyzer/">Country analyzer</a></nav>
+<div class="bl">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><b>Global Fire Carbon</b><span>GFED5.1 &middot; 1997&ndash;2025</span></div>
+  <nav class="site" aria-label="Site"><span class="thumb" aria-hidden="true"></span><a href="./" aria-current="page">Dashboard</a><a href="explore.html">Explorer</a><a href="analyzer/"><span class="lg">Country analyzer</span><span class="sm">Analyzer</span></a></nav>
 <script>
 (() => { // site switch: slide the thumb to the picked page, then go there
   const nav = document.currentScript.previousElementSibling, thumb = nav.querySelector(".thumb"), home = nav.querySelector('a[aria-current="page"]');
@@ -239,35 +375,51 @@ svg#over { touch-action: none; }
   }));
 })();
 </script>
+
+</div>
+<div class="br">
+  <div class="f area"><label for="area" class="sr">Area</label><select id="area" title="Area"></select></div>
+  <div class="f yrs">
+    <div class="yrrow">
+      <button type="button" class="play" id="play" aria-label="Play the years"><svg viewBox="0 0 12 12" aria-hidden="true"><path id="play-i" d="M2.5 1v10l8-5z" fill="currentColor"/></svg></button>
+      <span class="yrlab sr" id="lbl-yr"><span id="yr-sub">Years</span> <b id="yr-txt"></b></span>
+      <div class="range" id="range" role="group" aria-labelledby="lbl-yr">
+        <div class="rtrack"><div class="rnodata" id="rnodata"></div><div class="rfill" id="rfill"></div><div class="rhead" id="rhead" hidden></div></div>
+        <input type="range" id="from" aria-label="First year"><input type="range" id="to" aria-label="Last year">
+        <div class="rticks" id="rticks"></div><span class="rv" id="rv-from"></span><span class="rv" id="rv-to"></span><span class="rv now" id="rv-now" hidden></span>
+      </div>
+      <button type="button" class="avg" id="avg" hidden>Average</button>
+    </div>
+  </div>
+  <div class="logos">
+    <a href="https://github.com/RSL-SLU" target="_blank" rel="noopener" title="Remote Sensing Lab, Saint Louis University"><span class="logo-rsl" role="img" aria-label="Saint Louis University Remote Sensing Lab"></span></a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="https://www.edf.org" target="_blank" rel="noopener" title="Environmental Defense Fund"><span class="logo-edf" role="img" aria-label="Environmental Defense Fund"></span></a>
+  </div>
 <button type="button" class="themebtn" id="themebtn"></button>
 <script>
 (() => { // light / dark switch, remembered across the dashboard, explorer and analyzer
   const KEY = "rsl-theme", root = document.documentElement, btn = document.currentScript.previousElementSibling;
   const cur = () => root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  const show = () => { btn.textContent = cur() === "dark" ? "Light theme" : "Dark theme"; };
+  const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>', MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>';
+  const show = () => { const d = cur() === "dark"; btn.innerHTML = d ? SUN : MOON; btn.setAttribute("aria-label", d ? "Light theme" : "Dark theme"); btn.title = d ? "Light theme" : "Dark theme"; };
   try { const t = localStorage.getItem(KEY); if (t === "light" || t === "dark") root.dataset.theme = t; } catch (e) {}
   show();
   btn.addEventListener("click", () => { const t = cur() === "dark" ? "light" : "dark"; root.dataset.theme = t; try { localStorage.setItem(KEY, t); } catch (e) {} show(); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", show);
 })();
 </script>
-  <div class="f area"><label for="area">Area</label><select id="area"></select></div>
-  <div class="f"><label for="type">Fire type</label><select id="type"></select></div>
-  <div class="f"><span class="lab" id="lbl-m">Charts show</span>
-    <div class="seg" role="group" aria-labelledby="lbl-m"><button type="button" id="m-C" aria-pressed="true">Carbon</button><button type="button" id="m-BA" aria-pressed="false">Burned area</button></div></div>
-  <div class="f"><label for="from">Years</label><div class="period"><select id="from" aria-label="From"></select>&ndash;<select id="to" aria-label="To"></select></div></div>
+</div>
 </div>
 
 <div class="main">
   <section class="col" id="col" aria-label="Charts for the selected area">
-    <div class="area-head"><div><div class="kind" id="a-kind"></div><h1 id="a-name"></h1></div><button type="button" class="back" id="back" hidden>&larr; World</button></div>
+    <div class="area-head"><div><div class="kind" id="a-kind"></div><h1 id="a-name"></h1></div><div class="ahr"><button type="button" class="back" id="back" hidden>&larr; Back to World</button>
+      <div class="seg" role="group" aria-label="Charts show"><button type="button" id="m-C" aria-pressed="true">Carbon</button><button type="button" id="m-BA" aria-pressed="false">Burned area</button></div></div></div>
     <div class="kpis" id="kpis"></div>
 
     <article class="card"><h2>Emissions every year</h2><p class="say" id="say-annual"></p>
       <div class="keys" id="keys-annual"></div><div class="chart" id="c-annual"></div></article>
-
-    <article class="card"><h2>Trend by fire type</h2><p class="say" id="say-trend"></p>
-      <div class="chart" id="c-trend" style="height:190px"></div><p class="note">Theil&ndash;Sen slope, % of mean per year. Filled dot: significant (Mann&ndash;Kendall p &lt; 0.05).</p></article>
 
     <article class="card" id="card-forest"><h2>Forest fires, with and without deforestation</h2><p class="say" id="say-forest"></p>
       <div class="keys"><span><i class="line" style="background:var(--s-overall)"></i>Forest overall</span><span><i class="line" style="background:var(--s-clean)"></i>Without deforestation &amp; ag fires</span><span>dashed: trend</span></div>
@@ -278,7 +430,10 @@ svg#over { touch-action: none; }
       <article class="card"><h2>When fires burn</h2><p class="say" id="say-season"></p><div class="chart s" id="c-season"></div></article>
     </div>
 
-    <article class="card"><h2 id="rank-title">Largest emitters</h2><p class="say" id="say-rank"></p><div class="chart" id="c-rank" style="height:240px"></div><p class="note">Click a bar to open it.</p></article>
+    <article class="card"><h2 id="rank-title">Largest emitters</h2><p class="say" id="say-rank"></p><div class="chart" id="c-rank" style="height:262px"></div><p class="note">Click a bar to open it.</p></article>
+
+    <article class="card"><h2>Trend by fire type</h2><p class="say" id="say-trend"></p>
+      <div class="chart" id="c-trend" style="height:236px"></div><p class="note">Change per year as % of the average (Theil&ndash;Sen). Filled dot: clear trend (Mann&ndash;Kendall p &lt; 0.05); hollow: could be chance. Bold: your land cover.</p></article>
 
     <details class="about"><summary>About the data</summary>
       <p>1997&ndash;2001: GFED5.1 total carbon only. 2002&ndash;2022: GFED5.1 with 16 land-cover classes. 2023&ndash;2025: GFED5.1 NRT (VIIRS), same classes; a step at 2023 can partly be the instrument change.</p>
@@ -291,34 +446,38 @@ svg#over { touch-action: none; }
   <section class="mapcol" aria-label="Map">
     <div class="mapcard">
       <div class="maptools">
+        <div class="seg icons" role="group" aria-label="Map shape" id="shape">
+          <button type="button" data-shape="globe" aria-pressed="true" aria-label="Globe" title="Globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg></button>
+          <button type="button" data-shape="flat" aria-pressed="false" aria-label="Flat map" title="Flat map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5l5.5-2 7 2 5.5-2v13l-5.5 2-7-2-5.5 2z"/><path d="M8.5 4.5v13M15.5 6.5v13"/></svg></button>
+        </div>
         <div class="seg" role="group" aria-label="Map view">
           <button type="button" data-view="amount" aria-pressed="true">Amount</button>
-          <button type="button" data-view="unusual" aria-pressed="false">Unusual year</button>
+          <button type="button" data-view="unusual" aria-pressed="false">Unusual<span class="xl"> year</span></button>
           <button type="button" data-view="trend" aria-pressed="false">Trend</button>
           <button type="button" data-view="lc" aria-pressed="false">Land cover</button>
         </div>
-        <span class="sp"></span>
-        <div class="seg" role="group" aria-label="Select by">
-          <button type="button" data-unit="country" aria-pressed="true">Countries</button>
-          <button type="button" data-unit="biome" aria-pressed="false">Biomes</button>
-        </div>
-        <button type="button" class="toggle" id="circles" aria-pressed="false"><span class="dot"></span>Totals as circles</button>
+        <div class="lcrow"><span class="sr" id="lbl-lc">Land cover</span><div class="chips" role="group" aria-labelledby="lbl-lc" id="lcchips"></div></div>
       </div>
       <div class="stage" id="stage">
         <svg id="base" aria-hidden="true"></svg>
         <canvas class="grid" id="ga" aria-hidden="true"></canvas>
         <canvas class="grid" id="gb" aria-hidden="true"></canvas>
+        <canvas class="gl" id="globe" aria-hidden="true"></canvas>
+        <canvas class="gl" id="gfx" aria-hidden="true"></canvas>
         <svg id="over" role="img" aria-label="Interactive world map; click a country or biome to select it"></svg>
         <div class="title-ov"><div class="t" id="ov-t"></div><div class="y" id="ov-y"></div></div>
-        <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button><button type="button" id="zfit" aria-label="Whole world" style="font-size:12px">&#x25A2;</button></div>
+        <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button><button type="button" id="zfit" aria-label="Whole world" style="font-size:12.5px">&#x25A2;</button></div>
         <div class="spin" id="spin" hidden>loading&hellip;</div>
         <div class="legend" id="legend"></div>
+        <div class="mapopts">
+        <div class="bnd"><span class="lab" id="lbl-bnd">Boundary</span>
+            <div class="slide" id="unitsw" role="group" aria-labelledby="lbl-bnd" data-on="country">
+              <button type="button" data-unit="country" aria-pressed="true">Countries</button>
+              <button type="button" data-unit="biome" aria-pressed="false">Biomes</button>
+            </div></div>
+          <button type="button" class="toggle" id="circles" aria-pressed="false"><span class="dot"></span>Totals as circles</button>
+        </div>
         <div class="tip" id="tip" hidden></div>
-      </div>
-      <div class="timeline" id="timeline">
-        <button type="button" class="play" id="play" aria-label="Play years"><svg viewBox="0 0 12 12" aria-hidden="true"><path id="play-i" d="M2.5 1v10l8-5z" fill="currentColor"/></svg></button>
-        <button type="button" class="avg" id="avg" aria-pressed="true">Average</button>
-        <div class="track idle"><input type="range" id="year" min="2002" max="2025" value="2025" aria-label="Map year"><div class="ticks" id="ticks"></div></div>
       </div>
     </div>
   </section>
@@ -350,8 +509,8 @@ const SHORT = { "Democratic Republic of the Congo": "DR Congo", "United States o
   "Central African Republic": "Central African Rep.", "United Republic of Tanzania": "Tanzania", "Republic of the Congo": "Rep. of the Congo" };
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const S = { area: { kind: "world", id: "WORLD" }, type: "all", metric: "C", from: 2002, to: 2025,
-  view: "amount", unit: "country", circles: false, year: "mean", playing: false };
+const S = { area: { kind: "world", id: "WORLD" }, type: "forest_clean", lc: ["forest"], metric: "C", from: 2002, to: 2025,
+  view: "amount", unit: "country", circles: false, year: "mean", playing: false, globe: true };
 let META, SERIES, GEO, REGIONS, GS, LCS, GROUPS, YT, YC, T = {}, REGION_OF_COUNTRY = {};
 
 // =======================================================================================
@@ -384,7 +543,28 @@ function sumClasses(dict, classes, len) {
   (classes || Object.keys(dict).map(Number)).forEach(c => { const a = dict[String(c)]; if (a) a.forEach((v, i) => { out[i] += v; }); });
   return out;
 }
-const typeDef = k => TYPES.find(t => t.key === k);
+const CUSTOM = {};                   // land cover mixes picked with the chips that are not one of TYPES
+const typeDef = k => TYPES.find(t => t.key === k) || CUSTOM[k];
+const CHIP_ORDER = ["forest", "deforestation", "savanna", "cropland", "peat", "other"];
+const SINGLE = { forest: "forest_clean", deforestation: "deforestation", savanna: "savanna", cropland: "cropland", peat: "peat", other: "other" };
+function typeFromSel(sel) {
+  // the chips' selection as a fire-type key: a named type where one exists, else a summed mix
+  const g = CHIP_ORDER.filter(k => sel.includes(k));
+  if (g.length === CHIP_ORDER.length) return "all";
+  if (g.length === 1) return SINGLE[g[0]];
+  if (g.length === 2 && g[0] === "forest" && g[1] === "deforestation") return "forest_overall";
+  const key = "mix_" + g.join("_");
+  if (!CUSTOM[key]) CUSTOM[key] = { key, groups: g, name: selLabel(g), short: selLabel(g), classes: g.flatMap(k => GROUPS[k].classes) };
+  return key;
+}
+function selLabel(sel = S.lc) {
+  const g = CHIP_ORDER.filter(k => sel.includes(k)), out = CHIP_ORDER.filter(k => !sel.includes(k)), low = k => GSHORT[k].toLowerCase();
+  if (!out.length) return "All fires";
+  if (g.length >= 4) return `All but ${out.map(low).join(" & ")}`;
+  return g.map((k, i) => i ? low(k) : GSHORT[k]).join(" + ");
+}
+const curShort = () => selLabel();
+const trendMapOk = k => TYPES.some(t => t.key === k);   // trend maps are precomputed for the named types only
 function series(ent, k = S.type, metric = S.metric) {
   if (metric === "C" && k === "all") return { years: YT, vals: ent.total };
   return { years: YC, vals: sumClasses(ent[metric], typeDef(k).classes, YC.length) };
@@ -447,7 +627,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 function readTheme() {
   const cs = getComputedStyle(document.documentElement), g = n => cs.getPropertyValue(n).trim();
   T = { surface: g("--surface"), ink: g("--ink"), ink2: g("--ink-2"), muted: g("--muted"), line: g("--line"), axis: g("--axis"),
-    accent: g("--accent"), land: g("--land"), border: g("--border"), total: g("--g-total"), overall: g("--s-overall"), clean: g("--s-clean"),
+    accent: g("--accent"), land: g("--land"), border: g("--border"), rim: g("--rim"), circ: g("--circ"), total: g("--g-total"), ctx: g("--g-ctx"), overall: g("--s-overall"), clean: g("--s-clean"),
     seq: [0, 1, 2, 3, 4].map(i => g(`--seq-${i}`)), div: ["--div-neg", "--div-neg-2", "--div-mid", "--div-pos-2", "--div-pos"].map(g),
     group: Object.fromEntries(GROUP_ORDER.map(k => [k, g(`--g-${k}`)])) };
   T.dark = d3.hcl(T.surface).l < 50;
@@ -464,10 +644,10 @@ function readTheme() {
   }));
 }
 function baseLayout(extra = {}) {
-  const font = { family: getComputedStyle(document.body).fontFamily, size: 11.5, color: T.ink2 };
-  const ax = { gridcolor: T.line, linecolor: T.axis, zerolinecolor: T.axis, tickfont: { color: T.ink2, size: 11 }, fixedrange: true };
+  const font = { family: getComputedStyle(document.body).fontFamily, size: 12, color: T.ink2 };
+  const ax = { gridcolor: T.line, linecolor: T.axis, zerolinecolor: T.axis, tickfont: { color: T.ink2, size: 11.5 }, fixedrange: true };
   return Object.assign({ paper_bgcolor: T.surface, plot_bgcolor: T.surface, font, margin: { l: 46, r: 8, t: 8, b: 26 },
-    showlegend: false, bargap: 0.16, hovermode: "x unified",
+    showlegend: false, bargap: 0.16, barcornerradius: 3, hovermode: "x unified",
     transition: reduceMotion ? undefined : { duration: 380, easing: "cubic-in-out" },
     hoverlabel: { bgcolor: T.surface, bordercolor: T.axis, font: { color: T.ink, family: font.family } },
     xaxis: Object.assign({}, ax), yaxis: Object.assign({ rangemode: "tozero" }, ax) }, extra);
@@ -508,7 +688,7 @@ function growBars(id, traces, layout) {
 // =======================================================================================
 let lastWidgetKey = "", lineAnim = 0;
 function renderWidgets() {
-  const a = S.area, ent = entOf(a), name = nameOf(a), tname = typeDef(S.type).short.toLowerCase();
+  const a = S.area, ent = entOf(a), name = nameOf(a), tname = curShort().toLowerCase().replace(/^(?!.*fires$)(.*)$/, "$1 fires");
   // a new area / fire type / period replays the entry animations; a new map year does not
   const wkey = `${a.kind}:${a.id}|${S.type}|${S.metric}|${S.from}|${S.to}`;
   const fresh = wkey !== lastWidgetKey && !reduceMotion;
@@ -531,7 +711,7 @@ function renderWidgets() {
   tweenNumber(document.getElementById("k1"), st.mean, v => fmt(v));
   document.getElementById("k1u").textContent = U();
   document.getElementById("k1s").innerHTML = spark(c.vals, T.accent, fresh);
-  document.getElementById("k1n").textContent = `${typeDef(S.type).short} · ${last}: ${fmt(lastV)}`;
+  document.getElementById("k1n").textContent = `${curShort()} · ${last}: ${fmt(lastV)}`;
   tweenNumber(document.getElementById("k2"), st.pct, v => pct(v));
   document.getElementById("k2w").className = `v ${dir}`;
   const tl = isFinite(st.slope) ? c.years.map(y => st.b + st.slope * y) : c.vals;
@@ -545,28 +725,44 @@ function renderWidgets() {
   const tr = [];
   if (S.metric === "C") {
     const pre = YT.filter(y => y < YC[0]);
-    tr.push({ type: "bar", x: pre, y: pre.map(y => ent.total[YT.indexOf(y)]), marker: { color: T.total }, hovertemplate: "Total: %{y:,.1f}<extra></extra>" });
+    tr.push({ type: "bar", x: pre, y: pre.map(y => ent.total[YT.indexOf(y)]), marker: { color: S.type === "all" ? T.total : T.ctx }, hovertemplate: "Total: %{y:,.1f}<extra></extra>" });
   }
-  const present = GROUP_ORDER.filter(g => groupVals(ent, g).some(v => v > 0));
-  present.forEach(g => tr.push({ type: "bar", x: YC, y: groupVals(ent, g), marker: { color: T.group[g], line: { color: T.surface, width: 0.6 } }, hovertemplate: `${GSHORT[g]}: %{y:,.${S.metric === "C" ? 2 : 0}f}<extra></extra>` }));
-  document.getElementById("keys-annual").innerHTML = present.map(g => `<span><i style="background:var(--g-${g})"></i>${GSHORT[g]}</span>`).join("") + (S.metric === "C" ? `<span><i style="background:var(--g-total)"></i>1997–2001 total</span>` : "");
-  const lay1 = baseLayout({ barmode: "stack", shapes: shapesFor(YT) });
-  lay1.yaxis.title = { text: U(), font: { size: 11 } };
+  // the chosen land covers sit on the baseline so they read from zero; the rest stack faded above them
+  const stackOrder = [...GROUP_ORDER.filter(g => S.lc.includes(g)), ...GROUP_ORDER.filter(g => !S.lc.includes(g))];
+  const present = stackOrder.filter(g => groupVals(ent, g).some(v => v > 0));
+  present.forEach(g => tr.push({ type: "bar", x: YC, y: groupVals(ent, g), marker: { color: S.lc.includes(g) ? T.group[g] : T.ctx, line: { color: T.surface, width: 1 } }, hovertemplate: `${GSHORT[g]}: %{y:,.${S.metric === "C" ? 2 : 0}f}<extra></extra>` }));
+  document.getElementById("keys-annual").innerHTML = present.filter(g => S.lc.includes(g)).map(g => `<span><i style="background:var(--g-${g})"></i>${GSHORT[g]}</span>`).join("")
+    + (present.some(g => !S.lc.includes(g)) ? `<span><i style="background:var(--g-ctx)"></i>Other land cover</span>` : "")
+    + (S.metric === "C" ? `<span><i style="background:var(--g-${S.type === "all" ? "total" : "ctx"})"></i>1997–2001 total</span>` : "");
+  const out = [[YT[0] - 0.5, S.from - 0.5], [S.to + 0.5, YT[YT.length - 1] + 0.5]].filter(([x0, x1]) => x1 > x0)
+    .map(([x0, x1]) => ({ type: "rect", xref: "x", yref: "paper", x0, x1, y0: 0, y1: 1, fillcolor: T.surface, opacity: 0.7, line: { width: 0 }, layer: "above" }));
+  const lay1 = baseLayout({ barmode: "stack", shapes: [...shapesFor(YT), ...out] });
+  lay1.yaxis.title = { text: U(), font: { size: 11.5 } };
   if (fresh) growBars("c-annual", tr, lay1); else Plotly.react("c-annual", tr, lay1, PC);
   const sr = series(ent), yv = S.year !== "mean" ? sr.vals[sr.years.indexOf(S.year)] : NaN;
   document.getElementById("say-annual").innerHTML = `${esc(name)}: <b>${fmt(st.mean)}</b> ${U()} a year from ${tname}, ${periodText()}, ${trendWords(st)}.` +
     (isFinite(yv) ? ` In ${S.year}: <b>${fmt(yv)}</b> (${pct(100 * (yv / st.mean - 1), 0)} vs mean).` : "");
 
-  // 2. trend by fire type
-  const rows = TYPES.map(t => ({ t, st: stat(ent, t.key) })).filter(r => r.st.mean > 0).reverse();
-  const col = r => !isFinite(r.st.pct) ? T.muted : r.st.pct >= 0 ? T.div[4] : T.div[0];
-  Plotly.react("c-trend", [{ type: "scatter", mode: "markers", x: rows.map(r => r.st.pct), y: rows.map(r => r.t.short),
-    marker: { size: 11, color: rows.map(r => r.st.sig ? col(r) : T.surface), line: { color: rows.map(col), width: 2 } },
-    customdata: rows.map(r => [fmt(r.st.mean), isFinite(r.st.p) ? r.st.p.toFixed(3) : "–"]),
-    hovertemplate: "%{y}: <b>%{x:+.2f}%/yr</b> · mean %{customdata[0]} · p = %{customdata[1]}<extra></extra>" }],
-    baseLayout({ hovermode: "closest", margin: { l: 150, r: 12, t: 4, b: 26 },
-      xaxis: { gridcolor: T.line, zeroline: true, zerolinecolor: T.ink2, ticksuffix: "%", tickfont: { color: T.ink2, size: 11 }, fixedrange: true },
-      yaxis: { tickfont: { color: T.ink, size: 11 }, fixedrange: true, automargin: true, tickmode: "array", tickvals: rows.map(r => r.t.short) } }), PC);
+  // 2. trend by fire type: a lollipop from zero, rising on top; filled = clear trend, hollow = could be chance
+  const picked = new Set(TYPES.some(t => t.key === S.type) ? [S.type] : S.lc.map(g => SINGLE[g]));
+  const rows = TYPES.map(t => ({ t, st: stat(ent, t.key) })).filter(r => r.st.mean > 0 && isFinite(r.st.pct)).sort((x, y) => x.st.pct - y.st.pct);
+  const col = r => r.st.pct >= 0 ? T.div[4] : T.div[0];
+  const lim = Math.max(1, ...rows.map(r => Math.abs(r.st.pct))) * 1.6;
+  const lab = r => picked.has(r.t.key) ? `<b>${esc(r.t.short)}</b>` : esc(r.t.short);
+  Plotly.react("c-trend", [{ type: "scatter", mode: "markers+text", x: rows.map(r => r.st.pct), y: rows.map(r => r.t.short),
+    marker: { size: 10, color: rows.map(r => r.st.sig ? col(r) : T.surface), line: { color: rows.map(col), width: 2 } },
+    text: rows.map(r => `${r.st.pct >= 0 ? "+" : "−"}${Math.abs(r.st.pct).toFixed(1)}%`),
+    textposition: rows.map(r => r.st.pct >= 0 ? "middle right" : "middle left"), textfont: { color: T.ink2, size: 11, family: getComputedStyle(document.body).getPropertyValue("--font-data") }, cliponaxis: false,
+    customdata: rows.map(r => [fmt(r.st.mean), isFinite(r.st.p) ? r.st.p.toFixed(3) : "–", r.st.sig ? "clear trend" : "could be chance"]),
+    hovertemplate: "%{y}: <b>%{x:+.2f}% a year</b> (%{customdata[2]}, p = %{customdata[1]})<br>average %{customdata[0]} " + U() + "/yr<extra></extra>" }],
+    baseLayout({ hovermode: "closest", margin: { l: 150, r: 14, t: 22, b: 26 },
+      shapes: [{ type: "rect", xref: "x", yref: "paper", x0: 0, x1: lim, y0: 0, y1: 1, fillcolor: T.div[4], opacity: 0.05, line: { width: 0 }, layer: "below" },
+        { type: "rect", xref: "x", yref: "paper", x0: -lim, x1: 0, y0: 0, y1: 1, fillcolor: T.div[0], opacity: 0.05, line: { width: 0 }, layer: "below" },
+        ...rows.map(r => ({ type: "line", xref: "x", yref: "y", x0: 0, x1: r.st.pct, y0: r.t.short, y1: r.t.short, line: { color: col(r), width: 2 }, opacity: r.st.sig ? 0.9 : 0.45, layer: "below" }))],
+      annotations: [{ xref: "x", yref: "paper", x: -lim, y: 1, yanchor: "bottom", xanchor: "left", text: "← falling", showarrow: false, font: { color: T.div[0], size: 11 } },
+        { xref: "x", yref: "paper", x: lim, y: 1, yanchor: "bottom", xanchor: "right", text: "rising →", showarrow: false, font: { color: T.div[4], size: 11 } }],
+      xaxis: { range: [-lim, lim], gridcolor: T.line, zeroline: true, zerolinecolor: T.ink2, zerolinewidth: 1, ticksuffix: "%", tickfont: { color: T.ink2, size: 10.5 }, fixedrange: true },
+      yaxis: { tickfont: { color: T.ink, size: 11.5 }, fixedrange: true, automargin: true, tickmode: "array", tickvals: rows.map(r => r.t.short), ticktext: rows.map(lab), showgrid: false } }), PC);
   const best = rows.filter(r => r.st.sig).sort((x, y) => Math.abs(y.st.pct) - Math.abs(x.st.pct))[0];
   document.getElementById("say-trend").innerHTML = best
     ? `Strongest clear change: <b>${esc(best.t.short.toLowerCase())}</b>, ${trendWords(best.st)}.`
@@ -587,18 +783,18 @@ function renderWidgets() {
   const shares = GROUP_ORDER.map(g => ({ g, v: mean(clip({ years: YC, vals: groupVals(ent, g) }).vals) })).filter(d => d.v > 0).sort((x, y) => y.v - x.v);
   const tot = shares.reduce((s, d) => s + d.v, 0);
   Plotly.react("c-lc", [{ type: "bar", orientation: "h", x: shares.map(d => 100 * d.v / tot), y: shares.map(d => GSHORT[d.g]),
-    marker: { color: shares.map(d => T.group[d.g]) }, customdata: shares.map(d => fmt(d.v)),
-    text: shares.map(d => `${(100 * d.v / tot).toFixed(0)}%`), textposition: "outside", cliponaxis: false, textfont: { color: T.ink2, size: 11 },
+    marker: { color: shares.map(d => S.lc.includes(d.g) ? T.group[d.g] : T.ctx) }, customdata: shares.map(d => fmt(d.v)),
+    text: shares.map(d => `${(100 * d.v / tot).toFixed(0)}%`), textposition: "outside", cliponaxis: false, textfont: { color: T.ink2, size: 11.5 },
     hovertemplate: "%{y}: %{x:.1f}% · %{customdata} " + U() + "/yr<extra></extra>" }],
     baseLayout({ hovermode: "closest", margin: { l: 124, r: 34, t: 4, b: 22 },
-      xaxis: { ticksuffix: "%", gridcolor: T.line, tickfont: { color: T.ink2, size: 10 }, fixedrange: true },
-      yaxis: { autorange: "reversed", tickfont: { color: T.ink, size: 11 }, fixedrange: true, ticklabelstandoff: 4 } }), PC);
+      xaxis: { ticksuffix: "%", gridcolor: T.line, tickfont: { color: T.ink2, size: 10.5 }, fixedrange: true },
+      yaxis: { autorange: "reversed", tickfont: { color: T.ink, size: 11.5 }, fixedrange: true, ticklabelstandoff: 4 } }), PC);
   document.getElementById("say-lc").innerHTML = shares.length
     ? `<b>${(100 * shares[0].v / tot).toFixed(0)}%</b> ${esc(GSHORT[shares[0].g].toLowerCase())}${shares[1] ? `, <b>${(100 * shares[1].v / tot).toFixed(0)}%</b> ${esc(GSHORT[shares[1].g].toLowerCase())}` : ""}.` : "No fire recorded.";
 
   // 5. when fires burn (carbon)
   const months = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"], mNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const mtr = GROUP_ORDER.map(g => ({ type: "bar", x: mNames, y: sumClasses(ent.month, GROUPS[g].classes, 12), marker: { color: T.group[g], line: { color: T.surface, width: 0.6 } }, hovertemplate: `${GSHORT[g]}: %{y:,.2f}<extra></extra>` })).filter(t => t.y.some(v => v > 0));
+  const mtr = stackOrder.map(g => ({ type: "bar", x: mNames, y: sumClasses(ent.month, GROUPS[g].classes, 12), marker: { color: S.lc.includes(g) ? T.group[g] : T.ctx, line: { color: T.surface, width: 1 } }, hovertemplate: `${GSHORT[g]}: %{y:,.2f}<extra></extra>` })).filter(t => t.y.some(v => v > 0));
   const lay5 = baseLayout({ barmode: "stack", bargap: 0.1, margin: { l: 38, r: 4, t: 4, b: 22 } });
   lay5.xaxis.tickvals = mNames; lay5.xaxis.ticktext = months;
   Plotly.react("c-season", mtr, lay5, PC);
@@ -668,18 +864,39 @@ function renderRank() {
   const top = rows.slice(0, 12);
   if (a.kind === "country" && !top.find(r => r.id === a.id)) { const me = rows.find(r => r.id === a.id); if (me) top.push(me); }
   const cname = id => short(META.countries.find(c => c.iso3 === id).name);
-  const color = r => r.id === a.id ? T.accent : !r.st.sig || !isFinite(r.st.pct) ? T.total : r.st.pct > 0 ? T.div[4] : T.div[0];
+  // two panels on one row per country: how much it emits (left), and its trend from zero (right: falling left of 0,
+  // rising right of 0). A full colour with an outline is a clear trend (p < 0.05); a pale bar could be chance.
+  const nm = r => r.id === a.id ? `<b>${esc(cname(r.id))}</b>` : esc(cname(r.id));
+  const tr = r => isFinite(r.st.pct) ? r.st.pct : 0;
+  const tcol = r => tr(r) >= 0 ? (r.st.sig ? T.div[4] : T.div[3]) : (r.st.sig ? T.div[0] : T.div[1]);
+  const lim = Math.max(2, ...top.map(r => Math.abs(tr(r)))) * 1.45;
   document.getElementById("rank-title").textContent = title;
-  Plotly.react("c-rank", [{ type: "bar", orientation: "h", x: top.map(r => r.st.mean), y: top.map(r => cname(r.id)), customdata: top.map(r => [r.id, pct(r.st.pct), r.st.sig ? "significant" : "not significant"]),
-    marker: { color: top.map(color) }, hovertemplate: "%{y}: <b>%{x:,.1f}</b> " + U() + "/yr · trend %{customdata[1]}/yr (%{customdata[2]})<extra></extra>" }],
-    baseLayout({ hovermode: "closest", margin: { l: 130, r: 12, t: 4, b: 24 },
-      xaxis: { gridcolor: T.line, tickfont: { color: T.ink2, size: 11 }, fixedrange: true },
-      yaxis: { autorange: "reversed", tickfont: { color: T.ink, size: 12 }, fixedrange: true, automargin: true } }), PC);
+  const cd = top.map(r => [r.id, pct(r.st.pct), r.st.sig ? "clear trend" : "could be chance", cname(r.id), fmt(r.st.mean)]);
+  Plotly.react("c-rank", [
+    { type: "bar", orientation: "h", x: top.map(r => r.st.mean), y: top.map(r => r.id), customdata: cd,
+      marker: { color: top.map(r => r.id === a.id ? T.accent : T.total) },
+      hovertemplate: "%{customdata[3]}: <b>%{x:,.1f}</b> " + U() + "/yr<extra></extra>" },
+    { type: "bar", orientation: "h", xaxis: "x2", x: top.map(tr), y: top.map(r => r.id), customdata: cd,
+      marker: { color: top.map(tcol), line: { color: top.map(r => r.st.sig ? T.ink : "rgba(0,0,0,0)"), width: top.map(r => r.st.sig ? 1.4 : 0) } },
+      text: top.map(r => isFinite(r.st.pct) ? `${r.st.pct >= 0 ? "+" : "−"}${Math.abs(r.st.pct).toFixed(1)}%` : ""),
+      textposition: "outside", cliponaxis: false, textfont: { color: T.ink2, size: 11 },
+      hovertemplate: "%{customdata[3]}: <b>%{customdata[1]}/yr</b> (%{customdata[2]})<extra></extra>" }],
+    baseLayout({ hovermode: "closest", margin: { l: 150, r: 14, t: 22, b: 24 }, bargap: 0.24,
+      images: top.map(r => ({ source: `data/flags/${r.id}.png`, xref: "paper", yref: "y", x: -0.012, y: r.id, sizex: 0.07, sizey: 0.62, xanchor: "right", yanchor: "middle", sizing: "contain", layer: "above" })),
+      annotations: [
+        { xref: "paper", yref: "paper", x: 0, y: 1, yanchor: "bottom", xanchor: "left", showarrow: false, text: `Average, ${U()}/yr`, font: { color: T.ink2, size: 11.5 } },
+        { xref: "x2", yref: "paper", x: -lim, y: 1, yanchor: "bottom", xanchor: "left", showarrow: false, text: "← falling", font: { color: T.div[0], size: 11.5 } },
+        { xref: "x2", yref: "paper", x: lim, y: 1, yanchor: "bottom", xanchor: "right", showarrow: false, text: "rising →", font: { color: T.div[4], size: 11.5 } }],
+      xaxis: { domain: [0, 0.5], gridcolor: T.line, tickfont: { color: T.ink2, size: 11.5 }, fixedrange: true, rangemode: "tozero" },
+      xaxis2: { domain: [0.58, 1], anchor: "y", range: [-lim, lim], gridcolor: T.line, zeroline: true, zerolinecolor: T.ink2, zerolinewidth: 1.2,
+        ticksuffix: "%", tickfont: { color: T.ink2, size: 11.5 }, fixedrange: true },
+      yaxis: { autorange: "reversed", tickfont: { color: T.ink, size: 12.5 }, fixedrange: true, automargin: true, ticklabelstandoff: 30,
+        tickmode: "array", tickvals: top.map(r => r.id), ticktext: top.map(nm) } }), PC);
   const el = document.getElementById("c-rank");
   if (el.removeAllListeners) el.removeAllListeners("plotly_click");
   el.on("plotly_click", ev => setArea({ kind: "country", id: ev.points[0].customdata[0] }));
   const rank = a.kind === "country" ? rows.findIndex(r => r.id === a.id) + 1 : 0;
-  const key = `Colour: <span class="up-t">rising</span>, <span class="down-t">falling</span>, grey no clear trend.`;
+  const key = `Right: trend per year from 0. Outlined: clear trend; pale: could be chance.`;
   document.getElementById("say-rank").innerHTML = a.kind === "country" && rank
     ? `${esc(short(nameOf(a)))} ranks <b>#${rank}</b> of ${rows.length}. ${key}` : `Top ${Math.min(12, rows.length)} of ${rows.length}. ${key}`;
 }
@@ -716,24 +933,39 @@ function buildMap() {
     gOver.selectAll("circle.tot").attr("r", d => d.r / ZT.k);
     scheduleRepaint();
   });
-  over.call(zoom).on("dblclick.zoom", null);
-  document.getElementById("zin").onclick = () => over.transition().duration(300).call(zoom.scaleBy, 1.6);
-  document.getElementById("zout").onclick = () => over.transition().duration(300).call(zoom.scaleBy, 1 / 1.6);
-  document.getElementById("zfit").onclick = () => over.transition().duration(450).call(zoom.transform, d3.zoomIdentity);
+  document.getElementById("zin").onclick = () => { if (S.globe) globeZoom(1.5); else over.transition().duration(300).call(zoom.scaleBy, 1.6); };
+  document.getElementById("zout").onclick = () => { if (S.globe) globeZoom(1 / 1.5); else over.transition().duration(300).call(zoom.scaleBy, 1 / 1.6); };
+  document.getElementById("zfit").onclick = () => { if (S.globe) globeZoom(0); else over.transition().duration(450).call(zoom.transform, d3.zoomIdentity); };
   over.on("mousemove.cell", cellTip).on("mouseleave.cell", hideTip);
+  if (!globeInit()) { S.globe = false; document.getElementById("shape").hidden = true; }
+  applyShape();
   new ResizeObserver(fit).observe(document.getElementById("stage"));
+  new ResizeObserver(() => { if (NARROW.matches) fit(); }).observe(document.getElementById("legend")); // legend height changes with the view
   fit();
 }
+const NARROW = matchMedia("(max-width: 1000px)");
 function fit() {
   const st = document.getElementById("stage");
   W = st.clientWidth; H = st.clientHeight;
   if (!W || !H) return;
-  base.attr("viewBox", `0 0 ${W} ${H}`); over.attr("viewBox", `0 0 ${W} ${H}`);
+  if (S.globe) return fitGlobe(st);
   // Robinson, framed to lon -150..172 and lat -58..84, the same frame as the paper figures
   const frame = [];
   for (let lo = -150; lo <= 172; lo += 2) frame.push([lo, -58], [lo, 84], [lo, 0]);
   for (let la = -58; la <= 84; la += 2) frame.push([-150, la], [172, la]);
-  proj = d3.geoRobinson().rotate([-11, 0]).fitExtent([[6, 6], [W - 6, H - 6]], { type: "MultiPoint", coordinates: frame });
+  const fr = { type: "MultiPoint", coordinates: frame };
+  let top = 6, bot = 6;
+  if (NARROW.matches) {
+    // phone / tablet: the stage is a column; give the map the full width, the title the room above it and the
+    // legend the room below it, instead of a tall box with the map floating in the middle
+    const t = st.querySelector(".title-ov"), lg = document.getElementById("legend");
+    top = t.offsetTop + t.offsetHeight + 6; bot = (lg.offsetHeight ? lg.offsetHeight + 16 : 6);
+    const b = d3.geoPath(d3.geoRobinson().rotate([-11, 0]).fitWidth(W - 12, fr)).bounds(fr);
+    const want = Math.round(b[1][1] - b[0][1] + top + bot);
+    if (Math.abs(want - H) > 2) { st.style.height = want + "px"; return; } // the ResizeObserver calls fit() again
+  } else if (st.style.height) { st.style.height = ""; return; }
+  base.attr("viewBox", `0 0 ${W} ${H}`); over.attr("viewBox", `0 0 ${W} ${H}`);
+  proj = d3.geoRobinson().rotate([-11, 0]).fitExtent([[6, top], [W - 6, H - bot]], fr);
   path = d3.geoPath(proj);
   RECT25 = RECT1 = null;
   const dpr = window.devicePixelRatio || 1;
@@ -783,12 +1015,47 @@ function loadPng(url) {
 }
 let DEC = null;                      // byte -> Tg C
 function dec(b) { if (!DEC) { DEC = new Float32Array(256); for (let i = 1; i < 256; i++) DEC[i] = Math.exp(Math.log(GS.lo) + (i - 1) / 254 * (Math.log(GS.hi) - Math.log(GS.lo))); } return DEC[b]; }
-const needsB = k => ["savanna", "cropland", "peat", "other"].includes(k);
-async function gridFor(key) {
-  const a = await loadPng(`data/grid/${key}_a.png`), b = needsB(S.type) ? await loadPng(`data/grid/${key}_b.png`) : null;
+const needsB = k => ["savanna", "cropland", "peat", "other"].includes(k) || !!CUSTOM[k]?.groups.some(g => ["savanna", "cropland", "peat", "other"].includes(g));
+// the map years inside the picked range (the gridded maps start in 2002)
+const mapYears = () => YC.filter(y => y >= S.from && y <= S.to);
+async function gridFor(key, type = S.type) {
+  if (key === "mean") {
+    const ys = mapYears();
+    if (ys.length && (ys[0] !== YC[0] || ys[ys.length - 1] !== YC[YC.length - 1])) return rangeMean(ys, needsB(type));
+  }
+  const a = await loadPng(`data/grid/${key}_a.png`), b = needsB(type) ? await loadPng(`data/grid/${key}_b.png`) : null;
   return { a, b };
 }
-function cellValue(G, i, k = S.type) {
+// mean of the yearly grids over a shorter range, built in the browser and stored in the same byte code
+const RMEAN = new Map();
+function enc(v) {
+  if (!(v >= GS.lo * 0.5)) return 0;
+  const b = Math.round(1 + (Math.log(Math.max(v, GS.lo)) - Math.log(GS.lo)) / (Math.log(GS.hi) - Math.log(GS.lo)) * 254);
+  return Math.max(1, Math.min(255, b));
+}
+async function meanOf(ys, part) {
+  const key = `${ys[0]}-${ys[ys.length - 1]}_${part}`;
+  if (RMEAN.has(key)) return RMEAN.get(key);
+  const p = (async () => {
+    const gs = await Promise.all(ys.map(y => loadPng(`data/grid/${y}_${part}.png`)));
+    const n = gs[0].r.length, out = { w: gs[0].w, h: gs[0].h };
+    dec(0);
+    for (const ch of ["r", "g", "b"]) {
+      const sum = new Float32Array(n);
+      for (const G of gs) { const c = G[ch]; for (let i = 0; i < n; i++) if (c[i]) sum[i] += DEC[c[i]]; }
+      const o = new Uint8Array(n), k = 1 / gs.length;
+      for (let i = 0; i < n; i++) if (sum[i] > 0) o[i] = enc(sum[i] * k);
+      out[ch] = o;
+    }
+    return out;
+  })();
+  RMEAN.set(key, p);
+  return p;
+}
+async function rangeMean(ys, withB) {
+  return { a: await meanOf(ys, "a"), b: withB ? await meanOf(ys, "b") : null };
+}
+function cellValue(G, i, k = FRAME?.type ?? S.type) {   // the frame's own type, so a repaint never mixes a new type with old grids
   const { a, b } = G;
   switch (k) {
     case "all": return dec(a.r[i]);
@@ -798,18 +1065,28 @@ function cellValue(G, i, k = S.type) {
     case "savanna": return dec(b.r[i]);
     case "cropland": return dec(b.g[i]);
     case "peat": return dec(b.b[i]);
-    case "other": return Math.max(0, dec(a.r[i]) - dec(a.g[i]) - dec(a.b[i]) - dec(b.r[i]) - dec(b.g[i]) - dec(b.b[i]));
+    case "other": {
+      // all fires minus the five stored classes. Each stored byte is rounded by up to ~3%, so a leftover
+      // under 6% of the total is rounding, not fire (it painted streaks over African savanna before)
+      const t = dec(a.r[i]), o = t - dec(a.g[i]) - dec(a.b[i]) - dec(b.r[i]) - dec(b.g[i]) - dec(b.b[i]);
+      return o > 0.06 * t ? o : 0;
+    }
   }
-  return 0;
+  const c = CUSTOM[k];
+  if (!c) return 0;
+  let v = 0;
+  for (const g of c.groups) v += cellValue(G, i, SINGLE[g]);
+  return v;
 }
 const SCALE = new Map();             // fire type -> [lo, hi] from the mean grid, fixed across years
 function scaleFor(M) {
-  if (SCALE.has(S.type)) return SCALE.get(S.type);
+  const key = FRAME?.type ?? S.type;
+  if (SCALE.has(key)) return SCALE.get(key);
   const v = [];
   for (let i = 0; i < 1036800; i += 3) { const x = cellValue(M, i); if (x > 0) v.push(x); }
   v.sort((x, y) => x - y);
   const hi = v[Math.floor(v.length * 0.995)] || 1, lo = Math.max(v[Math.floor(v.length * 0.08)] || hi / 1e4, hi / 1e4);
-  SCALE.set(S.type, [lo, hi]);
+  SCALE.set(key, [lo, hi]);
   return [lo, hi];
 }
 
@@ -819,10 +1096,14 @@ function scaleFor(M) {
 let FRAME = null, active = "ga", paintTok = 0, repaintRaf = 0;
 async function prepare() {
   // everything the current view needs, loaded before we paint
-  const yearKey = S.year === "mean" ? "mean" : String(S.year);
-  if (S.view === "amount") return { view: "amount", M: await gridFor("mean"), Y: await gridFor(yearKey) };
-  if (S.view === "unusual") return { view: "unusual", M: await gridFor("mean"), Y: await gridFor(yearKey) };
-  if (S.view === "trend") return { view: "trend", Tr: await loadPng(`data/trend/${S.type}.png`) };
+  const yearKey = S.year === "mean" ? "mean" : String(S.year), type = S.type;
+  const fr = await prepareView(yearKey, type);
+  return Object.assign(fr, { type });
+}
+async function prepareView(yearKey, type) {
+  if (S.view === "amount") return { view: "amount", M: await gridFor("mean", type), Y: await gridFor(yearKey, type) };
+  if (S.view === "unusual") return { view: "unusual", M: await gridFor("mean", type), Y: await gridFor(yearKey, type) };
+  if (S.view === "trend") return { view: "trend", Tr: await loadPng(`data/trend/${type}.png`) };
   return { view: "lc", L: await loadPng(`data/lc/lc_${LCS.years.includes(S.year) ? S.year : "mean"}.png`) };
 }
 async function render(fade = true) {
@@ -834,6 +1115,7 @@ async function render(fade = true) {
   clearTimeout(slow); document.getElementById("spin").hidden = true;
   if (tok !== paintTok) return;                    // a newer request took over
   FRAME = fr;
+  if (S.globe) { globeTexture(fade && !reduceMotion); drawLegend(); drawTitle(); return; }
   const next = fade && !reduceMotion ? (active === "ga" ? "gb" : "ga") : active;
   paint(document.getElementById(next));
   if (next !== active) {
@@ -843,18 +1125,28 @@ async function render(fade = true) {
   } else document.getElementById(active).classList.add("on");
   drawLegend(); drawTitle();
 }
-function scheduleRepaint() { cancelAnimationFrame(repaintRaf); repaintRaf = requestAnimationFrame(() => { if (FRAME) paint(document.getElementById(active)); }); }
+function scheduleRepaint() { cancelAnimationFrame(repaintRaf); repaintRaf = requestAnimationFrame(() => { if (FRAME) { if (S.globe) globeTexture(false); else paint(document.getElementById(active)); } }); }
 function paint(cv) {
   const ctx = cv.getContext("2d"), dpr = cv.width / W;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
   if (!FRAME) return;
   ctx.setTransform(dpr * ZT.k, 0, 0, dpr * ZT.k, dpr * ZT.x, dpr * ZT.y);
   const [vx0, vy0] = ZT.invert([0, 0]), [vx1, vy1] = ZT.invert([W, H]), pad = 0.35 / ZT.k;
-  const cell = (res, i, colour) => {
+  // fire cells only inside the country outlines: a 0.25 degree cell on the coast would otherwise spill into the sea
+  const gp = d3.geoPath(proj, ctx);
+  ctx.save(); ctx.beginPath(); GEO.features.forEach(f => gp(f)); ctx.clip();
+  eachCell((res, i, colour) => {
     const [R, o] = rectOf(res, i), x = R[o], y = R[o + 1];
     if (x > vx1 || y > vy1 || x + R[o + 2] < vx0 || y + R[o + 3] < vy0) return;
     ctx.fillStyle = colour; ctx.fillRect(x - pad, y - pad, R[o + 2] + 2 * pad, R[o + 3] + 2 * pad);
-  };
+  });
+  ctx.restore();
+  // thin country borders on top of the colour
+  ctx.beginPath(); GEO.features.forEach(f => gp(f));
+  ctx.strokeStyle = T.border; ctx.globalAlpha = 0.85; ctx.lineWidth = 0.6 / ZT.k; ctx.stroke(); ctx.globalAlpha = 1;
+}
+function eachCell(cell) {
+  // every coloured cell of the current frame: cell(resolution in degrees, index, colour); shared by the flat map and the globe
   const N = 1036800;
   if (FRAME.view === "amount") {
     const [lo, hi] = scaleFor(FRAME.M), L0 = Math.log(lo), LS = 255 / (Math.log(hi) - L0);
@@ -885,10 +1177,240 @@ function paint(cv) {
     const { r, g } = FRAME.L;
     for (let i = 0; i < N; i++) { if (r[i]) cell(0.25, i, T.lcLUT[r[i] - 1][g[i]]); }
   }
-  // thin country borders on top of the colour
-  const gp = d3.geoPath(proj, ctx);
-  ctx.beginPath(); GEO.features.forEach(f => gp(f));
-  ctx.strokeStyle = T.border; ctx.globalAlpha = 0.85; ctx.lineWidth = 0.6 / ZT.k; ctx.stroke(); ctx.globalAlpha = 1;
+}
+
+// =======================================================================================
+// map: globe. The frame's cells are painted into one equirectangular texture (land, fire cells,
+// borders; the ocean left empty); a WebGL shader wraps it on a sphere and shows the far side
+// faintly through the empty ocean. Drag turns it, the wheel or +/- zooms, a click picks the area.
+// =======================================================================================
+const G = { gl: null, rot: [-15, -10, 0], k: 1, kT: 1, R: 200, cx: 0, cy: 0, dpr: 1, mx: 1, t0: 0, tex: [], hasTex: false,
+  spin: !reduceMotion, hover: false, drag: null, vel: [0, 0], fly: null, raf: 0, last: 0, circ: [], vis: [], bounds: new Map(),
+  inDisc: p => Math.hypot(p[0] - G.cx, p[1] - G.cy) <= G.R * G.k };
+const GLOBE_VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+const GLOBE_FS = `precision highp float;
+uniform sampler2D tA,tB;uniform float mx,rad,backA,oceanA,rimA,glowW;uniform vec2 ctr;uniform mat3 M;uniform vec3 oceanC,rimC;
+const float PI=3.14159265;
+vec4 samp(vec3 w){vec2 uv=vec2(atan(w.x,w.z)/(2.*PI)+.5,.5-asin(clamp(w.y,-1.,1.))/PI);vec4 c=mix(texture2D(tA,uv),texture2D(tB,uv),mx);return vec4(c.rgb*c.a,c.a);}
+void main(){
+  vec2 q=(gl_FragCoord.xy-ctr)/rad;float r=length(q);vec4 o=vec4(0.);
+  if(r<1.){float z=sqrt(1.-r*r);
+    vec4 b=samp(M*vec3(q,-z))*backA;vec4 f=samp(M*vec3(q,z));f.rgb*=mix(.8,1.,sqrt(z));
+    vec4 oc=vec4(oceanC*oceanA,oceanA);o=f+(1.-f.a)*(oc+(1.-oc.a)*b);}
+  float e=r<1.?.55*exp(-(1.-r)*rad/glowW):exp(-(r-1.)*rad/glowW);
+  o+=vec4(rimC,1.)*rimA*e*(1.-o.a);gl_FragColor=o;}`;
+function globeInit() {
+  const cv = document.getElementById("globe");
+  let gl;
+  try { gl = cv.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false }); } catch (e) { gl = null; }
+  if (!gl) return false;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  try {
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, GLOBE_VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, GLOBE_FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+    gl.useProgram(pr);
+    G.loc = Object.fromEntries(["tA", "tB", "mx", "rad", "backA", "oceanA", "rimA", "glowW", "ctr", "M", "oceanC", "rimC"].map(n => [n, gl.getUniformLocation(pr, n)]));
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const ap = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+  } catch (e) { console.warn("globe off:", e); return false; }
+  G.tex = [0, 1].map(() => {
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return t;
+  });
+  G.gl = gl;
+  // land and border masks, once, at 2 texels per 0.25 degree cell where the GPU allows it
+  G.TW = gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 2880 ? 2880 : 1440; G.TH = G.TW / 2;
+  const c = document.createElement("canvas"); c.width = G.TW; c.height = G.TH;
+  const x = c.getContext("2d", { willReadFrequently: true }), n = G.TW * G.TH;
+  const gp = d3.geoPath(d3.geoEquirectangular().scale(G.TW / (2 * Math.PI)).translate([G.TW / 2, G.TH / 2]).precision(0.1), x);
+  const alpha = () => { const d = x.getImageData(0, 0, G.TW, G.TH).data, a = new Uint8Array(n); for (let i = 0; i < n; i++) a[i] = d[4 * i + 3]; return a; };
+  x.beginPath(); GEO.features.forEach(f => gp(f)); x.fillStyle = "#fff"; x.fill(); G.land = alpha();
+  x.clearRect(0, 0, G.TW, G.TH); x.beginPath(); GEO.features.forEach(f => gp(f));
+  x.lineWidth = G.TW / 2880 * 1.1; x.strokeStyle = "#fff"; x.stroke(); G.bord = alpha();
+  // pointer: drag to turn, click to pick, wheel to zoom; only while the globe is showing
+  const node = over.node(), st = document.getElementById("stage");
+  over.on("pointerdown.globe", ev => {
+    if (!S.globe || ev.button > 0) return;
+    G.drag = { x: ev.clientX, y: ev.clientY, moved: 0, t: performance.now() }; G.vel = [0, 0]; G.fly = null;
+    try { node.setPointerCapture(ev.pointerId); } catch (e) {}
+    st.classList.add("dragging"); hideTip();
+  });
+  over.on("pointermove.globe", ev => {
+    if (!S.globe) return;
+    if (G.drag) {
+      const now = performance.now(), dt = Math.max(1, now - G.drag.t), dx = ev.clientX - G.drag.x, dy = ev.clientY - G.drag.y;
+      const f = 180 / Math.PI / (G.R * G.k), dl = dx * f, dp = -dy * f;
+      Object.assign(G.drag, { x: ev.clientX, y: ev.clientY, t: now, moved: G.drag.moved + Math.abs(dx) + Math.abs(dy) });
+      G.rot[0] += dl; G.rot[1] = Math.max(-80, Math.min(80, G.rot[1] + dp));
+      G.vel = reduceMotion ? [0, 0] : [dl / dt, dp / dt];
+      return globeKick();
+    }
+    const id = globeHit(ev);
+    if (id !== hoverUnit) { hoverUnit = id; st.classList.toggle("overunit", !!id); globeKick(); }
+  });
+  const end = ev => {
+    if (!G.drag) return;
+    const click = G.drag.moved < 6;
+    if (click || performance.now() - G.drag.t > 80) G.vel = [0, 0];   // a drag that stopped before letting go does not coast
+    G.drag = null; st.classList.remove("dragging");
+    if (click) { const id = globeHit(ev); if (id && unitEnt(id)) setArea({ kind: S.unit === "biome" ? "region" : "country", id }); }
+    globeKick();
+  };
+  over.on("pointerup.globe", end).on("pointercancel.globe", end)
+    .on("pointerenter.globe", () => { G.hover = true; })
+    .on("pointerleave.globe", () => { G.hover = false; if (hoverUnit && S.globe) { hoverUnit = null; st.classList.remove("overunit"); } globeKick(); });
+  node.addEventListener("wheel", ev => { if (!S.globe) return; ev.preventDefault(); globeZoom(Math.exp(-ev.deltaY * 0.0015)); }, { passive: false });
+  return true;
+}
+function applyShape() {
+  document.getElementById("stage").classList.toggle("globe", S.globe);
+  document.querySelectorAll("[data-shape]").forEach(b => b.setAttribute("aria-pressed", (b.dataset.shape === "globe") === S.globe));
+  over.call(zoom.transform, d3.zoomIdentity);
+  if (S.globe) over.on(".zoom", null); else over.call(zoom).on("dblclick.zoom", null);
+  ZT = d3.zoomIdentity; hoverUnit = null; hideTip();
+  if (!S.globe) { cancelAnimationFrame(G.raf); G.raf = 0; G.last = 0; }
+}
+function fitGlobe(st) {
+  let top = 8, bot = 8;
+  if (NARROW.matches) {
+    // phone / tablet: a square stage, the title above the globe and the legend below it
+    const t = st.querySelector(".title-ov"), lg = document.getElementById("legend");
+    top = t.offsetTop + t.offsetHeight + 4; bot = lg.offsetHeight ? lg.offsetHeight + 16 : 8;
+    const want = Math.round(Math.min(W - 16, 560) + top + bot);
+    if (Math.abs(want - H) > 2) { st.style.height = want + "px"; return; }
+  } else if (st.style.height) { st.style.height = ""; return; }
+  G.cx = W / 2; G.cy = (top + H - bot) / 2;
+  G.R = Math.max(40, Math.min(W - 16, H - top - bot) / 2 * (NARROW.matches ? 0.97 : 0.9));
+  base.attr("viewBox", `0 0 ${W} ${H}`); over.attr("viewBox", `0 0 ${W} ${H}`);
+  proj = G.proj = d3.geoOrthographic().clipAngle(90).precision(0.3).translate([G.cx, G.cy]).rotate(G.rot).scale(G.R * G.k);
+  path = d3.geoPath(proj);
+  G.dpr = Math.min(2, window.devicePixelRatio || 1);
+  ["globe", "gfx"].forEach(id => { const c = document.getElementById(id); c.width = Math.round(W * G.dpr); c.height = Math.round(H * G.dpr); });
+  drawOverlay(); render(false); globeKick();
+}
+const RGB = new Map();
+function rgbOf(c) { let v = RGB.get(c); if (!v) { const r = d3.rgb(c); v = [r.r, r.g, r.b]; RGB.set(c, v); } return v; }
+function globeTexture(fade) {
+  if (!G.gl) return;
+  const TW = G.TW, TH = G.TH, n = TW * TH, img = G.img || (G.img = new ImageData(TW, TH)), d = img.data, s = TW / 1440;
+  // land: a quiet tint of the map's land colour, brighter at night so the globe glows
+  const mixc = d3.interpolateRgb(T.land, T.rim)(T.dark ? 0.6 : 0.3), lc = T.dark ? d3.rgb(d3.hcl(mixc).brighter(0.5)) : d3.rgb(mixc);
+  const la = T.dark ? 0.9 : 1;
+  d.fill(0);
+  for (let i = 0; i < n; i++) { const a = G.land[i]; if (a) { const o = 4 * i; d[o] = lc.r; d[o + 1] = lc.g; d[o + 2] = lc.b; d[o + 3] = a * la; } }
+  if (FRAME) eachCell((res, i, colour) => {
+    const [r, g, b] = rgbOf(colour), w = res === 1 ? 4 * s : s;
+    const x0 = res === 1 ? (i % 360) * w : (i % 1440) * w, y0 = res === 1 ? Math.floor(i / 360) * w : Math.floor(i / 1440) * w;
+    // only on land: the land mask's coverage is the cell's opacity, so coastal cells stop at the shore
+    for (let y = y0; y < y0 + w; y++) for (let j = y * TW + x0, e = j + w; j < e; j++) {
+      const m = G.land[j]; if (!m) continue;
+      const o = 4 * j; d[o] = r; d[o + 1] = g; d[o + 2] = b; d[o + 3] = m;
+    }
+  });
+  const bc = d3.rgb(T.border);
+  for (let i = 0; i < n; i++) {
+    const a = G.bord[i], o = 4 * i;
+    if (!a || !d[o + 3]) continue;
+    const t = a / 255 * 0.85; d[o] += (bc.r - d[o]) * t; d[o + 1] += (bc.g - d[o + 1]) * t; d[o + 2] += (bc.b - d[o + 2]) * t;
+  }
+  const gl = G.gl;
+  if (fade && G.hasTex) { G.tex.reverse(); G.mx = 0; G.t0 = performance.now(); } else G.mx = 1;
+  gl.bindTexture(gl.TEXTURE_2D, G.tex[1]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+  G.hasTex = true; globeKick();
+}
+function globeKick() { if (S.globe && G.gl && !G.raf) G.raf = requestAnimationFrame(globeTick); }
+function globeTick(t) {
+  G.raf = 0;
+  if (!S.globe) { G.last = 0; return; }              // a frame queued just before switching to the flat map
+  const dt = G.last ? Math.min(64, t - G.last) : 16; G.last = t;
+  let more = false;
+  if (G.fly) {
+    const u = Math.max(0, Math.min(1, (t - G.fly.t0) / G.fly.d)); G.rot = G.fly.i(d3.easeCubicInOut(u));
+    if (u < 1) more = true; else G.fly = null;
+  } else if (!G.drag) {
+    if (Math.hypot(G.vel[0], G.vel[1]) > 0.001) {        // coast after a flick
+      G.rot[0] += G.vel[0] * dt; G.rot[1] = Math.max(-80, Math.min(80, G.rot[1] + G.vel[1] * dt));
+      G.vel = G.vel.map(v => v * Math.pow(0.93, dt / 16)); more = true;
+    } else if (G.spin && !G.hover && S.area.kind === "world") { G.rot[0] += dt * 0.006; more = true; }   // a turn a minute
+    G.rot[0] = ((G.rot[0] + 180) % 360 + 360) % 360 - 180;
+  }
+  if (Math.abs(G.kT - G.k) > 1e-3) { G.k += (G.kT - G.k) * Math.min(1, dt / 90); more = true; } else G.k = G.kT;
+  if (G.mx < 1) { G.mx = reduceMotion ? 1 : Math.max(0, Math.min(1, (t - G.t0) / 450)); more = true; }
+  drawGlobe();
+  if (more) globeKick(); else G.last = 0;
+}
+function drawGlobe() {
+  // only ever touch the globe's own projection: the flat map's Robinson must not be turned or rescaled
+  if (!S.globe || !G.proj || !G.gl) return;
+  proj = G.proj.rotate(G.rot).scale(G.R * G.k);
+  const gl = G.gl, cv = gl.canvas, L = G.loc, dpr = G.dpr, rad = Math.PI / 180;
+  gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  // camera -> world: where the screen's x, y and z axes land on the unrotated sphere
+  const inv = d3.geoRotation(G.rot).invert, w = ll => { const l = ll[0] * rad, p = ll[1] * rad; return [Math.cos(p) * Math.sin(l), Math.sin(p), Math.cos(p) * Math.cos(l)]; };
+  gl.uniformMatrix3fv(L.M, false, [...w(inv([90, 0])), ...w(inv([0, 90])), ...w(inv([0, 0]))]);
+  const rim = rgbOf(T.rim).map(v => v / 255);
+  gl.uniform2f(L.ctr, G.cx * dpr, cv.height - G.cy * dpr); gl.uniform1f(L.rad, G.R * G.k * dpr);
+  gl.uniform1f(L.backA, T.dark ? 0.42 : 0.3); gl.uniform3fv(L.oceanC, rim); gl.uniform1f(L.oceanA, T.dark ? 0.07 : 0.1);
+  gl.uniform3fv(L.rimC, T.dark ? rim.map(v => Math.min(1, v * 1.8)) : rim); gl.uniform1f(L.rimA, T.dark ? 0.6 : 0.55); gl.uniform1f(L.glowW, 9 * dpr);
+  gl.uniform1f(L.mx, G.mx);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, G.tex[0]); gl.uniform1i(L.tA, 0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, G.tex[1]); gl.uniform1i(L.tB, 1);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  // selection, hover outline and circles on the 2D canvas above
+  const cx = document.getElementById("gfx").getContext("2d"), gp = d3.geoPath(proj, cx);
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H); cx.lineJoin = "round";
+  if (hoverUnit && !G.drag && hoverUnit !== S.area.id) {
+    const f = unitFeatures().find(f => unitId(f) === hoverUnit);
+    if (f) { cx.beginPath(); gp(f); cx.lineWidth = 1.2; cx.strokeStyle = T.ink; cx.globalAlpha = 0.7; cx.stroke(); cx.globalAlpha = 1; }
+  }
+  const sel = S.area.kind === "country" ? GEO.features.find(x => x.properties.iso3 === S.area.id)
+    : S.area.kind === "region" ? REGIONS.features.find(x => x.properties.code === S.area.id) : null;
+  if (sel) { cx.beginPath(); gp(sel); cx.lineWidth = 2.2; cx.strokeStyle = T.ink; cx.stroke(); }
+  G.vis = [];
+  if (S.circles) {
+    const c0 = [-G.rot[0], -G.rot[1]];
+    for (const c of G.circ) {
+      if (d3.geoDistance(c.ll, c0) > Math.PI / 2 - 0.03) continue;
+      const [x, y] = proj(c.ll), on = c.id === S.area.id;
+      cx.beginPath(); cx.arc(x, y, c.r, 0, 2 * Math.PI); cx.fillStyle = T.circ; cx.fill();
+      cx.lineWidth = on ? 2 : 1; cx.strokeStyle = on ? T.accent : T.ink; cx.stroke();
+      G.vis.push({ id: c.id, x, y, r: c.r });
+    }
+  }
+}
+function globeBounds(f) { let b = G.bounds.get(f); if (!b) { b = d3.geoBounds(f); G.bounds.set(f, b); } return b; }
+function globeHit(ev) {
+  const p = d3.pointer(ev, over.node());
+  for (let j = G.vis.length - 1; j >= 0; j--) { const c = G.vis[j]; if (Math.hypot(p[0] - c.x, p[1] - c.y) <= c.r) return c.id; }  // small circles sit on top
+  if (!G.inDisc(p)) return null;
+  const ll = proj.invert(p);
+  if (!ll || !isFinite(ll[0]) || !isFinite(ll[1])) return null;
+  for (const f of unitFeatures()) {
+    const [[x0, y0], [x1, y1]] = globeBounds(f);
+    if (ll[1] < y0 || ll[1] > y1 || (x0 <= x1 ? ll[0] < x0 || ll[0] > x1 : ll[0] < x0 && ll[0] > x1)) continue;
+    if (d3.geoContains(f, ll)) return unitId(f);
+  }
+  return null;
+}
+function globeZoom(f) { G.kT = f === 0 ? 1 : Math.max(1, Math.min(8, G.kT * f)); globeKick(); }
+function globeFocus(area) {
+  // turn the picked country or biome to the front; the World view goes back to turning slowly
+  if (!S.globe || !G.gl) return;
+  if (area.kind === "world") return globeKick();
+  const f = area.kind === "country" ? GEO.features.find(x => x.properties.iso3 === area.id) : REGIONS.features.find(x => x.properties.code === area.id);
+  if (!f) return;
+  const c = CENTER[area.id] || (CENTER[area.id] = mainCentroid(f));
+  let lam = -c[0];
+  while (lam - G.rot[0] > 180) lam -= 360;
+  while (lam - G.rot[0] < -180) lam += 360;
+  G.fly = { t0: performance.now(), d: reduceMotion ? 1 : 1000, i: d3.interpolate([G.rot[0], G.rot[1], 0], [lam, Math.max(-70, Math.min(70, -c[1])), 0]) };
+  G.vel = [0, 0]; globeKick();
 }
 
 // =======================================================================================
@@ -909,7 +1431,7 @@ function drawOverlay() {
 }
 function drawCircles() {
   const g = gOver.select(".circ");
-  if (!S.circles) { g.selectAll("circle").remove(); return; }
+  if (!S.circles || S.globe) { g.selectAll("circle").remove(); G.circ = []; if (S.globe) globeKick(); return; }   // circles: flat map only
   const feats = unitFeatures().filter(f => unitEnt(unitId(f)));
   // one size scale across all years so the circles change during Play
   let vmax = 0;
@@ -918,9 +1440,10 @@ function drawCircles() {
   const data = feats.map(f => {
     const id = unitId(f), v = carbonAt(unitEnt(id));
     if (!CENTER[id]) CENTER[id] = mainCentroid(f);
-    const p = proj(CENTER[id]);
-    return { id, v, x: p[0], y: p[1], r: v > 0 ? Math.max(1.5, rmax * Math.sqrt(v / vmax)) : 0 };
+    const p = S.globe ? [0, 0] : proj(CENTER[id]);
+    return { id, v, ll: CENTER[id], x: p[0], y: p[1], r: v > 0 ? Math.max(1.5, rmax * Math.sqrt(v / vmax)) : 0 };
   }).filter(d => d.v > 0).sort((a, b) => b.v - a.v);
+  if (S.globe) { G.circ = data; globeKick(); return; }
   g.selectAll("circle").data(data, d => d.id).join(
     enter => enter.append("circle").attr("class", "tot").attr("cx", d => d.x).attr("cy", d => d.y).attr("r", 0),
     upd => upd, exit => exit.transition().duration(300).attr("r", 0).remove())
@@ -932,6 +1455,7 @@ function drawCircles() {
     .transition().duration(reduceMotion ? 0 : 600).ease(d3.easeCubicOut).attr("r", d => d.r / ZT.k);
 }
 function drawSelection() {
+  if (S.globe) return globeKick();
   let f = [];
   if (S.area.kind === "country") f = GEO.features.filter(x => x.properties.iso3 === S.area.id);
   if (S.area.kind === "region") f = REGIONS.features.filter(x => x.properties.code === S.area.id);
@@ -944,6 +1468,7 @@ function drawSelection() {
 // =======================================================================================
 let hoverUnit = null;
 function cellTip(ev) {
+  if (S.globe && (G.drag || !G.inDisc(d3.pointer(ev, over.node())))) return hideTip();
   const [px, py] = ZT.invert(d3.pointer(ev, over.node()));
   const ll = proj.invert([px, py]);
   const lines = [];
@@ -970,14 +1495,13 @@ function cellTip(ev) {
 function hideTip() { document.getElementById("tip").hidden = true; }
 function drawLegend() {
   const el = document.getElementById("legend"), grad = lut => `linear-gradient(90deg,${d3.range(0, 256, 25).map(i => lut[i]).join(",")})`;
-  const tname = typeDef(S.type).short.toLowerCase();
   if (S.view === "amount" && FRAME?.M) {
     const [lo, hi] = scaleFor(FRAME.M);
     el.innerHTML = `<div>Fire carbon per 0.25&deg; cell, ${S.year === "mean" ? "per year" : S.year} (log)</div><div class="bar" style="background:${grad(T.seqLUT)}"></div>
-      <div class="ticks"><span>${fmtMass(lo)}</span><span>${fmtMass(Math.sqrt(lo * hi))}</span><span>${fmtMass(hi)}</span></div><div class="sub">${esc(typeDef(S.type).short)}</div>`;
+      <div class="ticks"><span>${fmtMass(lo)}</span><span>${fmtMass(Math.sqrt(lo * hi))}</span><span>${fmtMass(hi)}</span></div><div class="sub">${esc(curShort())}</div>`;
   } else if (S.view === "unusual") {
     el.innerHTML = `<div>${S.year} against the 2002&ndash;2025 mean, per cell</div><div class="bar" style="background:${grad(T.divLUT)}"></div>
-      <div class="ticks"><span>less fire</span><span>normal</span><span>more fire</span></div><div class="sub">${esc(typeDef(S.type).short)} · near-normal cells left blank</div>`;
+      <div class="ticks"><span>less fire</span><span>normal</span><span>more fire</span></div><div class="sub">${esc(curShort())} · near-normal cells left blank</div>`;
   } else if (S.view === "trend") {
     el.innerHTML = `<div>Trend per 1&deg; cell, 2002&ndash;2025 (% of mean per year)</div><div class="bar" style="background:${grad(T.divLUT)}"></div>
       <div class="ticks"><span>−10%</span><span>0</span><span>+10%</span></div><div class="sub">Strong colour: significant (p &lt; 0.05) · faded: could be chance</div>`;
@@ -986,8 +1510,9 @@ function drawLegend() {
   }
 }
 function drawTitle() {
-  document.getElementById("ov-t").textContent = `${VIEW_NAME[S.view]}${S.view === "lc" ? "" : " · " + typeDef(S.type).short}`;
-  const y = S.view === "trend" ? "2002–25" : S.year === "mean" ? "Average" : String(S.year);
+  document.getElementById("ov-t").textContent = `${VIEW_NAME[S.view]}${S.view === "lc" ? "" : " · " + curShort()}`;
+  const ys = mapYears(), span = ys.length ? `${ys[0]}–${ys[ys.length - 1]}` : "";
+  const y = S.view === "trend" ? "2002–2025" : S.year === "mean" ? `Average ${span}` : String(S.year);
   document.getElementById("ov-y").textContent = y;
 }
 
@@ -998,32 +1523,53 @@ function setArea(area) {
   S.area = area;
   document.getElementById("area").value = `${area.kind}:${area.id}`;
   // the chart column keeps its scroll position; only the content changes
-  renderWidgets(); drawSelection();
+  renderWidgets(); drawSelection(); globeFocus(area);
 }
 let timer = null;
 function setYear(y) {
   S.year = y;
-  document.getElementById("avg").setAttribute("aria-pressed", y === "mean");
-  document.querySelector(".track").classList.toggle("idle", y === "mean");
-  if (y !== "mean") document.getElementById("year").value = y;
+  syncYears();
   render(true); drawCircles(); drawTitle(); renderWidgets();
   // fetch the next year early so Play stays smooth
-  if (S.playing && y !== "mean" && y < YC[YC.length - 1] && (S.view === "amount" || S.view === "unusual")) gridFor(String(y + 1)).catch(() => {});
+  if (S.playing && y !== "mean" && y < S.to && (S.view === "amount" || S.view === "unusual")) gridFor(String(y + 1)).catch(() => {});
 }
-function firstMapYear() { return YC[0]; }
 function setPlaying(on) {
   S.playing = on;
   document.getElementById("play-i").setAttribute("d", on ? "M2.5 1h2.5v10H2.5zM7 1h2.5v10H7z" : "M2.5 1v10l8-5z");
-  document.getElementById("play").setAttribute("aria-label", on ? "Pause" : "Play years");
+  document.getElementById("play").setAttribute("aria-label", on ? "Pause" : "Play the years");
   clearInterval(timer);
   if (!on) return;
-  const last = YC[YC.length - 1];
-  if (S.year === "mean" || S.year >= last) setYear(firstMapYear());
-  timer = setInterval(() => { if (S.year >= last) return setPlaying(false); setYear(S.year + 1); }, 1100);
+  // play only the picked years; at the end go back to their average
+  const ys = mapYears(); if (!ys.length) return setPlaying(false);
+  const first = ys[0], last = ys[ys.length - 1];
+  if (S.year === "mean" || S.year < first || S.year >= last) setYear(first);
+  timer = setInterval(() => {
+    if (S.year >= last) { setPlaying(false); if (S.view !== "unusual") setYear("mean"); return; }
+    setYear(S.year + 1);
+  }, 1100);
+}
+// the year range control: fill between the thumbs, hatch the years with no land-cover split, a playhead for the shown year
+function syncYears() {
+  const f = document.getElementById("from"), t = document.getElementById("to");
+  f.value = S.from; t.value = S.to;
+  const lo = YT[0], hi = YT[YT.length - 1], at = y => `${(100 * (y - lo) / (hi - lo)).toFixed(2)}%`;
+  const fill = document.getElementById("rfill"); fill.style.left = at(S.from); fill.style.width = `calc(${at(S.to)} - ${at(S.from)})`;
+  const classOnly = S.metric === "BA" || S.type !== "all";
+  document.getElementById("rnodata").style.width = classOnly ? at(YC[0]) : "0";
+  const head = document.getElementById("rhead"), single = S.year !== "mean";
+  head.hidden = !single; if (single) head.style.left = at(S.year);
+  const rx = y => `calc(11px + (100% - 22px) * ${((y - lo) / (hi - lo)).toFixed(4)})`;
+  const rf = document.getElementById("rv-from"), rt = document.getElementById("rv-to"), rn = document.getElementById("rv-now");
+  rf.textContent = S.from; rf.style.left = rx(S.from); rt.textContent = S.to; rt.style.left = rx(S.to);
+  rn.hidden = !single; if (single) { rn.textContent = S.year; rn.style.left = rx(S.year); }
+  document.getElementById("yr-txt").textContent = single ? String(S.year) : `${S.from}–${S.to}`;
+  document.getElementById("yr-sub").textContent = single ? `of ${S.from}–${S.to}` : "Years";
+  const avg = document.getElementById("avg"); avg.hidden = !single || S.view === "unusual";
 }
 function setView(v) {
+  if (v === "trend" && !trendMapOk(S.type)) v = "amount";
   S.view = v;
-  if (v === "unusual" && S.year === "mean") S.year = YC[YC.length - 1];
+  if (v === "unusual" && S.year === "mean") S.year = Math.min(S.to, YC[YC.length - 1]);
   if (v === "trend") setPlaying(false);
   syncButtons(); render(true); drawTitle();
 }
@@ -1031,17 +1577,18 @@ function syncButtons() {
   document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === S.view));
   document.querySelectorAll("[data-unit]").forEach(b => b.setAttribute("aria-pressed", b.dataset.unit === S.unit));
   document.getElementById("circles").setAttribute("aria-pressed", S.circles);
+  document.querySelectorAll("#lcchips [data-g]").forEach(b => b.setAttribute("aria-pressed", S.lc.includes(b.dataset.g)));
+  document.getElementById("lc-all").setAttribute("aria-pressed", S.lc.length === CHIP_ORDER.length);
+  const tb = document.querySelector('[data-view="trend"]'), tok = trendMapOk(S.type);
+  tb.disabled = !tok; tb.title = tok ? "" : "Trend map: pick one land cover, forest + deforestation, or all";
   document.getElementById("m-C").setAttribute("aria-pressed", S.metric === "C");
   document.getElementById("m-BA").setAttribute("aria-pressed", S.metric === "BA");
-  document.getElementById("timeline").classList.toggle("off", S.view === "trend");
-  document.getElementById("avg").disabled = S.view === "unusual";
-  document.getElementById("avg").setAttribute("aria-pressed", S.year === "mean");
-  document.querySelector(".track").classList.toggle("idle", S.year === "mean");
-  if (S.year !== "mean") document.getElementById("year").value = S.year;
+  document.getElementById("play").disabled = S.view === "trend";
+  document.getElementById("unitsw").dataset.on = S.unit;
+  const cb = document.getElementById("circles"); cb.disabled = S.globe; cb.title = S.globe ? "Circles show on the flat map" : "";
   const classOnly = S.metric === "BA" || S.type !== "all";
-  document.querySelectorAll("#from option, #to option").forEach(o => { o.disabled = classOnly && +o.value < YC[0]; });
-  if (classOnly && S.from < YC[0]) S.from = YC[0];
-  document.getElementById("from").value = S.from; document.getElementById("to").value = S.to;
+  if (classOnly && S.from < YC[0]) { S.from = YC[0]; if (S.to - S.from < 4) S.to = S.from + 4; }
+  syncYears();
 }
 
 // =======================================================================================
@@ -1071,29 +1618,53 @@ async function boot() {
     <optgroup label="Countries">${cs.map(c => `<option value="country:${c.iso3}">${esc(c.name)}</option>`).join("")}</optgroup>`;
   area.onchange = () => { const [kind, id] = area.value.split(":"); setArea({ kind, id }); };
   document.getElementById("back").onclick = () => setArea({ kind: "world", id: "WORLD" });
-  const type = document.getElementById("type");
-  type.innerHTML = TYPES.map(t => `<option value="${t.key}">${esc(t.name)}</option>`).join("");
-  type.onchange = () => { S.type = type.value; syncButtons(); render(true); drawCircles(); drawTitle(); renderWidgets(); };
-  const opts = YT.map(y => `<option value="${y}">${y}</option>`).join("");
+  addEventListener("keydown", e => { if (e.key === "Escape" && S.area.kind !== "world" && !e.target.closest("select, input")) setArea({ kind: "world", id: "WORLD" }); });
+  const chips = document.getElementById("lcchips");
+  const CHIP_SHORT = { forest: "Forest", deforestation: "Deforest.", savanna: "Savanna", cropland: "Crops", peat: "Peat", other: "Tundra" };
+  chips.innerHTML = CHIP_ORDER.map(g => `<button type="button" class="chip" data-g="${g}" style="--g:var(--g-${g})" title="${esc(GSHORT[g])}"><i></i><span class="f">${esc(GSHORT[g])}</span><span class="s">${esc(CHIP_SHORT[g])}</span></button>`).join("")
+    + `<button type="button" class="chip all" id="lc-all">All</button>`;
+  const pickLc = sel => {
+    S.lc = sel; S.type = typeFromSel(sel);
+    if (S.view === "trend" && !trendMapOk(S.type)) S.view = "amount";
+    syncButtons(); render(true); drawCircles(); drawTitle(); renderWidgets();
+  };
+  chips.querySelectorAll("[data-g]").forEach(b => { b.onclick = () => {
+    const g = b.dataset.g, on = S.lc.includes(g);
+    if (on && S.lc.length === 1) return;                 // keep at least one land cover
+    pickLc(on ? S.lc.filter(x => x !== g) : [...S.lc, g]);
+  }; });
+  document.getElementById("lc-all").onclick = () => pickLc(S.lc.length === CHIP_ORDER.length ? ["forest"] : [...CHIP_ORDER]);
   const from = document.getElementById("from"), to = document.getElementById("to");
-  from.innerHTML = opts; to.innerHTML = opts;
-  const periodChanged = () => { syncButtons(); renderWidgets(); drawCircles(); };
-  from.onchange = () => { S.from = +from.value; if (S.to - S.from < 4) S.to = Math.min(S.from + 4, YT[YT.length - 1]); periodChanged(); };
-  to.onchange = () => { S.to = +to.value; if (S.to - S.from < 4) S.from = Math.max(S.to - 4, YT[0]); periodChanged(); };
+  [from, to].forEach(el => { el.min = YT[0]; el.max = YT[YT.length - 1]; el.step = 1; });
+  const tx = y => (100 * (y - YT[0]) / (YT[YT.length - 1] - YT[0])).toFixed(2), LAB = [1997, 2000, 2005, 2010, 2015, 2020, 2025];
+  document.getElementById("rticks").innerHTML = YT.map(y => `<i${LAB.includes(y) ? ' class="M"' : ""} style="left:${tx(y)}%"></i>`).join("")
+    + LAB.map(y => `<span${[2000, 2010, 2020].includes(y) ? ' class="mn"' : [2005, 2015].includes(y) ? ' class="mn2"' : ""} style="left:${tx(y)}%">${y}</span>`).join("");
+  // dragging moves the thumbs at once; the charts follow at once and the map (which may need to average many years) on release
+  let periodTimer = 0;
+  const periodChanged = () => {
+    setPlaying(false);
+    if (S.year !== "mean" && (S.year < S.from || S.year > S.to)) S.year = S.view === "unusual" ? Math.min(S.to, YC[YC.length - 1]) : "mean";
+    syncButtons(); renderWidgets(); drawCircles(); drawTitle();
+    clearTimeout(periodTimer); periodTimer = setTimeout(() => render(true), 250);
+  };
+  const minFrom = () => (S.metric === "BA" || S.type !== "all") ? YC[0] : YT[0];
+  from.oninput = () => { S.from = Math.max(minFrom(), Math.min(+from.value, S.to - 4)); periodChanged(); };
+  to.oninput = () => { S.to = Math.min(YT[YT.length - 1], Math.max(+to.value, S.from + 4, YC[0] + 4)); periodChanged(); };
   document.getElementById("m-C").onclick = () => { S.metric = "C"; syncButtons(); renderWidgets(); };
-  document.getElementById("m-BA").onclick = () => { S.metric = "BA"; syncButtons(); renderWidgets(); };
+  document.getElementById("m-BA").onclick = () => { const f = S.from; S.metric = "BA"; syncButtons(); renderWidgets(); if (S.from !== f) { drawTitle(); render(true); } };
   document.querySelectorAll("[data-view]").forEach(b => { b.onclick = () => setView(b.dataset.view); });
   document.querySelectorAll("[data-unit]").forEach(b => { b.onclick = () => { S.unit = b.dataset.unit; syncButtons(); drawOverlay(); }; });
-  document.getElementById("circles").onclick = () => { S.circles = !S.circles; syncButtons(); drawCircles(); };
+  document.getElementById("circles").onclick = () => { if (S.globe) return; S.circles = !S.circles; syncButtons(); drawCircles(); };
+  document.querySelectorAll("[data-shape]").forEach(b => { b.onclick = () => {
+    const g = b.dataset.shape === "globe";
+    if (g === S.globe) return;
+    S.globe = g; applyShape(); document.getElementById("stage").style.height = ""; fit(); syncButtons(); drawCircles();
+  }; });
   document.getElementById("play").onclick = () => setPlaying(!S.playing);
   document.getElementById("avg").onclick = () => { setPlaying(false); setYear("mean"); };
-  const slider = document.getElementById("year");
-  slider.min = YC[0]; slider.max = YC[YC.length - 1];
-  slider.oninput = e => { setPlaying(false); setYear(+e.target.value); };
-  document.getElementById("ticks").innerHTML = [2002, 2005, 2010, 2015, 2020, 2025].map(y => `<span>${y}</span>`).join("");
   // #amount, #unusual, #trend, #landcover open that map view
   const HV = { amount: "amount", unusual: "unusual", trend: "trend", landcover: "lc" };
-  if (HV[location.hash.slice(1)]) { S.view = HV[location.hash.slice(1)]; if (S.view === "unusual") S.year = YC[YC.length - 1]; }
+  if (HV[location.hash.slice(1)]) { S.view = HV[location.hash.slice(1)]; if (S.view === "unusual") S.year = Math.min(S.to, YC[YC.length - 1]); }
 
   document.getElementById("loading").remove();
   syncButtons();
